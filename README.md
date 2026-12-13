@@ -1,6 +1,6 @@
 # A non-Gaussian walk with Gaussian mean absolute displacement
 
-[Proof map](docs/ProofMap.md) · [Checked statements](verification/statements.txt) · [Kernel results](verification/RESULTS.md)
+[Read the paper](paper/paper.pdf) · [LaTeX source](paper/paper.tex) · [Proof map](docs/ProofMap.md) · [Checked statements](verification/statements.txt) · [Kernel results](verification/RESULTS.md)
 
 Can an asymmetric, purely atomic random walk have the same mean absolute displacement as a standard Gaussian walk at every integer time? The paper constructs a single step law with
 
