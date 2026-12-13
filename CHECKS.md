@@ -2,7 +2,7 @@
 
 ## Mathematical scope
 
-Read the [proof map](docs/ProofMap.md), then inspect [Reductions.lean](Reductions.lean) and [BandConstruction.lean](BandConstruction.lean). The current result is an implication. The first entry point assumes the existence of harmonic data. The second assumes compatible grid realizations and quantitative band estimates. Both proofs have the full [Theorem 1.1](Theorem11.lean) as conclusion. The inspection and replay programs do not supply either premise.
+The declaration [`AbsoluteMoment.Atomic.theorem11`](Counterexample.lean) proves [the paper’s theorem](Theorem11.lean). The witness theorem [`harmonic_construction`](CircleEvidence.lean) supplies the premise of the earlier reduction. [PlainStatement.lean](PlainStatement.lean) and [WalkCorollaries.lean](WalkCorollaries.lean) state the consequences in finite and infinite product notation. The [proof map](docs/ProofMap.md) identifies the intermediate estimates.
 
 ## Native build
 
@@ -16,9 +16,9 @@ lake env lean docs/ReadTheorem.lean
 On an existing checkout with the cache in place, omit `--cache`. A first run requires internet access and several gigabytes of disk space for the Lean dependencies and build artifacts. The repository omits compiled Lean artifacts and dependency caches. The initial reproduction test used a locally populated dependency cache with these pins.
 
 1. [verify.py](verify.py) checks that every top-level source module is in the inventory of [KernelAudit.lean](KernelAudit.lean). The audit file is the importing entry point. [ReadTheorem.lean](docs/ReadTheorem.lean) contains only queries.
-2. `lake build KernelAudit` elaborates the sources. The audit scans all recorded constants from the listed modules, including private declarations. It rejects direct project axioms and checks transitive axioms against `propext`, `Classical.choice` and `Quot.sound`. An admitted proof would introduce `sorryAx` and fail.
+2. `lake build KernelAudit` elaborates the sources. The audit scans all recorded constants from the listed modules, including private declarations. It rejects direct project axioms and checks transitive axioms against `propext`, `Classical.choice` and `Quot.sound`. An admitted proof would introduce `sorryAx` and fail. The audit also traverses every constant in the types of the five principal probability results. Each must come from `Init` or `Mathlib`. A [separate module](MathlibWalkStatement.lean) elaborates the three headline targets with only mathlib imports. [CompareWalk.lean](CompareWalk.lean) checks the public proof terms against them by direct conversion.
 3. `lake env leanchecker -v --fresh KernelAudit` replays the environment, including the imported dependencies, in a fresh native kernel. Without `--fresh` the script instead checks small batches of modules against their imports.
-4. The [inspection script](docs/ReadTheorem.lean) prints the statement, the inputs and the axiom reports together. Compare your output with the [recorded transcript](verification/statements.txt). The definition of a desired conclusion is distinct from a theorem proving it.
+4. The [inspection script](docs/ReadTheorem.lean) prints the statement, the inputs and the axiom reports together. Compare your output with the [recorded transcript](verification/statements.txt). In particular, `#print theorem11` shows the unconditional proof and `#print harmonic_construction` shows how its analytic input is obtained.
 
 ## Lean4Lean replay
 

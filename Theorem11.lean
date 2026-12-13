@@ -6,7 +6,9 @@ import AtomicSupport
 Here the law μ is chosen before the observation time n and before the moment
 index k. The first two fields specify the entire set of positive atoms.
 The integral of the absolute power at the cutoff takes values in ℝ≥0∞.
-A Lean definition of the target is separate from a proof of the target.
+The last field records the local reality of the characteristic function
+used in the comparison with the uniqueness theorem in the introduction.
+Counterexample proves this assertion. PlainStatement expands its terms.
 -/
 
 noncomputable section
@@ -31,6 +33,8 @@ structure PaperLaw (j : ℕ) (σ : ℝ) (μ : ProbabilityMeasure ℝ) : Prop whe
        = Real.sqrt (2 * n / Real.pi)
   moments : ∀ k : ℕ, k ≤ 4*j + 4 → MomentMatches μ k
   cutoff : (∫⁻ x : ℝ, ENNReal.ofReal (|x|^(4*j+5)) ∂(μ : Measure ℝ)) = ⊤
+  real_near_zero : ∃ ε : ℝ, 0 < ε ∧ ∀ t : ℝ, |t| < ε →
+    (charFun (μ : Measure ℝ) t).im = 0
 
 /-- The exact target. The first quantifier is the uniform threshold for j. -/
 def Theorem11 : Prop :=

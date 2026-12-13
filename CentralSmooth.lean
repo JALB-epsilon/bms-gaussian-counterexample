@@ -149,8 +149,7 @@ theorem cutoff_uniform (N : ℕ) : ∃ C : ℝ, 0 < C ∧
     (fun _ _ hx => cutoff_zero hx) N
   exact ⟨C,hC,hf (0,0) ⟨⟨le_rfl,zero_le_one⟩,⟨le_rfl,zero_le_one⟩⟩⟩
 
-/-- The compact parameter box yields a derivative bound independent of β, γ and
-W. -/
+/-- The derivative bound is uniform over the parameter box and all W ≥ 1. -/
 theorem Branch.shape_uniform {J R : ℝ} {p : ℕ} {D : ℝ → ℝ}
     (h : Branch J p D R) (N : ℕ) :
     ∃ b C : ℝ, 0 < b ∧ 0 < C ∧ ∀ q ∈ box b, ∀ W : ℝ, 1 ≤ W →

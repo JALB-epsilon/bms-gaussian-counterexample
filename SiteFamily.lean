@@ -1,7 +1,7 @@
 import SiteLift
 
 /-!
-# A simultaneous hierarchy of signed grids
+# Nested signed grids
 
 Choose a sign for each root and use that sign throughout its first two
 generations. The exact digit and size conditions hold for every choice

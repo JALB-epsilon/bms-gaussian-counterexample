@@ -1,13 +1,12 @@
-# The remaining harmonic construction
+# The harmonic construction
 
-The top-level theorem in [Reductions.lean](../Reductions.lean) has the form
+[CircleEvidence.lean](../CircleEvidence.lean) supplies the following existence theorem.
 
 ```lean
-theorem theorem11_of_harmonics
-    (hH : ∀ᶠ j : ℕ in atTop, HarmonicConstruction j) : Theorem11
+theorem harmonic_construction : ∀ᶠ j : ℕ in atTop, HarmonicConstruction j
 ```
 
-The notation `∀ᶠ j : ℕ in atTop` means “for every sufficiently large natural number $j$.” The theorem uses `hH` as an argument. One must still construct witnesses with all of the following properties **at the same time**. The choice is made before the scale $\sigma$ is taken large in the proof of Theorem 1.1.
+The quantifier means “for every sufficiently large natural number $j$.” One set of witnesses satisfies all the conditions below before the scale $\sigma$ is taken large. [Counterexample.lean](../Counterexample.lean) applies the implication `theorem11_of_harmonics` from [Reductions.lean](../Reductions.lean) to these witnesses.
 
 ## A probability on the units
 
@@ -44,6 +43,6 @@ $$
 
 This weighted sum controls the inverse transform relative to the mass of **each** residue. The masses decrease to zero, so an absolute error bound alone would lose positivity. [`SectionTen.returns`](../SectionTen.lean) takes these data to Lemma 2.1.
 
-## Reading the status
+## Verification
 
-[ReadTheorem.lean](ReadTheorem.lean) prints every field of the hypothesis. The proof of the main implication needs the existence of all of these witnesses. Verifying a fixed-point theorem, a transform identity or a positivity estimate separately does not automatically supply compatible witnesses.
+[ReadTheorem.lean](ReadTheorem.lean) prints the fields, the proof of existence, and the transitive axiom reports. The [construction guide](Construction.md) traces the estimates that supply the witnesses.

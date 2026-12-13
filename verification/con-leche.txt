@@ -1,12 +1,12 @@
-con-leche --verified --jobs=3 --progress=40000 full141.ndjson
+con-leche --verified --jobs=3 --progress=40000 full192.ndjson
 con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
-con-leche: parse done: 63303 fold records — 63295 declarations after the 8 built-in prelude records (8 stream copies of prelude records dropped) t=1.6s (parse 1.6s)
-con-leche: install 0/63303 basis block ConLeche.BasisKind.eqK t=1.6s
-con-leche: install 40000/63303 theorem Ideal.Quotient.field._proof_6 t=4.9s
-con-leche: install done: 63303/63303 declarations installed, 62239 checks pending t=7.1s (install 5.5s)
-con-leche: check 40000/62239 theorem _private.Mathlib.MeasureTheory.MeasurableSpace.Constructions.0.measurable_uniqueElim._simp_1_2 t=16.4s
-con-leche: check done: 62239/62239 t=31.7s (check 24.6s)
-con-leche: done: parse 1.6s, install 5.5s, check 24.6s, 3 workers t=31.7s
-con-leche: environment: 66490 constants from 63303 fold records (8 built-in prelude records, 8 stream copies of them dropped)
-con-leche: accepted 63273 declarations (--verified)
+con-leche: parse done: 65118 fold records — 65110 declarations after the 8 built-in prelude records (8 stream copies of prelude records dropped) t=1.5s (parse 1.5s)
+con-leche: install 0/65118 basis block ConLeche.BasisKind.eqK t=1.5s
+con-leche: install 40000/65118 theorem Ideal.Quotient.field._proof_6 t=4.8s
+con-leche: install done: 65118/65118 declarations installed, 64047 checks pending t=6.7s (install 5.2s)
+con-leche: check 40000/64047 theorem _private.Mathlib.MeasureTheory.MeasurableSpace.Constructions.0.measurable_uniqueElim._simp_1_2 t=15.1s
+con-leche: check done: 64047/64047 t=29.2s (check 22.5s)
+con-leche: done: parse 1.5s, install 5.2s, check 22.5s, 3 workers t=29.2s
+con-leche: environment: 68326 constants from 65118 fold records (8 built-in prelude records, 8 stream copies of them dropped)
+con-leche: accepted 65088 declarations (--verified)
 Exit code 0

@@ -7,8 +7,8 @@ import SectionTen
 # Theorem 1.1 from the harmonic construction
 
 Lemmas 2.2 and 2.3 hold by the central and side proofs. Section 10
-and Section 4 reduce Lemma 2.1 to data on the 5-adic units. The explicit
-existence assertion below is the input needed from Sections 5–9.
+and Section 4 reduce Lemma 2.1 to data on the 5-adic units. The existence
+assertion below is proved in CircleEvidence using Sections 5–9.
 The parameter j can depend on the desired number of matching moments.
 The law, once chosen, is independent of the number of summands.
 -/

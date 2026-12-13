@@ -1,3 +1,122 @@
+AbsoluteMoment.Atomic.gaussian_displacement_counterexample :
+  ∃ j₀,
+    ∀ (j : ℕ),
+      j₀ ≤ j →
+        ∃ σ μ,
+          1 < σ ∧
+            MeasureTheory.IsProbabilityMeasure μ ∧
+              μ {x | ∃ r m, 5 ^ r * (σ * x) = ↑m} = 1 ∧
+                (∀ (x : ℝ), 0 < μ {x} ↔ ∃ r m, 5 ^ r * (σ * x) = ↑m) ∧
+                  0 < μ {0} ∧
+                    Dense {x | 0 < μ {x}} ∧
+                      (∀ (c : ℝ), MeasureTheory.Measure.map (fun x => 2 * c - x) μ ≠ μ) ∧
+                        (∀ (m : ℝ) (v : NNReal), μ ≠ ProbabilityTheory.gaussianReal m v) ∧
+                          ∫ (x : ℝ), x ∂μ = 0 ∧
+                            ∫ (x : ℝ), x ^ 2 ∂μ = 1 ∧
+                              (∀ (n : ℕ),
+                                  0 < n →
+                                    MeasureTheory.Integrable (fun x => |∑ i, x i|)
+                                        (MeasureTheory.Measure.pi fun x => μ) ∧
+                                      (∫ (x : Fin n → ℝ), |∑ i, x i| ∂MeasureTheory.Measure.pi fun x => μ) =
+                                        √(2 * ↑n / Real.pi)) ∧
+                                (∀ k ≤ 4 * j + 4,
+                                    MeasureTheory.Integrable (fun x => x ^ k) μ ∧
+                                      MeasureTheory.Integrable (fun x => x ^ k) (ProbabilityTheory.gaussianReal 0 1) ∧
+                                        ∫ (x : ℝ), x ^ k ∂μ = ∫ (x : ℝ), x ^ k ∂ProbabilityTheory.gaussianReal 0 1) ∧
+                                  ∫⁻ (x : ℝ), ENNReal.ofReal (|x| ^ (4 * j + 5)) ∂μ = ⊤ ∧
+                                    (∃ ε, 0 < ε ∧ ∀ (t : ℝ), |t| < ε → (MeasureTheory.charFun μ t).im = 0) ∧
+                                      (∀ (t : ℝ), t ≠ 0 → ‖MeasureTheory.charFun μ t‖ < 1) ∧
+                                        Filter.Tendsto (fun g => 2 * Real.pi * σ * 5 ^ g) Filter.atTop Filter.atTop ∧
+                                          Filter.Tendsto (fun g => MeasureTheory.charFun μ (2 * Real.pi * σ * 5 ^ g))
+                                            Filter.atTop (nhds 1)
+AbsoluteMoment.Atomic.any_finite_moments (d : ℕ) :
+  ∃ μ,
+    MeasureTheory.IsProbabilityMeasure μ ∧
+      0 < μ {0} ∧
+        (∀ (c : ℝ), MeasureTheory.Measure.map (fun x => 2 * c - x) μ ≠ μ) ∧
+          (∀ (m : ℝ) (v : NNReal), μ ≠ ProbabilityTheory.gaussianReal m v) ∧
+            (∀ k ≤ d,
+                MeasureTheory.Integrable (fun x => x ^ k) μ ∧
+                  ∫ (x : ℝ), x ^ k ∂μ = ∫ (x : ℝ), x ^ k ∂ProbabilityTheory.gaussianReal 0 1) ∧
+              ∀ (n : ℕ),
+                0 < n →
+                  MeasureTheory.Integrable (fun x => |∑ i, x i|) (MeasureTheory.Measure.pi fun x => μ) ∧
+                    (∫ (x : Fin n → ℝ), |∑ i, x i| ∂MeasureTheory.Measure.pi fun x => μ) = √(2 * ↑n / Real.pi)
+AbsoluteMoment.Atomic.sqrt_n_walk :
+  ∃ μ P,
+    MeasureTheory.IsProbabilityMeasure μ ∧
+      0 < μ {0} ∧
+        (∀ (m : ℝ) (v : NNReal), μ ≠ ProbabilityTheory.gaussianReal m v) ∧
+          MeasureTheory.IsProbabilityMeasure P ∧
+            ProbabilityTheory.iIndepFun (fun i ω => ω i) P ∧
+              (∀ (i : ℕ), ProbabilityTheory.HasLaw (fun ω => ω i) μ P) ∧
+                ∀ (n : ℕ),
+                  0 < n →
+                    MeasureTheory.Integrable (fun ω => |∑ i ∈ Finset.range n, ω i|) P ∧
+                      ∫ (ω : ℕ → ℝ), |∑ i ∈ Finset.range n, ω i| ∂P = √↑n
+'AbsoluteMoment.Atomic.gaussian_displacement_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteMoment.Atomic.any_finite_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteMoment.Atomic.sqrt_n_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+AbsoluteMoment.Atomic.Walk.simultaneous :
+  ∃ j₀,
+    ∀ (j : ℕ),
+      j₀ ≤ j →
+        ∃ σ μ P,
+          1 < σ ∧
+            MeasureTheory.IsProbabilityMeasure μ ∧
+              (P = MeasureTheory.Measure.infinitePi fun x => μ) ∧
+                MeasureTheory.IsProbabilityMeasure P ∧
+                  ProbabilityTheory.iIndepFun (fun i ω => ω i) P ∧
+                    (∀ (i : ℕ), ProbabilityTheory.HasLaw (fun ω => ω i) μ P) ∧
+                      (∀ (n : ℕ),
+                          0 < n →
+                            MeasureTheory.Integrable (fun ω => |∑ i ∈ Finset.range n, ω i|) P ∧
+                              ∫ (ω : ℕ → ℝ), |∑ i ∈ Finset.range n, ω i| ∂P = √(2 * ↑n / Real.pi)) ∧
+                        (∀ (m : ℝ) (v : NNReal), μ ≠ ProbabilityTheory.gaussianReal m v) ∧
+                          μ {x | ∃ r m, 5 ^ r * (σ * x) = ↑m} = 1 ∧
+                            (∀ (x : ℝ), 0 < μ {x} ↔ ∃ r m, 5 ^ r * (σ * x) = ↑m) ∧
+                              0 < μ {0} ∧
+                                (∀ (c : ℝ), MeasureTheory.Measure.map (fun x => 2 * c - x) μ ≠ μ) ∧
+                                  (∀ k ≤ 4 * j + 4,
+                                      MeasureTheory.Integrable (fun x => x ^ k) μ ∧
+                                        MeasureTheory.Integrable (fun x => x ^ k) (ProbabilityTheory.gaussianReal 0 1) ∧
+                                          ∫ (x : ℝ), x ^ k ∂μ = ∫ (x : ℝ), x ^ k ∂ProbabilityTheory.gaussianReal 0 1) ∧
+                                    (∀ (k : ℕ), MeasureTheory.Integrable (fun x => |x| ^ k) μ ↔ k ≤ 4 * j + 4) ∧
+                                      ¬MeasureTheory.Integrable (fun x => |x| ^ (4 * j + 5)) μ ∧
+                                        (∃ ε, 0 < ε ∧ ∀ (t : ℝ), |t| < ε → (MeasureTheory.charFun μ t).im = 0) ∧
+                                          (∀ (t : ℝ), t ≠ 0 → ‖MeasureTheory.charFun μ t‖ < 1) ∧
+                                            Filter.Tendsto (fun g => MeasureTheory.charFun μ (2 * Real.pi * σ * 5 ^ g))
+                                              Filter.atTop (nhds 1)
+AbsoluteMoment.Atomic.Walk.original_units :
+  ∃ μ,
+    0 < ↑μ {0} ∧
+      (∀ (m : ℝ) (v : NNReal), ↑μ ≠ ProbabilityTheory.gaussianReal m v) ∧
+        (∀ (c : ℝ), MeasureTheory.Measure.map (fun x => 2 * c - x) ↑μ ≠ ↑μ) ∧
+          ∀ {Ω : Type} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P]
+            {X : ℕ → Ω → ℝ},
+            ProbabilityTheory.iIndepFun X P →
+              (∀ (i : ℕ), ProbabilityTheory.HasLaw (X i) (↑μ) P) →
+                ∀ (n : ℕ),
+                  0 < n →
+                    ∀ (f : Fin n → ℕ),
+                      Function.Injective f →
+                        MeasureTheory.Integrable (fun ω => |∑ i, X (f i) ω|) P ∧ ∫ (ω : Ω), |∑ i, X (f i) ω| ∂P = √↑n
+'AbsoluteMoment.Atomic.Walk.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteMoment.Atomic.Walk.original_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem MathlibWalkAudit.check_statement : MathlibWalkAudit.Statement :=
+gaussian_displacement_counterexample
+theorem MathlibWalkAudit.check_order : ∀ (d : ℕ), MathlibWalkAudit.FiniteOrder d :=
+fun d => any_finite_moments d
+theorem MathlibWalkAudit.check_original : MathlibWalkAudit.Original :=
+sqrt_n_walk
+'MathlibWalkAudit.check_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibWalkAudit.check_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibWalkAudit.check_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem AbsoluteMoment.Atomic.theorem11 : Theorem11 :=
+theorem11_of_harmonics harmonic_construction
+'AbsoluteMoment.Atomic.theorem11' depends on axioms: [propext, Classical.choice, Quot.sound]
+AbsoluteMoment.Atomic.non_gaussian_walk : ∃ μ, Counterexample μ
+'AbsoluteMoment.Atomic.non_gaussian_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
 def AbsoluteMoment.Atomic.Theorem11 : Prop :=
 ∃ j₀, ∀ (j : ℕ), j₀ ≤ j → ∃ σ, 1 < σ ∧ ∃ μ, PaperLaw j σ μ
 structure AbsoluteMoment.Atomic.PaperLaw (j : ℕ) (σ : ℝ) (μ : MeasureTheory.ProbabilityMeasure ℝ) : Prop
@@ -10,6 +129,8 @@ fields:
       0 < n → ∫ (x : Fin n → ℝ), |∑ i, x i| ∂↑(MeasureTheory.ProbabilityMeasure.pi fun x => μ) = √(2 * ↑n / Real.pi)
   AbsoluteMoment.Atomic.PaperLaw.moments : ∀ k ≤ 4 * j + 4, MomentMatches μ k
   AbsoluteMoment.Atomic.PaperLaw.cutoff : ∫⁻ (x : ℝ), ENNReal.ofReal (|x| ^ (4 * j + 5)) ∂↑μ = ⊤
+  AbsoluteMoment.Atomic.PaperLaw.real_near_zero : ∃ ε,
+      0 < ε ∧ ∀ (t : ℝ), |t| < ε → (MeasureTheory.charFun (↑μ) t).im = 0
 constructor:
   AbsoluteMoment.Atomic.PaperLaw.mk {j : ℕ} {σ : ℝ} {μ : MeasureTheory.ProbabilityMeasure ℝ}
     (concentrated : ↑μ {x | σ * x ∈ baseFive} = 1) (atoms : ∀ y ∈ baseFive, 0 < ↑μ {x | σ * x = y})
@@ -17,8 +138,8 @@ constructor:
     (readings :
       ∀ (n : ℕ),
         0 < n → ∫ (x : Fin n → ℝ), |∑ i, x i| ∂↑(MeasureTheory.ProbabilityMeasure.pi fun x => μ) = √(2 * ↑n / Real.pi))
-    (moments : ∀ k ≤ 4 * j + 4, MomentMatches μ k) (cutoff : ∫⁻ (x : ℝ), ENNReal.ofReal (|x| ^ (4 * j + 5)) ∂↑μ = ⊤) :
-    PaperLaw j σ μ
+    (moments : ∀ k ≤ 4 * j + 4, MomentMatches μ k) (cutoff : ∫⁻ (x : ℝ), ENNReal.ofReal (|x| ^ (4 * j + 5)) ∂↑μ = ⊤)
+    (real_near_zero : ∃ ε, 0 < ε ∧ ∀ (t : ℝ), |t| < ε → (MeasureTheory.charFun (↑μ) t).im = 0) : PaperLaw j σ μ
 def AbsoluteMoment.Atomic.MomentMatches : MeasureTheory.ProbabilityMeasure ℝ → ℕ → Prop :=
 fun μ k =>
   MeasureTheory.Integrable (fun x => x ^ k) ↑μ ∧
@@ -27,6 +148,60 @@ def AbsoluteMoment.Prefix.absSumMoment : MeasureTheory.ProbabilityMeasure ℝ �
 fun μ n => ∫ (x : Fin n → ℝ), |∑ i, x i| ∂↑(AbsoluteMoment.Prefix.iidProduct μ n)
 def AbsoluteMoment.Atomic.Counterexample : MeasureTheory.ProbabilityMeasure ℝ → Prop :=
 fun P => AbsoluteMoment.ExactLaw P ∧ 0 < ↑P {0} ∧ ∀ (m : ℝ) (v : NNReal), ↑P ≠ ProbabilityTheory.gaussianReal m v
+theorem AbsoluteMoment.Atomic.band_inputs : ∀ᶠ (j : ℕ) in Filter.atTop, Nonempty (BandInput j) :=
+band_inputs_of_concrete SectionEight.displacement SectionEight.deltaConstant (LT.lt.le SectionEight.deltaConstant_pos)
+  SectionEight.displacement_cont (Exists.intro 0 fun S x x_1 hu => SectionEight.displacement_small S hu)
+  integer_band_estimates
+  (SectionNine.eventually_concrete SectionEight.deltaConstant (LT.lt.le SectionEight.deltaConstant_pos))
+theorem AbsoluteMoment.Atomic.harmonic_construction : ∀ᶠ (j : ℕ) in Filter.atTop, HarmonicConstruction j :=
+Filter.Eventually.mono band_inputs fun x a => Nonempty.elim a fun A => BandInput.harmonics A
+AbsoluteMoment.Atomic.returns_lemma : ∀ᶠ (j : ℕ) in Filter.atTop, Construction.ReturnsLemma j
+'AbsoluteMoment.Atomic.band_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteMoment.Atomic.harmonic_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteMoment.Atomic.returns_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+SectionSeven.regroup {S : SectionFive.Scale} {s : S.Signs} {J : ℝ} {δ : S.Shift} (h : S.DensityInputs J δ)
+  (hs : S.Balanced s) (k : ℤ) :
+  HasSum
+    (fun ℓ =>
+      ∑ τ,
+        IntegerBands.gridMean
+          (fun r =>
+            IntegerBands.sumWithin (fun m => SectionNine.owner (S.tree s) m = some ⟨ℓ, (r, τ)⟩)
+              (SectionSeven.T (S.eta s J δ) J S.U (SectionSeven.envelope S.W S.v) (SectionSeven.sampling (S.tree s) S.v)
+                ⟨ℓ, (r, τ)⟩))
+          k)
+    (IntegerBands.normalized J S.U (SectionSeven.envelope S.W S.v) (S.eta s J δ) k - SectionSeven.outsideSum S s J δ k)
+SectionEight.level_bound (S : SectionFive.Scale) {u : IntegerBands.Seq} {J : ℝ} {s : S.Signs}
+  (hu : u ∈ IntegerBands.admissible SectionNine.partition (1 / ↑S.N ^ 20))
+  (h : S.DensityInputs J (SectionEight.displacement S u)) (hs : S.Balanced s)
+  (hδ : SectionEight.Small S SectionEight.deltaConstant (SectionEight.displacement S u)) (k : ℕ) (y : ℝ) (ℓ : ℕ) :
+  ‖IntegerBands.test SectionNine.partition k
+        (SectionEight.exactLevel S s J (SectionEight.displacement S u) ℓ - SectionEight.modelImpulse S ℓ -
+          SectionEight.mainLinear S u ℓ)
+        y‖ ≤
+    2 * SectionEight.signConstant / ↑S.N ^ 30 * SectionSeven.levelWeight S.n S.E k ℓ
+AbsoluteMoment.Atomic.integer_band_estimates :
+  ∃ N₀,
+    ∀ (S : SectionFive.Scale),
+      N₀ ≤ S.N →
+        ∀ {s : S.Signs} {J : ℝ} {u : IntegerBands.Seq},
+          u ∈ IntegerBands.admissible SectionNine.partition (1 / ↑S.N ^ 20) →
+            S.DensityInputs J (SectionEight.displacement S u) →
+              S.Balanced s →
+                SectionEight.Small S SectionEight.deltaConstant (SectionEight.displacement S u) →
+                  IntegerBands.BandBound SectionNine.partition (3 * (1 / ↑S.N ^ 20) / 4)
+                    (IntegerBands.normalized J S.U (SectionSeven.envelope S.W S.v)
+                        (S.eta s J (SectionEight.displacement S u)) -
+                      u)
+SectionNine.eventually_concrete (D : ℝ) (hD : 0 ≤ D) :
+  ∃ N₀,
+    ∀ (S : SectionFive.Scale),
+      N₀ ≤ S.N →
+        ∀ {s : S.Signs} {J : ℝ} {δ : S.Shift},
+          S.DensityInputs J δ →
+            S.Balanced s → SectionEight.Small S D δ → LineBounds J S.U (SectionSeven.envelope S.W S.v) (S.eta s J δ)
+'AbsoluteMoment.Atomic.integer_band_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SectionNine.eventually_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
 def AbsoluteMoment.Atomic.HarmonicConstruction : ℕ → Prop :=
 fun j =>
   ∃ ι G η lam K U lo hi r B D W,

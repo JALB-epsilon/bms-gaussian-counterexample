@@ -39,6 +39,33 @@ It expresses a norm estimate by its defining inequalities. This simplifies the p
 | [`NineSamples`](../NineSamples.lean) | `Scheme.lift_holo` and `Scheme.lift_paired` transfer holomorphy and conjugation to the sampled displacements. `SampleBounds.samplesOn` produces the interface for [`SectionTen`](../SectionTen.lean) from the sample bound and the properties of the solution. |
 | [`NineQ`](../NineQ.lean) | `Q_holo` proves normal convergence and holomorphy at each real frequency. `Q_even` and `Q_hermitian` establish the symmetry of the actual operator. |
 | [`NineCorrection`](../NineCorrection.lean) | `System.Estimates.solve` solves the continuous equation by iteration. `System.Estimates.outputs` gives `ReturnBridge.PowerData` and `SectionTen.SamplesOn` for the same displacement. |
+| [`NineConvolution`](../NineConvolution.lean) | `single_band` estimates convolution with a fourth-order decaying kernel on a single band. |
+| [`NineMultiplier`](../NineMultiplier.lean) | `Bands.kernel` bounds the inverse transform of a scaled symbol restricted to a band. `Bound.mul_part` gives a multiplier estimate in the same weighted norm using the finitely many overlapping bands. |
+| [`NineSampleBound`](../NineSampleBound.lean) | `Cutoffs.estimates` applies the multiplier estimate to obtain the decay of the samples at every node. |
+| [`NineSymbol`](../NineSymbol.lean) | `ScaledAt` records derivative estimates at one point. The module proves addition and product rules for band symbols and the zero estimate on open sets of vanishing. |
+| [`NineTaper`](../NineTaper.lean) | A smooth function equal to one through radius one and zero from radius $4/3$ supplies a common bound on the derivatives of all its dilates on active bands. |
+| [`NineCutoffs`](../NineCutoffs.lean) | `partition_bands` constructs the even partition by telescoping. `grid_samples` uses explicit low- and high-frequency cutoffs to bound all samples given the weighted grid sum. |
+| [`NineTree`](../NineTree.lean) | `hierarchy_samples` combines `grid_samples` with `SectionFive.Scale.tree_summable` from [`SiteFamily`](../SiteFamily.lean). `owner_inner` assigns every inner class to its unique last outer class. |
+| [`SevenSymbols`](../SevenSymbols.lean) | `Dominant`, `SiteBounds` and `Exterior` state shared derivative and summability estimates for Section 7. `P` is the normalized mass of a signed level. `T` removes the common translation and the location of a grid point from the term for one integer. |
+| [`SevenCost`](../SevenCost.lean) | `Cost.kernel` adds symbol bounds over all representatives at one point. `SiteBounds.error` subtracts the principal term only at the designated integer. |
+| [`NineBudget`](../NineBudget.lean) | `System.Bounds.estimates` gives the contraction from the three operator bounds at radii $N^{-20}$ and $N^{-16}$. |
+| [`NineNormal`](../NineNormal.lean) | `System.normal_equation` proves local uniform convergence in frequency. The exponential of a real affine function is bounded by its endpoint values. `System.total_equation` and `System.total_higher` justify the double sums and subtraction. |
+| [`NineRearrange`](../NineRearrange.lean) | `Normal.probe_sum` passes the sum through the band integral. `Lattice.split` regroups by level, sign, scale and lattice point and separates the terms outside all classes. |
+| [`NineGrid`](../NineGrid.lean) | `Lattice.group_bound` and `Lattice.group_delta` give the lattice estimate for one signed level. The second permits subtraction of the principal term at the anchor. |
+| [`NineLayout`](../NineLayout.lean) | `Layout` combines Section 5 grids and Section 7 estimates. `Layout.wave_series` verifies both phase cancellation and the factor $1/n_\ell$. `Layout.mass_four` controls the weight $K^4h_\ell^*$. |
+| [`NineLevels`](../NineLevels.lean) | `Layout.principal_sum` sums the principal terms under each band integral. `Layout.level_sum` uses the common summable weight before taking the supremum. |
+| [`NineSampling`](../NineSampling.lean) | `Layout.principal_cancel` cancels the sample phase. `Layout.sampling_split` separates the principal term from shifted copies of the input. |
+| [`NineLinear`](../NineLinear.lean) | `Layout.linear_bound` proves the $N^{-10}$ bound on the linear error from the diagonal term, shifted copies and discrepancy at the sites. |
+| [`NineCauchy`](../NineCauchy.lean) | `ComplexBand.symbol` estimates four scaled derivatives by Cauchy's formula on a complex disk of radius $K/64$. The disk avoids the zero of $s$. |
+| [`NineRemainder`](../NineRemainder.lean) | `ComplexBand.higher_symbol` uses the derivative with respect to the displacement on a convex disk. `ComplexBand.origin_symbol` treats the term $e_{gm}/s$. |
+| [`NineGrowth`](../NineGrowth.lean) | `Layout.higher_symbol` shows that the higher-order term costs at most one extra factor of $e^{1+K/n_\ell}$ on the profile ball. |
+| [`NineHigher`](../NineHigher.lean) | `Layout.higher_bound` proves the Lipschitz estimate, specialized to two inputs of norm at most $N^{-20}$. |
+| [`NineInitial`](../NineInitial.lean) | `Layout.initial_group` uses the extra inverse square of the site and the size of the grid representatives to control the initial error. |
+| [`NineExterior`](../NineExterior.lean) | `Layout.exterior_bound` estimates the remaining sites with a one-point grid. Keeping the translation by $g$ in its phase avoids differentiating that phase. |
+| [`NineConclusion`](../NineConclusion.lean) | `Layout.estimates` derives both contraction bounds. `Layout.solve` gives the branch. `Layout.outputs` combines it with the integer harmonic equations. |
+| [`NineLine`](../NineLine.lean) | `lineBounds` discharges the real-line condition of [`BandConstruction`](../BandConstruction.lean) from the Section 7 symbol estimates. `eventually_lineBounds` gives a common threshold for the grid size. |
+| [`SevenAnchor`](../SevenAnchor.lean) and [`SevenSites`](../SevenSites.lean) | `SectionSeven.anchor_difference` proves the $N^{-14}$ anchor error. `SectionSeven.site_estimates` combines it with [`OffAnchorCost`](../OffAnchorCost.lean) for every last class. |
+| [`NineConcrete`](../NineConcrete.lean) | `eventually_concrete` uses the actual Section 7 envelope, anchor and exterior estimates and gives `LineBounds` uniformly over the trial displacements. |
 
 The sample for a signed node $(\ell,r,\tau)$ is
 $$
@@ -46,8 +73,12 @@ $$
 $$
 The grid supplies disjoint residue classes and an involution that reverses the sign. The sample is constant on its class and zero outside the union of the classes. The class weight $H_\ell$ in `SampleBounds` accounts for decay at higher levels. The sum of these weights divided by the corresponding powers of $\rho$ is the summability condition in Section 10.
 
-## Sampling and the linear estimate
+## Input to the final theorem
 
-The concrete grid in [NineCutoffs.lean](../NineCutoffs.lean) supplies the cutoff functions. The theorem `grid_samples` derives the quantitative sample bound once the weighted grid sum is supplied. [NineSampling.lean](../NineSampling.lean) controls the contribution from shifted frequencies. In [NineLinear.lean](../NineLinear.lean), `Layout.linear_bound` proves the linear estimate from the envelope and site assumptions in [SevenSymbols.lean](../SevenSymbols.lean).
+The theorem `SectionNine.lineBounds` uses one Section 5 scale and sign choice, one probability measure, $J\ge N^{200}$, and `SectionSeven.Dominant`, `SectionSeven.SiteBounds` and `SectionSeven.Exterior`. The concrete proofs come from [`EnvelopeDominant`](../EnvelopeDominant.lean), [`SevenSites`](../SevenSites.lean) and [`ExteriorEstimate`](../ExteriorEstimate.lean).
 
-The fixed-point proof needs all components of `System.Estimates`, including the initial error and a Lipschitz bound on the nonlinear term. The entries of `BandInput` must hold simultaneously for the same law on the units. See [the construction guide](Construction.md).
+The theorem `SectionNine.eventually_concrete` in [`NineConcrete`](../NineConcrete.lean) gives one threshold in $N$ for a fixed displacement constant $D\ge0$. It takes `S.DensityInputs J δ`, `S.Balanced s` and `SectionEight.Small S D δ`. The latter states $|\delta_{0r}|\le DN^{-20}$ and $|\delta_{\ell r}|\le DN^{-20}/n_\ell$ for $\ell\ge1$. The conclusion is the real-line condition of [`BandConstruction`](../BandConstruction.lean) for the specific law `S.eta s J δ`. The integer equation selects the trial displacement for which the harmonic conditions hold.
+
+The disk proof uses Cauchy's estimate for the derivatives of the nonlinear factor. The exterior proof keeps the translation by $g$ in the phase and uses the grid lemma with $n=1$. These choices yield the estimates used in Section 9 of the paper.
+
+The global proof in [`CircleEvidence`](../CircleEvidence.lean) applies the estimate to every trial displacement built from Section 8. Its theorem `band_inputs` combines this with `integer_band_estimates` from [`CircleAssembly`](../CircleAssembly.lean). In [`BandConstruction`](../BandConstruction.lean), `BandInput.harmonics` uses the continuous estimate at the discrete fixed point. This gives `AbsoluteMoment.Atomic.harmonic_construction` and supplies the last harmonic premise of `AbsoluteMoment.Atomic.theorem11` in [`Counterexample`](../Counterexample.lean).

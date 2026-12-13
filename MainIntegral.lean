@@ -2,6 +2,9 @@ import RescaleIntervals
 
 /-!
 # The main integral from the scaled central and return equations
+
+The central integral contributes σU. The other cells contribute
+(DQ + E)/(4π²σ), with E bounded uniformly in the time index.
 -/
 
 open MeasureTheory Set Filter Real

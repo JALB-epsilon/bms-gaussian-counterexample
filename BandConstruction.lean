@@ -13,9 +13,8 @@ for the normalized discrete map. The fixed-point argument supplies the
 exact equations. For the same measure the analytic contraction in Section 9
 produces a single family of corrections on the line.
 
-This separates the concrete estimates still required from existence of
-solutions to the two infinite systems. No exact harmonic cancellation is
-assumed in `BandInput`.
+CircleEvidence constructs the inputs to both solvers. The estimates
+are uniform on the same trial ball.
 -/
 
 noncomputable section

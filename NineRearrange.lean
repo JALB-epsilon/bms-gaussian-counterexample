@@ -1,7 +1,7 @@
 import NineNormal
 
 /-!
-# Rearrangement of a probed frequency sum
+# Grouping the terms under a band integral
 
 Normal convergence lets the band integral pass through the sum. Each
 term is then assigned to a level, a sign and a point on the lattice.

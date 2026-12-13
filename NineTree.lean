@@ -5,9 +5,9 @@ import SiteFamily
 /-!
 # Sampling the explicit hierarchy
 
-Each signed anchor gives a disjoint inner class at depth D+2. Every
-site is assigned its last outer class when one exists. The explicit
-sampling scheme uses the same indexing as both of these partitions.
+Each signed anchor gives a disjoint inner class at depth D+2. An
+integer unit belongs to its last outer class if one exists. The same
+node labels the inner class and its corresponding outer class.
 -/
 
 namespace SectionNine

@@ -6,8 +6,8 @@ import SiteScale
 We average over a finite Cartesian product of candidate digits. A
 nontrivial equality pins at least one variable after the others are
 fixed. Replacing that pinned coordinate by an arbitrary value gives
-an injection into the entire sample space. No probability formalism
-or independence assumption is needed.
+an injection into the entire sample space. Counting the images bounds
+the average number of nontrivial equalities.
 -/
 
 open Filter Real

@@ -2,9 +2,9 @@
 
 The mathematical target is [Theorem 1.1](../Theorem11.lean). A different law may be chosen for each sufficiently large $j$. The choice of law precedes both the time index and the moment index.
 
-The short formal route uses [`HarmonicConstruction`](../Reductions.lean). It requires a probability on the 5-adic units, both harmonic identities and bounds that allow the correction to be transformed back to each residue. The longer route uses [`BandInput`](../BandConstruction.lean). It asks for estimates on a set of candidate displacements and constructs the two fixed points.
+The theorem [`band_inputs`](../CircleEvidence.lean) constructs compatible data for both fixed points. The method first constructs the law on the units at every trial sequence. It bounds both frequency maps uniformly. The discrete solver then chooses one sequence, and the continuous solver works with its measure.
 
-## Checked components
+## Dependencies
 
 | Part of the argument | Lean evidence | Scope |
 |---|---|---|
@@ -12,19 +12,16 @@ The short formal route uses [`HarmonicConstruction`](../Reductions.lean). It req
 | Partial increments in (6.4) | [RieszResponse](../RieszResponse.lean), [DensityLayer](../DensityLayer.lean) | The missing fraction $1-c$ controls the contribution of terms with at least two digits. |
 | Later grids in Section 6 | [CyclicCutoff](../CyclicCutoff.lean), [CyclicClip](../CyclicClip.lean), [CyclicRestore](../CyclicRestore.lean) | The cyclic multiplier preserves the desired coefficients. The fourth moment bounds the effect of clipping. |
 | Positive measure and other representatives | [DensityInputs](../DensityInputs.lean), [DensityRealization](../DensityRealization.lean), [OtherBounds](../OtherBounds.lean) | For balanced signs and the stated scale and displacement conditions, the layers realize the prescribed values. The bounds on real and imaginary parts include the exceptional representatives. |
-| Section 7 | [EnvelopeAbsorption](../EnvelopeAbsorption.lean), [SevenSymbols](../SevenSymbols.lean) | The exceptional factor is absorbed in a fractional power of the dominant weight. The interfaces state the full estimates required of the normalized symbols. |
-| Integer frequencies in Section 8 | [Bilateral](../Bilateral.lean), [DiscreteEquation](../DiscreteEquation.lean) | The linear grid average and the compact fixed-point step are proved. The latter uses a uniform error estimate for the full map. |
-| Real frequencies in Section 9 | [NineSampling](../NineSampling.lean), [NineLinear](../NineLinear.lean), [NineCorrection](../NineCorrection.lean) | The linear estimate uses symbol bounds. The analytic solution uses the full estimates of the system. |
-| Section 10 and the probability law | [SectionTen](../SectionTen.lean), [Assembly11](../Assembly11.lean), [Reductions](../Reductions.lean) | Given the harmonic data, Lean derives the return estimate, uniform relative positivity, the moments and the identities at every positive integer time. |
+| Section 7 | [EnvelopeAbsorption](../EnvelopeAbsorption.lean), [SevenSymbols](../SevenSymbols.lean) | The exceptional factor is absorbed in a fractional power of the dominant weight. [SevenSites](../SevenSites.lean) and [ExteriorEstimate](../ExteriorEstimate.lean) prove the bounds on the selected classes and on their complement. |
+| Integer frequencies in Section 8 | [Bilateral](../Bilateral.lean), [DiscreteEquation](../DiscreteEquation.lean) | [CircleLevel](../CircleLevel.lean) proves a summable bound at every level. [CircleAssembly](../CircleAssembly.lean) proves the error bound on the whole trial set. |
+| Real frequencies in Section 9 | [NineSampling](../NineSampling.lean), [NineLinear](../NineLinear.lean), [NineCorrection](../NineCorrection.lean) | [NineConcrete](../NineConcrete.lean) proves the real-frequency estimates for the same trial laws. The contraction gives the analytic solution at the discrete fixed point. |
+| Section 10 and the probability law | [SectionTen](../SectionTen.lean), [Assembly11](../Assembly11.lean), [Reductions](../Reductions.lean) | Lean derives the return estimate, uniform relative positivity, the moments and the identities at every positive integer time. |
 
-## Remaining obligation
+## The order of choices
 
-The missing proof on the quantitative route is
+1. [ConcreteAssembly](../ConcreteAssembly.lean) takes one scale above the thresholds for all estimates. [SiteBalance](../SiteBalance.lean) supplies one set of signs. The integer $j$ can then be any sufficiently large index.
+2. [CircleAssembly](../CircleAssembly.lean) and [NineConcrete](../NineConcrete.lean) use the same displacement bound. For each trial $u$ they control the two systems for the law `S.eta s J (displacement S u)`.
+3. [CircleEvidence](../CircleEvidence.lean) proves `band_inputs`. [BandConstruction](../BandConstruction.lean) solves the integer system and uses the real-frequency estimate at its fixed point. This gives `harmonic_construction` for every sufficiently large $j$.
+4. [Reductions](../Reductions.lean) combines the return estimate, central profile and side correction. It chooses the scale $\sigma$ large enough for all three. The [result](../Counterexample.lean) quantifies over $n$ only after choosing the law.
 
-```lean
-∀ᶠ j : ℕ in atTop, Nonempty (AbsoluteMoment.Atomic.BandInput j)
-```
-
-It must provide the witnesses together. In particular the admissible integer displacement must realize the measure on the units, the normalized map must be within $3R/4$ of every trial, and the estimates for the real-frequency correction must use that same measure. A proof of the general fixed-point theorem alone cannot supply this evidence.
-
-See the [printed declarations](../verification/statements.txt). Lean checks that the hypotheses imply the conclusion. The [axiom audit](../KernelAudit.lean) checks the foundations used in that implication. It does not eliminate hypotheses introduced as explicit arguments.
+For more detail, see the [signed grids](GridGuide.md), [Mellin calculation](MellinGuide.md), [integer system](IntegerGuide.md) and [real-frequency system](ContinuumGuide.md).

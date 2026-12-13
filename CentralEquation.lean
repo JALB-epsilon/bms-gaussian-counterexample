@@ -2,7 +2,7 @@ import CentralLevels
 import ThreeEstimates
 
 /-!
-# Parameters and exact central estimate
+# Parameters and the central residual bound
 
 For every j ≥ 1 and cD > 0 there is a single analytic branch D.
 For all sufficiently large σ the resulting profile satisfies the

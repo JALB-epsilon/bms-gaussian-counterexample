@@ -3,9 +3,9 @@ import SiteFrequencies
 /-!
 # Simultaneous large-scale inequalities
 
-One comparison of log N with N^(1/2000) implies all scalar requirements
-of Sections 5–7. The threshold is uniform in the number of levels and
-does not depend on the Mellin exponent or on the sign choices.
+Comparing log N with N^(1/2000) gives the bounds on U, v, L and the
+increments in Ready. The threshold is uniform in the level, the
+Mellin exponent and the sign choices.
 -/
 
 open Set Filter Real

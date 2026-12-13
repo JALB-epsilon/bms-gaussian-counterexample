@@ -1,6 +1,13 @@
 # Proof map for the probability argument
 
-A reader can verify the main statement and its assumptions in three files. [Theorem11.lean](../Theorem11.lean) specifies the law. [Reductions.lean](../Reductions.lean) states the harmonic hypothesis. [BandConstruction.lean](../BandConstruction.lean) gives an alternative proof from quantitative estimates. Run [ReadTheorem.lean](ReadTheorem.lean) to print the declarations in Lean's own notation.
+[PlainStatement.lean](../PlainStatement.lean) gives the main result in standard probability notation. [Theorem11.lean](../Theorem11.lean) defines the shorter form used in the construction. The proof is [`AbsoluteMoment.Atomic.theorem11`](../Counterexample.lean). Its only step is the application of [`theorem11_of_harmonics`](../Reductions.lean) to [`harmonic_construction`](../CircleEvidence.lean).
+
+```lean
+theorem theorem11 : Theorem11 :=
+  theorem11_of_harmonics harmonic_construction
+```
+
+The [foundations guide](FoundationsGuide.md) explains the two normalizations and the infinite iid process. The [construction guide](Construction.md) gives the dependencies of the harmonic existence proof.
 
 ## The random walk
 
@@ -14,6 +21,7 @@ A reader can verify the main statement and its assumptions in three files. [Theo
 | `readings` | The absolute first moment of the coordinate sum is $\sqrt{2n/\pi}$ for every $n>0$. |
 | `moments` | For every $k\le4j+4$, $x^k$ is integrable and its integral agrees with that for $N(0,1)$. |
 | `cutoff` | The nonnegative integral of the absolute power of order $4j+5$ equals $+\infty$. |
+| `real_near_zero` | The imaginary part of the characteristic function vanishes on an open interval about zero. This field records the additional assertion in the introduction. |
 
 The two moment fields use different integrals. A real-valued Lean integral by itself does not assert integrability. The field `moments` includes this assertion. The field `cutoff` uses the extended nonnegative reals, where infinity is an actual value.
 
@@ -25,7 +33,7 @@ To recover the original normalization, [`PaperLaw.original`](../Theorem11.lean) 
 
 | Paper | Lean statement | Proof and scope |
 |---|---|---|
-| Lemma 2.1 | `Construction.ReturnsLemma j` | [The harmonic hypothesis](HarmonicData.md) implies the estimates through [SectionTen.lean](../SectionTen.lean) and [ReturnBridge.lean](../ReturnBridge.lean). |
+| Lemma 2.1 | `Construction.ReturnsLemma j` | [`returns_lemma`](../CircleEvidence.lean) supplies the return law for all sufficiently large $j$ through [SectionTen.lean](../SectionTen.lean) and [ReturnBridge.lean](../ReturnBridge.lean). |
 | Lemma 2.2 | `Construction.CentralLemma j` | [CentralConclusion.lean](../CentralConclusion.lean) proves it for $j\ge1$. See [the central guide](CentralGuide.md). |
 | Lemma 2.3 | `Construction.SideLemma B` | [SideLemma.lean](../SideLemma.lean) proves it for every natural $B$. See [the side guide](SideGuide.md). |
 
@@ -36,7 +44,7 @@ The common constants are chosen before the large scale $\sigma$. Each estimate t
 1. [AtomicAssembly.lean](../AtomicAssembly.lean) relates the absolute moment to the characteristic function. Under the paper's sign convention the moment discrepancy is $-I_n/\pi$.
 2. [IntervalSplit.lean](../IntervalSplit.lean), [ExplicitRows.lean](../ExplicitRows.lean), [RescaleRows.lean](../RescaleRows.lean) and [RescaleIntervals.lean](../RescaleIntervals.lean) partition the integral, track the integer translates and rescale the variables. [MainIntegral.lean](../MainIntegral.lean) combines the central term with the returned mass.
 3. [Assembly11.lean](../Assembly11.lean) defines the residual sequence $r_n=-\sigma I_n(\phi_0)/2$. The central and return estimates imply the size bound required by the side lemma. The added intervals are disjoint from each other and the original profile. They contribute exactly $2r_n/\sigma$.
-4. The side function is chosen once for the entire real sequence. Neither the Fourier profile nor the final step law is chosen again when $n$ changes.
+4. One side function corrects the entire residual sequence. One Fourier profile and one step law therefore work for every $n$.
 
 ## Positive masses and moments
 
@@ -48,12 +56,20 @@ The inverse transform is first computed on each residue class. [ScalarEstimates.
 
 ## The harmonic systems
 
-The [construction guide](Construction.md) identifies the modules covering Sections 5–10. The [statement transcript](../verification/statements.txt) lists the hypotheses in Lean's notation.
+| Section | Argument | Proof |
+|---|---|---|
+| 4 | Compound Poisson jumps and relative errors | [Mellin guide](MellinGuide.md), [harmonic data](HarmonicData.md) |
+| 5 | Nested signed grids with controlled additive relations | [Grid guide](GridGuide.md) |
+| 6 | Positive layers and bounds for other representatives | [DensityRealization](../DensityRealization.lean), [OtherBounds](../OtherBounds.lean) |
+| 7 | Summable bounds for the selected classes and exterior | [EnvelopeDominant](../EnvelopeDominant.lean), [SevenSites](../SevenSites.lean), [ExteriorEstimate](../ExteriorEstimate.lean) |
+| 8 | Integer equation on the compact trial set | [Integer guide](IntegerGuide.md), [CircleAssembly](../CircleAssembly.lean) |
+| 9 | Real-frequency correction at the integer solution | [Continuum guide](ContinuumGuide.md), [NineConcrete](../NineConcrete.lean) |
+| 10 | Conductor bounds, summability and the return law | [CylinderFourier](../CylinderFourier.lean), [SectionTen](../SectionTen.lean) |
 
-The [guide to the return law](MellinGuide.md) explains how the 5-adic construction gives probabilities on real residue classes. The [integer guide](IntegerGuide.md) covers the compact fixed-point argument. The [continuous guide](ContinuumGuide.md) explains the correction for offsets near zero.
+The theorem `band_inputs` in [CircleEvidence](../CircleEvidence.lean) supplies the estimates on the same trial set. [`BandInput.harmonics`](../BandConstruction.lean) solves the integer equations and then applies the real-frequency estimates at the resulting fixed point. The law on the units is unchanged. This gives the existence theorem used at the top of this page.
 
-The theorem `theorem11_of_band_estimates` uses `BandInput j` instead of exact cancellation. This input calls for a tree of sites, realizations by layers of a density on the units with continuous increments and a nonreal value, a uniform error bound in the integer bands, and quantitative estimates on the real line. In particular the proof still requires these data for every trial sequence in the prescribed ball and for all sufficiently large $j$. See [the exact input](../BandConstruction.lean).
+## Independent statement checks
 
-## Reading a kernel result
+The module [MathlibWalkStatement](../MathlibWalkStatement.lean) imports only mathlib. The proofs in [CompareWalk](../CompareWalk.lean) inhabit its targets by direct conversion. [KernelAudit](../KernelAudit.lean) also checks the source modules of the constants in the five expanded probability statements. These include the two [walk corollaries](../WalkCorollaries.lean).
 
-The [verification guide](../CHECKS.md) distinguishes source compilation, dependency inspection, native replay and external replay. They test formal derivations. The equivalence between informal notation and Lean expressions is a mathematical check. The explicit fields and normalizations above give a reader the means to do it.
+[ReadTheorem.lean](ReadTheorem.lean) prints the statements, proof terms for the main implications, and transitive axiom reports. Compare the [recorded output](../verification/statements.txt) with the [reproduction instructions](../CHECKS.md).

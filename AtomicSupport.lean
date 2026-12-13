@@ -7,7 +7,7 @@ We keep the measure constructed from one family of Fourier rows. Its positive
 atoms are exactly the rescaled locations, and the main characteristic-function
 values survive the side correction. For the canonical representatives of
 ℤ[1/5] modulo one this gives high-frequency returns for the same law.
-The interval estimates and the construction of the rows remain hypotheses.
+Later modules supply the interval estimates and construct the rows.
 -/
 
 namespace AbsoluteMoment.Atomic

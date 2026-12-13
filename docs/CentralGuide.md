@@ -14,7 +14,7 @@ The formal statement preserves that order of quantifiers.
 
 For $j\geq1$, put
 $$
- J=2j+\tfrac12,\qquad d=J+1,\qquad p=2d=4j+3,\qquad
+ J=2j+\tfrac12,\qquad \beta=J+1,\qquad p=2\beta=4j+3,\qquad
  \alpha=p+2,\qquad m=\alpha+1.
 $$
 The shared definitions in [`ThreeEstimates.lean`](../ThreeEstimates.lean) set $B=10j+16$,
@@ -63,22 +63,28 @@ $$
    equation by a convergent series. With
    $$
     K_i=\frac{2}{\Gamma(J)}
-       \int_0^1(1-r)^{J-1}\sqrt r\,r^{di}\,dr,
+       \int_0^1(1-r)^{J-1}\sqrt r\,r^{\beta i}\,dr,
    $$
    set $h_0=1$ and
    $h_{n+1}=-\sum_{i=0}^n h_i K_{n-i}h_{n-i}$.
    `coeff_bound` uses Catalan numbers to obtain
    $|h_n|\leq(4K_0)^n$. `solution_identity` justifies the Cauchy
-   product. `H_equation` proves the integral identity for $H(z)=\sum h_n z^n$
+   product. `H_equation` proves the integral identity for $H(z)=H_0(z)=\sum h_n z^n$
    on $4K_0|z|<1$. This gives $H(0)=1$, $H'(0)=-K_0<0$.
-   The paper obtains the same branch by contraction. The formal proof
-   keeps the positive integral $K_0$ for the coefficient $a_J$.
-   It does not need its beta-function evaluation.
+   The paper obtains the same branch by contraction.
+   The positive integral $K_0$ controls the sign and size estimates.
+   The identity
+   $$
+    K_0=a_J=\frac{2\Gamma(3/2)}{\Gamma(J+3/2)}
+   $$
+   follows by Euler's beta integral. [`CentralCoefficient.lean`](../CentralCoefficient.lean) proves
+   it as `moments_zero_eq` and gives the corresponding derivatives
+   `H_deriv_gamma` and `Branch.tangent_gamma`.
    `radius_equation` substitutes $s=ur$ and proves
    $$
     \frac1{V(u)}-\frac1{\sqrt{2u}}
        =\frac{\kappa}{\Gamma(J)}\int_0^u (u-s)^{J-1}V(s)\,ds,
-    \qquad V(u)=\sqrt{2u}\,H(\kappa u^d).
+    \qquad V(u)=\sqrt{2u}\,H(\kappa u^\beta).
    $$
 
 4. [`CentralBranch.lean`](../CentralBranch.lean) proves `exists_branch`. The map
@@ -94,7 +100,7 @@ $$
    support leaves room inside $[-W,W]$ for a multiplier controlled
    only on that interval. The profile is
    $$
-      \Phi(w)=\chi(y/T)e^{-yD(\kappa y^d)} .
+      \Phi(w)=\chi(y/T)e^{-yD(\kappa y^\beta)} .
    $$
    `Data.level` proves the prescribed radii through $u=T$.
    `Data.germ` gives $\Phi(w)-e^{-w^2/2}=O(|w|^\alpha)$.
@@ -116,14 +122,14 @@ The transforms `whole` and `half` omit $1/(2\pi)$ until the final
 normalization.
 
 * [`CentralShape.lean`](../CentralShape.lean) proves `Data.decomposition` exactly. Set
-  $a=\kappa/2^d$, $x=w/W$, $\beta=aW^p$, and
-  $\gamma=aW^{p+2}/2$. Two divided differences factor the correction as
+  $a=\kappa/2^\beta$, $x=w/W$, $q_1=aW^p$, and
+  $q_2=aW^{p+2}/2$. Two divided differences factor the correction as
   $$
    \Phi(w)=\chi(2x^2)e^{-w^2/2}-
-     \frac a2 |w|^\alpha e^{-w^2/2}F(\beta,\gamma,|x|).
+     \frac a2 |w|^\alpha e^{-w^2/2}F(q_1,q_2,|x|).
   $$
   The factor $F$ is smooth on a fixed compact parameter box and
-  $F(\beta,\gamma,0)=2K_0$. This exact identity combines the leading
+  $F(q_1,q_2,0)=2K_0$. This exact identity combines the leading
   correction and the Taylor remainder in the paper.
 
 * [`CentralSmooth.lean`](../CentralSmooth.lean) and [`CentralProduct.lean`](../CentralProduct.lean) bound all required
@@ -161,7 +167,7 @@ normalization.
   these bounds before choosing $\sigma$.
 
 * [`CentralWindow.lean`](../CentralWindow.lean) proves `eventual_arguments` and
-  `eventual_cutoff_small`. The parameters $\beta,\gamma$ tend to zero
+  `eventual_cutoff_small`. The parameters $q_1,q_2$ tend to zero
   and $e^{-T/8}/\kappa\to0$. The latter ratio is a fixed constant
   times $(\log\sigma)^J/\sigma^6$.
 

@@ -426,6 +426,159 @@ name = "OtherMixing"
 name = "OtherBounds"
 
 [[lean_lib]]
+name = "EnvelopeSlopes"
+
+[[lean_lib]]
+name = "EnvelopeQuotient"
+
+[[lean_lib]]
+name = "EnvelopeDerivatives"
+
+[[lean_lib]]
+name = "EnvelopeDominant"
+
+[[lean_lib]]
+name = "NineCauchy"
+
+[[lean_lib]]
+name = "NineRemainder"
+
+[[lean_lib]]
+name = "NineGrowth"
+
+[[lean_lib]]
+name = "NineHigher"
+
+[[lean_lib]]
+name = "SiteSymbolIdentity"
+
+[[lean_lib]]
+name = "CircleGrid"
+
+[[lean_lib]]
+name = "NineInitial"
+
+[[lean_lib]]
+name = "NineExterior"
+
+[[lean_lib]]
+name = "NineConclusion"
+
+[[lean_lib]]
+name = "NineLine"
+
+[[lean_lib]]
+name = "AnchorIdentity"
+
+[[lean_lib]]
+name = "CircleMultiplier"
+
+[[lean_lib]]
+name = "EightBase"
+
+[[lean_lib]]
+name = "OffAnchorResidual"
+
+[[lean_lib]]
+name = "OffAnchorDecay"
+
+[[lean_lib]]
+name = "OffAnchorSymbol"
+
+[[lean_lib]]
+name = "OffAnchorCost"
+
+[[lean_lib]]
+name = "EightTaylor"
+
+[[lean_lib]]
+name = "EightSymbols"
+
+[[lean_lib]]
+name = "SiteZeroMode"
+
+[[lean_lib]]
+name = "CircleShift"
+
+[[lean_lib]]
+name = "ExteriorRate"
+
+[[lean_lib]]
+name = "ExteriorBands"
+
+[[lean_lib]]
+name = "ConcreteAssembly"
+
+[[lean_lib]]
+name = "CircleSynthesis"
+
+[[lean_lib]]
+name = "SevenAnchor"
+
+[[lean_lib]]
+name = "SevenSites"
+
+[[lean_lib]]
+name = "ExteriorDerivatives"
+
+[[lean_lib]]
+name = "ExteriorEstimate"
+
+[[lean_lib]]
+name = "CircleTotal"
+
+[[lean_lib]]
+name = "NineConcrete"
+
+[[lean_lib]]
+name = "IntegerRegroup"
+
+[[lean_lib]]
+name = "CircleAssembly"
+
+[[lean_lib]]
+name = "CircleEvidence"
+
+[[lean_lib]]
+name = "CircleModel"
+
+[[lean_lib]]
+name = "IntegerRows"
+
+[[lean_lib]]
+name = "CircleWeights"
+
+[[lean_lib]]
+name = "WalkStatement"
+
+[[lean_lib]]
+name = "CircleLevel"
+
+[[lean_lib]]
+name = "PaperFrequencies"
+
+[[lean_lib]]
+name = "Counterexample"
+
+[[lean_lib]]
+name = "CentralCoefficient"
+
+[[lean_lib]]
+name = "ManuscriptPeak"
+
+[[lean_lib]]
+name = "PlainStatement"
+
+[[lean_lib]]
+name = "WalkCorollaries"
+
+[[lean_lib]]
+name = "MathlibWalkStatement"
+
+[[lean_lib]]
+name = "CompareWalk"
+
+[[lean_lib]]
 name = "KernelAudit"
 
 [[require]]

@@ -1,20 +1,59 @@
 import KernelAudit
 
 /-!
-# A short inspection script
+# Inspect the counterexample
 
-First read the target, then the hypothesis, then the implication.
-An implication can be kernel-checked even when no witness of its
-hypothesis has been constructed.
+Read the public probability statements first. The next block shows
+the proof of the harmonic existence theorem, the data it provides,
+and the intermediate reductions. All assertions are queries.
 -/
 
 open AbsoluteMoment.Atomic
 
+-- Main theorem and the original square-root normalization
+#check gaussian_displacement_counterexample
+#check any_finite_moments
+#check sqrt_n_walk
+#print axioms gaussian_displacement_counterexample
+#print axioms any_finite_moments
+#print axioms sqrt_n_walk
+#check Walk.simultaneous
+#check Walk.original_units
+#print axioms Walk.simultaneous
+#print axioms Walk.original_units
+
+-- Comparisons against propositions compiled with mathlib alone
+#print MathlibWalkAudit.check_statement
+#print MathlibWalkAudit.check_order
+#print MathlibWalkAudit.check_original
+#print axioms MathlibWalkAudit.check_statement
+#print axioms MathlibWalkAudit.check_order
+#print axioms MathlibWalkAudit.check_original
+
+-- The paper's statement, its proof and the construction
+#print theorem11
+#print axioms theorem11
+#check non_gaussian_walk
+#print axioms non_gaussian_walk
 #print Theorem11
 #print PaperLaw
 #print MomentMatches
 #print AbsoluteMoment.Prefix.absSumMoment
 #print Counterexample
+#print band_inputs
+#print harmonic_construction
+#check returns_lemma
+#print axioms band_inputs
+#print axioms harmonic_construction
+#print axioms returns_lemma
+
+-- Inputs supplied by the construction
+#check SectionSeven.regroup
+#check SectionEight.level_bound
+#check integer_band_estimates
+#check SectionNine.eventually_concrete
+#print axioms integer_band_estimates
+#print axioms SectionNine.eventually_concrete
 
 #print HarmonicConstruction
 #print ReturnBridge.PowerData

@@ -6,9 +6,9 @@ import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
 /-!
 # Weighted band estimates on the line
 
-We use the defining inequalities for the norm. Fourier inversion controls
-point evaluations. The inequalities pass to bounded pointwise limits, so
-the Picard iterates can be treated directly in the function space.
+The norm is expressed by inequalities on each band. Fourier inversion
+controls point evaluations. A common bound on the bands passes to any
+continuous pointwise limit by dominated convergence.
 -/
 
 namespace SectionNine

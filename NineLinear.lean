@@ -141,7 +141,7 @@ theorem linear_exterior (u : Profile) (k : ℕ) (y : ℝ) :
     rw [A.outside_zero _ _ hm,mul_zero]
   simp [observe,he,probe,part,inverse]
 
-/-- The principal operator differs from the identity by O(N⁻¹⁰)
+/-- The full linear operator differs from the identity by O(N⁻¹⁰)
 on the real-line space. -/
 theorem linear_bound (hu : Bound partition u D) :
     Bound partition (u - A.system.linear u) (linearConstant A.C/A.N^10*D) := by

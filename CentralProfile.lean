@@ -24,7 +24,7 @@ structure Data (J : ℝ) (p : ℕ) (D : ℝ → ℝ) (R κ T : ℝ) : Prop where
   large : 2 ≤ T
   small : κ * (2*T)^(J+1) < R
 
-/-- The exponent yD(κyᵈ), where d = J+1. -/
+/-- The exponent yD(κ y^β), where β = J+1. -/
 def exponent (J : ℝ) (D : ℝ → ℝ) (κ y : ℝ) := y * D (κ * y^(J+1))
 
 def profileY (J : ℝ) (D : ℝ → ℝ) (κ T y : ℝ) :=

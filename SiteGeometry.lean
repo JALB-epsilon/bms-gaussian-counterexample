@@ -2,7 +2,7 @@ import SiteSamples
 import SiteRelations
 
 /-!
-# Integer candidate digits and their approximation
+# Candidate digits for nested integer sites
 
 Take N^10 consecutive choices in each prescribed congruence class.
 The two children use residues 1 and 2 modulo five. Both are nonzero,

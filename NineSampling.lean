@@ -117,8 +117,8 @@ theorem principal_cancel (ℓ : ℕ) (τ : Bool) (p : ℤ × Fin (A.t.n ℓ)) (u
   field_simp
 
 
-/-- A symbol of cost M₀ followed by sampled synthesis pays the
-grid loss and the sample mass of the same level. -/
+/-- For a multiplier with symbol bound M₀, the estimate uses the
+lattice factor 1+K/n and the sample weight of the same level. -/
 theorem synthesis_bound {ℓ k : ℕ} (hu : Bound partition u D) {M : Profile}
     {M₀ : ℝ} (hM : Symbol k M₀ M) (y : ℝ) :
     (1+|y|)^2 * ‖probe partition (A.synthesis ℓ u M) k y‖ ≤

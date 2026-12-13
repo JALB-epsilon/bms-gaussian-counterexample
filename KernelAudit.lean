@@ -138,10 +138,78 @@ import EnvelopeAbsorption
 import OtherTails
 import OtherMixing
 import OtherBounds
+import EnvelopeSlopes
+import EnvelopeQuotient
+import EnvelopeDerivatives
+import EnvelopeDominant
+import NineCauchy
+import NineRemainder
+import NineGrowth
+import NineHigher
+import SiteSymbolIdentity
+import CircleGrid
+import NineInitial
+import NineExterior
+import NineConclusion
+import NineLine
+import AnchorIdentity
+import CircleMultiplier
+import EightBase
+import OffAnchorResidual
+import OffAnchorDecay
+import OffAnchorSymbol
+import OffAnchorCost
+import EightTaylor
+import EightSymbols
+import SiteZeroMode
+import CircleShift
+import ExteriorRate
+import ExteriorBands
+import ConcreteAssembly
+import CircleSynthesis
+import SevenAnchor
+import SevenSites
+import ExteriorDerivatives
+import ExteriorEstimate
+import CircleTotal
+import NineConcrete
+import IntegerRegroup
+import CircleAssembly
+import CircleEvidence
+import CircleModel
+import IntegerRows
+import CircleWeights
+import WalkStatement
+import CircleLevel
+import PaperFrequencies
+import Counterexample
+import CentralCoefficient
+import ManuscriptPeak
+import PlainStatement
+import WalkCorollaries
+import MathlibWalkStatement
+import CompareWalk
 import Lean.Util.CollectAxioms
 
 open Lean Elab Command
 
+#print axioms MathlibWalkAudit.check_statement
+#print axioms AbsoluteMoment.Atomic.Walk.original_units
+#print axioms AbsoluteMoment.Atomic.Walk.simultaneous
+#check AbsoluteMoment.Atomic.gaussian_displacement_counterexample
+#print axioms AbsoluteMoment.Atomic.gaussian_displacement_counterexample
+#print axioms AbsoluteMoment.Atomic.any_finite_moments
+#print axioms AbsoluteMoment.Atomic.sqrt_n_walk
+#print axioms AbsoluteMoment.Atomic.harmonic_construction
+#print axioms AbsoluteMoment.Atomic.band_inputs
+#print axioms AbsoluteMoment.Atomic.returns_lemma
+#check AbsoluteMoment.Atomic.theorem11
+#print axioms AbsoluteMoment.Atomic.theorem11
+#print axioms AbsoluteMoment.Atomic.non_gaussian_walk
+#print axioms SectionEight.level_bound
+#print axioms SectionNine.eventually_concrete
+#print axioms AbsoluteMoment.Atomic.Theorem11.original_walk
+#print axioms AbsoluteMoment.Atomic.Theorem11.frequency_corollary
 #check AbsoluteMoment.Atomic.theorem11_of_band_estimates
 #print axioms AbsoluteMoment.Atomic.theorem11_of_band_estimates
 #print AbsoluteMoment.Atomic.BandInput
@@ -180,7 +248,22 @@ open Lean Elab Command
     then walk their proof dependencies. This is separate from kernel replay. -/
 run_cmd do
   let env ← getEnv
-  let modules := #[`ExactObservations, `AtomicAssembly, `UniformCorrection, `AtomicSupport, `Bilateral, `Sampling, `Mellin, `IntervalSplit, `ExplicitRows, `RescaleRows, `ContinuousMellin, `RescaleIntervals, `MainIntegral, `PhysicalBounds, `Theorem11, `ReturnBridge, `MomentGerm, `PaperConstruction, `SideSpectrum, `SideSequence, `FiveConvolution, `ThreeEstimates, `SideWeights, `CentralLayers, `PoissonLaw, `CentralLaplace, `SideJet, `SideWindows, `ScalarEstimates, `ProfileDecay, `Assembly11, `CentralSeries, `CentralVolterra, `WeightedPerturbation, `AnalyticWindow, `CubicalPrep, `ConvexHomeos, `SideBaseline, `SideMotion, `ReturnLaw, `CentralBranch, `CentralProfile, `CubicalSperner, `UnitCubeFixed, `BetaBridge, `CentralLevels, `CentralEquation, `Brouwer, `SideDisplacement, `SideTransport, `FejerBands, `CylinderFourier, `SectionTen, `SideContraction, `SideLemma, `Reductions, `CentralShape, `CentralSmooth, `CentralProduct, `CentralGaussian, `NineBands, `UnitHaar, `CentralIBP, `CentralDecay, `UnitDensity, `CentralTransform, `CentralLower, `NinePicard, `NineAnalytic, `NineSamples, `CentralWindow, `CentralConclusion, `FejerFixed, `SiteTree, `SiteRealization, `NineQ, `NineCorrection, `SiteScale, `DiscreteBall, `SiteSamples, `NineConvolution, `NineMultiplier, `NineSampleBound, `RieszDigits, `SparseSpectrum, `RieszProduct, `DiscreteEquation, `BandConstruction, `NineSymbol, `NineTaper, `NineCutoffs, `RieszResponse, `RieszFactors, `DensityLayer, `SiteRelations, `SiteGeometry, `SiteSeparation, `SiteLevel, `SiteLift, `SiteFamily, `NineTree, `SevenSymbols, `CyclicModes, `CyclicCutoff, `CyclicBand, `SiteSigns, `SiteNet, `SiteBalance, `CyclicFourth, `CyclicClip, `CyclicRestore, `SiteDensity, `SiteTails, `SiteWeights, `SevenCost, `NineBudget, `NineNormal, `NineRearrange, `NineGrid, `CircleKernels, `SiteRatios, `SiteFrequencies, `SiteReadiness, `DensityTail, `RateCalculus, `DensityInputs, `DensityChanges, `DensityFactors, `DensityRealization, `EnvelopeSeries, `EnvelopeBasic, `NineLayout, `NineLevels, `NineSampling, `NineLinear, `EnvelopeBudget, `EnvelopePeak, `EnvelopeAbsorption, `OtherTails, `OtherMixing, `OtherBounds]
+  let modules := #[`ExactObservations, `AtomicAssembly, `UniformCorrection, `AtomicSupport, `Bilateral, `Sampling, `Mellin, `IntervalSplit, `ExplicitRows, `RescaleRows, `ContinuousMellin, `RescaleIntervals, `MainIntegral, `PhysicalBounds, `Theorem11, `ReturnBridge, `MomentGerm, `PaperConstruction, `SideSpectrum, `SideSequence, `FiveConvolution, `ThreeEstimates, `SideWeights, `CentralLayers, `PoissonLaw, `CentralLaplace, `SideJet, `SideWindows, `ScalarEstimates, `ProfileDecay, `Assembly11, `CentralSeries, `CentralVolterra, `WeightedPerturbation, `AnalyticWindow, `CubicalPrep, `ConvexHomeos, `SideBaseline, `SideMotion, `ReturnLaw, `CentralBranch, `CentralProfile, `CubicalSperner, `UnitCubeFixed, `BetaBridge, `CentralLevels, `CentralEquation, `Brouwer, `SideDisplacement, `SideTransport, `FejerBands, `CylinderFourier, `SectionTen, `SideContraction, `SideLemma, `Reductions, `CentralShape, `CentralSmooth, `CentralProduct, `CentralGaussian, `NineBands, `UnitHaar, `CentralIBP, `CentralDecay, `UnitDensity, `CentralTransform, `CentralLower, `NinePicard, `NineAnalytic, `NineSamples, `CentralWindow, `CentralConclusion, `FejerFixed, `SiteTree, `SiteRealization, `NineQ, `NineCorrection, `SiteScale, `DiscreteBall, `SiteSamples, `NineConvolution, `NineMultiplier, `NineSampleBound, `RieszDigits, `SparseSpectrum, `RieszProduct, `DiscreteEquation, `BandConstruction, `NineSymbol, `NineTaper, `NineCutoffs, `RieszResponse, `RieszFactors, `DensityLayer, `SiteRelations, `SiteGeometry, `SiteSeparation, `SiteLevel, `SiteLift, `SiteFamily, `NineTree, `SevenSymbols, `CyclicModes, `CyclicCutoff, `CyclicBand, `SiteSigns, `SiteNet, `SiteBalance, `CyclicFourth, `CyclicClip, `CyclicRestore, `SiteDensity, `SiteTails, `SiteWeights, `SevenCost, `NineBudget, `NineNormal, `NineRearrange, `NineGrid, `CircleKernels, `SiteRatios, `SiteFrequencies, `SiteReadiness, `DensityTail, `RateCalculus, `DensityInputs, `DensityChanges, `DensityFactors, `DensityRealization, `EnvelopeSeries, `EnvelopeBasic, `NineLayout, `NineLevels, `NineSampling, `NineLinear, `EnvelopeBudget, `EnvelopePeak, `EnvelopeAbsorption, `OtherTails, `OtherMixing, `OtherBounds, `EnvelopeSlopes, `EnvelopeQuotient, `EnvelopeDerivatives, `EnvelopeDominant, `NineCauchy, `NineRemainder, `NineGrowth, `NineHigher, `SiteSymbolIdentity, `CircleGrid, `NineInitial, `NineExterior, `NineConclusion, `NineLine, `AnchorIdentity, `CircleMultiplier, `EightBase, `OffAnchorResidual, `OffAnchorDecay, `OffAnchorSymbol, `OffAnchorCost, `EightTaylor, `EightSymbols, `SiteZeroMode, `CircleShift, `ExteriorRate, `ExteriorBands, `ConcreteAssembly, `CircleSynthesis, `SevenAnchor, `SevenSites, `ExteriorDerivatives, `ExteriorEstimate, `CircleTotal, `NineConcrete, `IntegerRegroup, `CircleAssembly, `CircleEvidence, `CircleModel, `IntegerRows, `CircleWeights, `WalkStatement, `CircleLevel, `PaperFrequencies, `Counterexample, `CentralCoefficient, `ManuscriptPeak, `PlainStatement, `WalkCorollaries, `MathlibWalkStatement, `CompareWalk]
+  -- The types of the public results may use Lean core and mathlib alone.
+  -- Their proof terms use the entire construction.
+  let plain := #[`AbsoluteMoment.Atomic.gaussian_displacement_counterexample,
+    `AbsoluteMoment.Atomic.any_finite_moments, `AbsoluteMoment.Atomic.sqrt_n_walk,
+    `AbsoluteMoment.Atomic.Walk.simultaneous, `AbsoluteMoment.Atomic.Walk.original_units]
+  for thm in plain do
+    let ci ← getConstInfo thm
+    unless ci matches .thmInfo _ do throwError "{thm} is not a theorem"
+    let cs := ci.type.getUsedConstants
+    for ref in cs do
+      let some m := env.getModuleIdxFor? ref | throwError "No source module for {ref}"
+      let origin := env.allImportedModuleNames[m.toNat]!.getRoot
+      unless #[`Init, `Mathlib].contains origin do
+        throwError "Nonstandard constant {ref} from {origin} in the statement of {thm}"
+    logInfo m!"Standard type checked for {thm} ({cs.size} constants from Init or Mathlib)"
   let allowed := #[`propext, `Classical.choice, `Quot.sound]
   let mut decls := #[]
   let mut counts := Array.replicate modules.size 0

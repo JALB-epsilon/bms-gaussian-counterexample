@@ -67,7 +67,7 @@ theorem paperLaw_of_profiles {j r : ℕ} {b : Budget (4*j+6) r}
     exact ⟨2*π*q, by rwa [mainCells_grid hφ]⟩
   have hequiv (k : ℕ) := scaled_mass_integrable_pow_iff (x := loc fiveRep)
     (hd.mass_pos hσ0 hw) (inv_ne_zero hσ0.ne') k
-  refine ⟨X, ?_, ?_, hmain.asymmetric hnon, hpair.observations, ?_, ?_⟩
+  refine ⟨X, ?_, ?_, hmain.asymmetric hnon, hpair.observations, ?_, ?_, ?_⟩
   · exact (mem_ae_iff_prob_eq_one hmain.countable.measurableSet).mp hmain.concentrated
   · intro y hy
     have he : σ * (y / σ) = y := mul_div_cancel₀ _ hσ0.ne'
@@ -82,5 +82,10 @@ theorem paperLaw_of_profiles {j r : ℕ} {b : Budget (4*j+6) r}
   · apply cutoff_of_not_integrable
     rw [hmeasure]
     exact mt (hequiv _).mp (hd.next_not_summable hσ hw rfl)
+  · obtain ⟨ε,hε,he⟩ := Metric.eventually_nhds_iff.mp (hmain.central_germ hσ0 hν hΦ h0)
+    refine ⟨ε,hε,fun t ht => ?_⟩
+    rw [he (show dist t 0 < ε by simpa using ht), Complex.ofReal_im]
+
+#print axioms paperLaw_of_profiles
 
 end AbsoluteMoment.Atomic

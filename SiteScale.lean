@@ -6,7 +6,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 N is a power of two. A level doubles the grid size and adds 2d plus
 (q−1)e digits. The auxiliary depth at level zero is D₋₁ = 0.
-All remaining choices are explicit functions of N.
+The grid sizes and integer depths are explicit functions of N.
 -/
 
 open Set Filter Real

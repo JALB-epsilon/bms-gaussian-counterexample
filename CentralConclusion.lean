@@ -2,7 +2,7 @@ import CentralWindow
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 
 /-!
-# Lemma 2.2
+# Lemma 2.2. Central cancellation and inverse Fourier bounds
 
 This file supplies the central estimate of the construction for every
 j ≥ 1 and every positive return constant cD. All three Fourier bounds

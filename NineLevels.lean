@@ -4,7 +4,7 @@ import NineLayout
 # Summing levels within a frequency band
 
 The weight K⁴(1+|y|)² is applied before summing the signed levels.
-The same majorant works for all bands and all spatial points.
+The sum of the level bounds is uniform in the band and in y.
 The principal multipliers add to the identity under the band integral.
 -/
 

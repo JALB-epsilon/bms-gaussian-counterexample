@@ -2,13 +2,11 @@
 
 The side profile removes an infinite sequence of small real errors. At time $n$ the same profile appears through its $n$-th power. The proof chooses all its Fourier coefficients together.
 
-Module links below open individual source files.
-
 ## Statement and normalization
 
-The theorem `AbsoluteMoment.Atomic.Side.side_lemma` in [`SideLemma`](../SideLemma.lean) proves `Construction.SideLemma B` for every natural number $B$. The statement is in [`ThreeEstimates`](../ThreeEstimates.lean). It holds for all sufficiently large real $\sigma$. Fix $z_0=1$, $|z_q|\le1$ for $q\in\mathbb Z$, and real $r_n$ with $|r_n|\le\sigma^{-9n}$ for every $n\ge1$. Set $\delta=\sigma^{-4}$. One continuous $G$, zero outside $[-1,1]$, satisfies
+The theorem `AbsoluteMoment.Atomic.Side.side_lemma` in [`SideLemma`](../SideLemma.lean) proves `Construction.SideLemma B` for every natural number $B$. The statement is in [`ThreeEstimates`](../ThreeEstimates.lean). It holds for all sufficiently large real $\sigma$. Fix $z_0=1$, $|z_q|\le1$ for $q\in\mathbb Z$, and real $r_n$ with $|r_n|\le\sigma^{-9n}$ for every $n\ge1$. Set $\epsilon=\sigma^{-4}$. One continuous $G$, zero outside $[-1,1]$, satisfies
 $$
- \Re\int_{-1}^1 \delta^n G(w)^n
+ \Re\int_{-1}^1 \epsilon^n G(w)^n
    \sum_{q\in\mathbb Z}\frac{z_q^n}{(\pi/2+2\pi q+w/\sigma)^2}\,dw=r_n
  \qquad(n\ge1).
 $$
@@ -37,7 +35,7 @@ Lean indexes the coefficients by all natural numbers. The zero mode has no effec
 
 ## The diagonal term
 
-Write $B_q=\pi/2+2\pi q$, $p_q=1/(\sigma B_q)$ and $c_n=\Re\sum_q B_q^{-2} z_q^n$. Let $M_n(a)$ be the real integral above with $G=G_a$ and $\delta=1$. For $V=U_a-U_b$,
+Write $B_q=\pi/2+2\pi q$, $p_q=1/(\sigma B_q)$ and $c_n=\Re\sum_q B_q^{-2} z_q^n$. Let $M_n(a)$ be the real integral above with $G=G_a$ and $\epsilon=1$. For $V=U_a-U_b$,
 $$
  \frac{w_a'}{(1+p w_a)^2}-\frac{w_b'}{(1+p w_b)^2}
  =\left(\frac{V}{(1+p w_a)(1+p w_b)}\right)'.
@@ -62,7 +60,7 @@ On the period-two interval the sample has index $-4Kn$. Its weight is at least $
 
 The iteration is
 $$
- a_n\longmapsto a_n+\frac{4}{n c_n}\bigl(r_n/\delta^n-M_n(a)\bigr).
+ a_n\longmapsto a_n+\frac{4}{n c_n}\bigl(r_n/\epsilon^n-M_n(a)\bigr).
 $$
 First choose $K$ large enough to make the baseline small. Then choose $\sigma$ large enough for the prescribed errors and for contraction. The resulting single fixed point gives the identities for every $n$.
 

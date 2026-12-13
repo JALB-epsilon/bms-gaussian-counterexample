@@ -4,10 +4,10 @@ import Mathlib.Analysis.Analytic.IsolatedZeros
 /-!
 # Exact factorization for the Fourier estimates
 
-Use x = w / W, β = a W^p and γ = a W^(p+2)/2, where
+Use x = w / W, q₁ = a W^p and q₂ = a W^(p+2)/2, where
 a = κ / 2^(J+1). Two divided differences factor the entire perturbation
 as a multiple of |w|^(p+2) times a Gaussian and a smooth function of
-(β, γ, |x|). This puts the required derivative bounds on a compact set.
+(q₁, q₂, |x|). This puts the required derivative bounds on a compact set.
 -/
 
 open MeasureTheory Set Filter Real

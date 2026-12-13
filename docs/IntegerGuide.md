@@ -35,4 +35,13 @@ $$
 
 The envelope $B$ is even and strictly positive. The zero impulse contributes $R/4$ to the lowest band and zero to all other bands. The theorem `IntegerBands.solve_discrete` therefore needs the quantitative estimate $\|\mathcal F(u)-u\|_{\mathcal Y}\le3R/4$ on the whole admissible set. It proves coordinate continuity from continuity of the individual rate functions using [UnitDensity.lean](../UnitDensity.lean).
 
-At a fixed point, $\mathcal F(u)=(R/4)\mathbf 1_{\{k=0\}}$. Undoing the normalization gives $\lambda=RB(0)/4>0$ and $F_k=0$ for $k\ne0$. The proof uses no contraction of the full discrete map. [BandConstruction.lean](../BandConstruction.lean) transfers these equations for the selected measure to the real-frequency solver. Deriving the quantitative estimate from the chosen sites and weights is an additional obligation.
+At a fixed point, $\mathcal F(u)=(R/4)\mathbf 1_{\{k=0\}}$. Undoing the normalization gives $\lambda=RB(0)/4>0$ and $F_k=0$ for $k\ne0$. The proof uses no contraction of the full discrete map. [BandConstruction.lean](../BandConstruction.lean) transfers these equations for the selected measure to the real-frequency solver. The quantitative estimate follows from [CircleAssembly.lean](../CircleAssembly.lean).
+
+
+## The estimate for the actual grid
+
+[IntegerRegroup.lean](../IntegerRegroup.lean) groups the absolutely convergent sum over integer units by the last class of each representative. [IntegerRows.lean](../IntegerRows.lean) separates the anchor. For either sign, [CircleModel.lean](../CircleModel.lean) writes the affine model as its impulse at zero, its diagonal, and the shifted copies produced by the finite grid.
+
+[CircleWeights.lean](../CircleWeights.lean) controls the loss from discrete sampling and from the diagonal cutoff. [CircleLevel.lean](../CircleLevel.lean) bounds the Taylor error, the remaining representatives, and the aliases. Its `level_bound` and `level_sum` use the same signed grid and displacement. The uniform error per level is at most $C N^{-30}$ times a weight summable over the levels, uniformly in the frequency band.
+
+[CircleTotal.lean](../CircleTotal.lean) sums the errors and includes the exterior contribution at zero. Since $R=N^{-20}$, the resulting bound is below $3R/4$ once $N$ is sufficiently large. [CircleAssembly.lean](../CircleAssembly.lean) proves this for every trial on the ball, before taking the fixed point.

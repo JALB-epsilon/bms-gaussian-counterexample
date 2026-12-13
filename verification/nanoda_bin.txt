@@ -1,9 +1,9 @@
-nanoda_bin full141.json
+nanoda_bin full192.json
 axiom propext {a b : Prop} : Iff a b → Eq a b
 
 axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
 
 axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
 
-Checked 65461 declarations with no errors
+Checked 67290 declarations with no errors
 Exit code 0
