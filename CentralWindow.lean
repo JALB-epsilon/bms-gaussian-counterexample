@@ -127,4 +127,3 @@ theorem factor_uniform {D : ℝ → ℝ} {R : ℝ} (h : Branch (order j) (power 
   exact he _ ha _ hw
 
 end AbsoluteMoment.Atomic.Central
-

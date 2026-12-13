@@ -879,8 +879,6 @@ lemma ccc_fun_is_insert_index I (hs : simplex SC n1 I) :
   apply ccc_fun_strict_mono SC I hs
 }
 
-
-
 lemma ccc_fun_case_D_iff {m} I (hs : simplex SC m I) :
     case_D SC I ↔ ccc_fun SC I (Fin.last m) = Fin.last SC.n := by {
   have h1 : (ccc_fun SC I (Fin.last m) = Fin.last SC.n) ↔ ∀ k, I 0 k ≠ I (Fin.last m) k  := by {
@@ -1517,8 +1515,6 @@ lemma case_A_not_zero I (h1 : case_A SC I) J
   rfl
 }
 
-
-
 lemma case_ABC_count_disj {hn1 : n1 + 1 = SC.n} I k1 q
     (hABC : ∀ i, I i k1 = q) : Finset.card { J | is_face SC I J}
     = Finset.card {J | I = @delete_vertex SC n1 hn1 0 J ∧ is_face SC I J}
@@ -1645,4 +1641,3 @@ lemma parent_count {hn1 : n1 + 1 = SC.n} I (hs : simplex SC n1 I) :
 }
 
 end IndependentBrouwer
-

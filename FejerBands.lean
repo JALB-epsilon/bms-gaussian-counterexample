@@ -190,4 +190,3 @@ lemma coefficient_bound {s : Finset ℤ} {u : Seq} {R : ℝ}
     _ = _ := by simp
 
 end IntegerBands
-

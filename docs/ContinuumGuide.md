@@ -46,6 +46,8 @@ $$
 $$
 The grid supplies disjoint residue classes and an involution that reverses the sign. The sample is constant on its class and zero outside the union of the classes. The class weight $H_\ell$ in `SampleBounds` accounts for decay at higher levels. The sum of these weights divided by the corresponding powers of $\rho$ is the summability condition in Section 10.
 
-## Remaining inputs
+## Sampling and the linear estimate
 
-The abstract iteration requires a small initial displacement and a contraction estimate. The current sample interface assumes its quantitative bound and summability. The construction must still supply the symbol and grid estimates and derive the two bounds for the actual continuous operator. The implication from these bounds to a holomorphic solution on a common disk is proved. These inputs remain separate from the completed side profile.
+The concrete grid in [NineCutoffs.lean](../NineCutoffs.lean) supplies the cutoff functions. The theorem `grid_samples` derives the quantitative sample bound once the weighted grid sum is supplied. [NineSampling.lean](../NineSampling.lean) controls the contribution from shifted frequencies. In [NineLinear.lean](../NineLinear.lean), `Layout.linear_bound` proves the linear estimate from the envelope and site assumptions in [SevenSymbols.lean](../SevenSymbols.lean).
+
+The fixed-point proof needs all components of `System.Estimates`, including the initial error and a Lipschitz bound on the nonlinear term. The entries of `BandInput` must hold simultaneously for the same law on the units. See [the construction guide](Construction.md).

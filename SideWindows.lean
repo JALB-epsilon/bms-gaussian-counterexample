@@ -236,4 +236,3 @@ theorem inner_moment (k : ℤ) :
 
 end
 end AbsoluteMoment.Atomic.Side
-

@@ -300,4 +300,3 @@ theorem fixed_point_unit_cube_isFixedPt (f : C(@unit_cube n, @unit_cube n)) :
   simpa [Function.IsFixedPt] using fixed_point_unit_cube f
 
 end IndependentBrouwer
-

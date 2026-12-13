@@ -180,4 +180,3 @@ theorem sampleMass_summable (hJ : (S.N:ℝ)^200 ≤ J) :
     (div_nonneg (S.sampleMass_bound _).1 (pow_pos hp _).le)
 
 end SectionFive.Scale
-

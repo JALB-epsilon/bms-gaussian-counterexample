@@ -131,4 +131,3 @@ lemma parent_relation (w : ZMod (S.n (ℓ+1)) → ZMod S.L)
 
 end Level
 end SectionFive.Scale
-

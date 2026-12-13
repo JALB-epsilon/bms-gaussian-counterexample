@@ -121,4 +121,3 @@ theorem Data.equation {σ : ℝ} (h : Data J p D R κ T)
   · exact fun _ hu => h.actual_one_le (by linarith [h.large])
 
 end AbsoluteMoment.Atomic.Central
-

@@ -95,4 +95,3 @@ lemma Localized.multiply_reflect (h : Localized N W E g) (hC : 0 < C)
   simpa only [Pi.mul_apply,neg_neg] using (h.reflect.multiply hC hf).reflect
 
 end AbsoluteMoment.Atomic.Central
-

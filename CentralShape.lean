@@ -160,4 +160,3 @@ lemma Branch.shape_regular (h : Branch J p D R) :
     (hL.mul ((divided_exp (Y (q,x))).contDiffAt.comp _ hY))
 
 end AbsoluteMoment.Atomic.Central
-

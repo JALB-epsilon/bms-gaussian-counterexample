@@ -204,4 +204,3 @@ theorem Q_holo (η : Measure Units₅) [IsProbabilityMeasure η] {J M : ℝ}
 
 end
 end SectionNine
-

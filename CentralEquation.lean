@@ -121,4 +121,3 @@ theorem central_equation (hj : 1 ≤ j) :
 #print axioms central_equation
 
 end AbsoluteMoment.Atomic.Central
-

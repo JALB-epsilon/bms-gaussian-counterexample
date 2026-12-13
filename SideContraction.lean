@@ -156,4 +156,3 @@ theorem update_solution (hσ : 4 ≤ σ) (hz : ∀ q, ‖z q‖ ≤ 1)
 
 end
 end AbsoluteMoment.Atomic.Side
-

@@ -1,0 +1,368 @@
+def AbsoluteMoment.Atomic.Theorem11 : Prop :=
+∃ j₀, ∀ (j : ℕ), j₀ ≤ j → ∃ σ, 1 < σ ∧ ∃ μ, PaperLaw j σ μ
+structure AbsoluteMoment.Atomic.PaperLaw (j : ℕ) (σ : ℝ) (μ : MeasureTheory.ProbabilityMeasure ℝ) : Prop
+number of parameters: 3
+fields:
+  AbsoluteMoment.Atomic.PaperLaw.concentrated : ↑μ {x | σ * x ∈ baseFive} = 1
+  AbsoluteMoment.Atomic.PaperLaw.atoms : ∀ y ∈ baseFive, 0 < ↑μ {x | σ * x = y}
+  AbsoluteMoment.Atomic.PaperLaw.asymmetric : ∀ (c : ℝ), MeasureTheory.Measure.map (fun x => 2 * c - x) ↑μ ≠ ↑μ
+  AbsoluteMoment.Atomic.PaperLaw.readings : ∀ (n : ℕ),
+      0 < n → ∫ (x : Fin n → ℝ), |∑ i, x i| ∂↑(MeasureTheory.ProbabilityMeasure.pi fun x => μ) = √(2 * ↑n / Real.pi)
+  AbsoluteMoment.Atomic.PaperLaw.moments : ∀ k ≤ 4 * j + 4, MomentMatches μ k
+  AbsoluteMoment.Atomic.PaperLaw.cutoff : ∫⁻ (x : ℝ), ENNReal.ofReal (|x| ^ (4 * j + 5)) ∂↑μ = ⊤
+constructor:
+  AbsoluteMoment.Atomic.PaperLaw.mk {j : ℕ} {σ : ℝ} {μ : MeasureTheory.ProbabilityMeasure ℝ}
+    (concentrated : ↑μ {x | σ * x ∈ baseFive} = 1) (atoms : ∀ y ∈ baseFive, 0 < ↑μ {x | σ * x = y})
+    (asymmetric : ∀ (c : ℝ), MeasureTheory.Measure.map (fun x => 2 * c - x) ↑μ ≠ ↑μ)
+    (readings :
+      ∀ (n : ℕ),
+        0 < n → ∫ (x : Fin n → ℝ), |∑ i, x i| ∂↑(MeasureTheory.ProbabilityMeasure.pi fun x => μ) = √(2 * ↑n / Real.pi))
+    (moments : ∀ k ≤ 4 * j + 4, MomentMatches μ k) (cutoff : ∫⁻ (x : ℝ), ENNReal.ofReal (|x| ^ (4 * j + 5)) ∂↑μ = ⊤) :
+    PaperLaw j σ μ
+def AbsoluteMoment.Atomic.MomentMatches : MeasureTheory.ProbabilityMeasure ℝ → ℕ → Prop :=
+fun μ k =>
+  MeasureTheory.Integrable (fun x => x ^ k) ↑μ ∧
+    ∫ (x : ℝ), x ^ k ∂↑μ = ∫ (x : ℝ), x ^ k ∂ProbabilityTheory.gaussianReal 0 1
+def AbsoluteMoment.Prefix.absSumMoment : MeasureTheory.ProbabilityMeasure ℝ → ℕ → ℝ :=
+fun μ n => ∫ (x : Fin n → ℝ), |∑ i, x i| ∂↑(AbsoluteMoment.Prefix.iidProduct μ n)
+def AbsoluteMoment.Atomic.Counterexample : MeasureTheory.ProbabilityMeasure ℝ → Prop :=
+fun P => AbsoluteMoment.ExactLaw P ∧ 0 < ↑P {0} ∧ ∀ (m : ℝ) (v : NNReal), ↑P ≠ ProbabilityTheory.gaussianReal m v
+def AbsoluteMoment.Atomic.HarmonicConstruction : ℕ → Prop :=
+fun j =>
+  ∃ ι G η lam K U lo hi r B D W,
+    MeasureTheory.IsProbabilityMeasure η ∧
+      ReturnBridge.PowerData η (Construction.order j) lam K U B D ∧
+        0 < lam ∧
+          (∃ m, (AtomicMellin.padicZ η (Construction.order j) m).im ≠ 0) ∧
+            PoissonLaw.CylinderBounds η lo hi ∧ SectionTen.SamplesOn G (Construction.order j) D r W
+structure ReturnBridge.PowerData (η : MeasureTheory.Measure AtomicMellin.Units₅) (J lam K U : ℝ) (B : ℝ → ℝ)
+  (D : ℂ → ContinuousMellin.Samples) : Prop
+number of parameters: 7
+fields:
+  ReturnBridge.PowerData.pos : 0 < J
+  ReturnBridge.PowerData.bound : 0 ≤ K
+  ReturnBridge.PowerData.decay : ∀ᶠ (z : ℂ) in nhds 0,
+      ∀ (g : ℤ) (m : ContinuousMellin.Site), ‖D z g m‖ ≤ K * ‖z‖ ^ 2 / (1 + |↑g|) ^ 2
+  ReturnBridge.PowerData.average : AtomicMellin.F (AtomicMellin.padicZ η J) J 0 = ↑lam
+  ReturnBridge.PowerData.harmonics : ∀ (k : ℤ), k ≠ 0 → AtomicMellin.F (AtomicMellin.padicZ η J) J k = 0
+  ReturnBridge.PowerData.envelope : ∀ (ξ : ℝ), B ξ ≠ 0
+  ReturnBridge.PowerData.correction : ∀ᶠ (z : ℂ) in nhds 0, ∀ (ξ : ℝ), ContinuousMellin.Q η J U B z (D z) ξ = 0
+constructor:
+  ReturnBridge.PowerData.mk {η : MeasureTheory.Measure AtomicMellin.Units₅} {J lam K U : ℝ} {B : ℝ → ℝ}
+    {D : ℂ → ContinuousMellin.Samples} (pos : 0 < J) (bound : 0 ≤ K)
+    (decay : ∀ᶠ (z : ℂ) in nhds 0, ∀ (g : ℤ) (m : ContinuousMellin.Site), ‖D z g m‖ ≤ K * ‖z‖ ^ 2 / (1 + |↑g|) ^ 2)
+    (average : AtomicMellin.F (AtomicMellin.padicZ η J) J 0 = ↑lam)
+    (harmonics : ∀ (k : ℤ), k ≠ 0 → AtomicMellin.F (AtomicMellin.padicZ η J) J k = 0) (envelope : ∀ (ξ : ℝ), B ξ ≠ 0)
+    (correction : ∀ᶠ (z : ℂ) in nhds 0, ∀ (ξ : ℝ), ContinuousMellin.Q η J U B z (D z) ξ = 0) :
+    ReturnBridge.PowerData η J lam K U B D
+structure PoissonLaw.CylinderBounds (η : MeasureTheory.Measure AtomicMellin.Units₅) (lo hi : ℝ) : Prop
+number of parameters: 3
+fields:
+  PoissonLaw.CylinderBounds.lo_pos : 0 < lo
+  PoissonLaw.CylinderBounds.hi_pos : 0 < hi
+  PoissonLaw.CylinderBounds.lower : ∀ (s : ℕ) (x : FiveResidue),
+      FiveConvolution.depth x = s + 1 → lo / 5 ^ (s + 1) ≤ η.real {u | PoissonLaw.jump s u = x}
+  PoissonLaw.CylinderBounds.upper : ∀ (s : ℕ) (x : FiveResidue),
+      FiveConvolution.depth x = s + 1 → η.real {u | PoissonLaw.jump s u = x} ≤ hi / 5 ^ (s + 1)
+constructor:
+  PoissonLaw.CylinderBounds.mk {η : MeasureTheory.Measure AtomicMellin.Units₅} {lo hi : ℝ} (lo_pos : 0 < lo)
+    (hi_pos : 0 < hi)
+    (lower :
+      ∀ (s : ℕ) (x : FiveResidue),
+        FiveConvolution.depth x = s + 1 → lo / 5 ^ (s + 1) ≤ η.real {u | PoissonLaw.jump s u = x})
+    (upper :
+      ∀ (s : ℕ) (x : FiveResidue),
+        FiveConvolution.depth x = s + 1 → η.real {u | PoissonLaw.jump s u = x} ≤ hi / 5 ^ (s + 1)) :
+    PoissonLaw.CylinderBounds η lo hi
+structure SectionTen.Grid.{u_1} (ι : Type u_1) : Type u_1
+number of parameters: 1
+fields:
+  SectionTen.Grid.anchor : ι → AtomicMellin.Sites 5
+  SectionTen.Grid.level : ι → ℕ
+  SectionTen.Grid.pos : ∀ (i : ι), 0 < self.level i
+  SectionTen.Grid.flip : ι ≃ ι
+  SectionTen.Grid.flip_anchor : ∀ (i : ι), self.anchor (self.flip i) = (AtomicMellin.reflect 5) (self.anchor i)
+  SectionTen.Grid.flip_level : ∀ (i : ι), self.level (self.flip i) = self.level i
+  SectionTen.Grid.exclusive : ∀ (m : AtomicMellin.Sites 5) (i j : ι),
+      5 ^ self.level i ∣ ↑m - ↑(self.anchor i) → 5 ^ self.level j ∣ ↑m - ↑(self.anchor j) → i = j
+constructor:
+  SectionTen.Grid.mk.{u_1} {ι : Type u_1} (anchor : ι → AtomicMellin.Sites 5) (level : ι → ℕ)
+    (pos : ∀ (i : ι), 0 < level i) (flip : ι ≃ ι)
+    (flip_anchor : ∀ (i : ι), anchor (flip i) = (AtomicMellin.reflect 5) (anchor i))
+    (flip_level : ∀ (i : ι), level (flip i) = level i)
+    (exclusive :
+      ∀ (m : AtomicMellin.Sites 5) (i j : ι), 5 ^ level i ∣ ↑m - ↑(anchor i) → 5 ^ level j ∣ ↑m - ↑(anchor j) → i = j) :
+    SectionTen.Grid ι
+structure SectionTen.SamplesOn.{u_1} {ι : Type u_1} (G : SectionTen.Grid ι) (J : ℝ) (D : ℂ → ContinuousMellin.Samples)
+  (r : ℝ) (W : ι → ℝ) : Prop
+number of parameters: 6
+fields:
+  SectionTen.SamplesOn.radius : 0 < r
+  SectionTen.SamplesOn.nonneg : ∀ (i : ι), 0 ≤ W i
+  SectionTen.SamplesOn.summable : Summable fun i => W i / AtomicMellin.rho 5 J ^ G.level i
+  SectionTen.SamplesOn.on_class : ∀ z ∈ Metric.ball 0 r,
+      ∀ (g : ℕ) (i : ι) (m : AtomicMellin.Sites 5), G.hits i m → D z (↑g) m = D z (↑g) (G.anchor i)
+  SectionTen.SamplesOn.outside : ∀ z ∈ Metric.ball 0 r,
+      ∀ (g : ℕ) (m : AtomicMellin.Sites 5), (∀ (i : ι), ¬G.hits i m) → D z (↑g) m = 0
+  SectionTen.SamplesOn.diff : ∀ (g : ℕ) (i : ι), DifferentiableOn ℂ (fun z => D z (↑g) (G.anchor i)) (Metric.ball 0 r)
+  SectionTen.SamplesOn.even : ∀ z ∈ Metric.ball 0 r, ∀ (g : ℕ) (i : ι), D (-z) (↑g) (G.anchor i) = D z (↑g) (G.anchor i)
+  SectionTen.SamplesOn.reflect : ∀ (z : ℝ),
+      ↑z ∈ Metric.ball 0 r →
+        ∀ (g : ℕ) (i : ι), D (↑z) (↑g) (G.anchor (G.flip i)) = (starRingEnd ℂ) (D (↑z) (↑g) (G.anchor i))
+  SectionTen.SamplesOn.bound : ∀ z ∈ Metric.ball 0 r,
+      ∀ (g : ℕ) (i : ι), ‖D z (↑g) (G.anchor i)‖ ≤ W i * ‖z‖ ^ 2 / (1 + |↑g|) ^ 2
+constructor:
+  SectionTen.SamplesOn.mk.{u_1} {ι : Type u_1} {G : SectionTen.Grid ι} {J : ℝ} {D : ℂ → ContinuousMellin.Samples}
+    {r : ℝ} {W : ι → ℝ} (radius : 0 < r) (nonneg : ∀ (i : ι), 0 ≤ W i)
+    (summable : Summable fun i => W i / AtomicMellin.rho 5 J ^ G.level i)
+    (on_class :
+      ∀ z ∈ Metric.ball 0 r,
+        ∀ (g : ℕ) (i : ι) (m : AtomicMellin.Sites 5), G.hits i m → D z (↑g) m = D z (↑g) (G.anchor i))
+    (outside : ∀ z ∈ Metric.ball 0 r, ∀ (g : ℕ) (m : AtomicMellin.Sites 5), (∀ (i : ι), ¬G.hits i m) → D z (↑g) m = 0)
+    (diff : ∀ (g : ℕ) (i : ι), DifferentiableOn ℂ (fun z => D z (↑g) (G.anchor i)) (Metric.ball 0 r))
+    (even : ∀ z ∈ Metric.ball 0 r, ∀ (g : ℕ) (i : ι), D (-z) (↑g) (G.anchor i) = D z (↑g) (G.anchor i))
+    (reflect :
+      ∀ (z : ℝ),
+        ↑z ∈ Metric.ball 0 r →
+          ∀ (g : ℕ) (i : ι), D (↑z) (↑g) (G.anchor (G.flip i)) = (starRingEnd ℂ) (D (↑z) (↑g) (G.anchor i)))
+    (bound : ∀ z ∈ Metric.ball 0 r, ∀ (g : ℕ) (i : ι), ‖D z (↑g) (G.anchor i)‖ ≤ W i * ‖z‖ ^ 2 / (1 + |↑g|) ^ 2) :
+    SectionTen.SamplesOn G J D r W
+structure AbsoluteMoment.Atomic.BandInput (j : ℕ) : Type
+number of parameters: 1
+fields:
+  AbsoluteMoment.Atomic.BandInput.tree : SectionSix.Tree
+  AbsoluteMoment.Atomic.BandInput.ψ : SectionNine.Family
+  AbsoluteMoment.Atomic.BandInput.C : ℝ
+  AbsoluteMoment.Atomic.BandInput.R : ℝ
+  AbsoluteMoment.Atomic.BandInput.U : ℝ
+  AbsoluteMoment.Atomic.BandInput.B : ℝ → ℝ
+  AbsoluteMoment.Atomic.BandInput.h : IntegerBands.Seq → self.tree.Target
+  AbsoluteMoment.Atomic.BandInput.f : IntegerBands.Seq → ℕ → UnitDensity.Layer
+  AbsoluteMoment.Atomic.BandInput.bands : SectionNine.Bands self.ψ self.C
+  AbsoluteMoment.Atomic.BandInput.radius : 0 < self.R
+  AbsoluteMoment.Atomic.BandInput.even : ∀ (x : ℝ), self.B (-x) = self.B x
+  AbsoluteMoment.Atomic.BandInput.pos : ∀ (x : ℝ), 0 < self.B x
+  AbsoluteMoment.Atomic.BandInput.realizes : ∀ u ∈ IntegerBands.admissible self.ψ self.R,
+      self.tree.Realization (Construction.order j) (self.h u) (self.f u)
+  AbsoluteMoment.Atomic.BandInput.nonreal : ∀ u ∈ IntegerBands.admissible self.ψ self.R, ∃ ℓ r, (self.h u ℓ r).im ≠ 0
+  AbsoluteMoment.Atomic.BandInput.continuous : ∀ (m : AtomicMellin.Sites 5) (k : ℕ),
+      ContinuousOn (fun u => UnitHaar.increment (Construction.order j) m (self.f u k))
+        (IntegerBands.admissible self.ψ self.R)
+  AbsoluteMoment.Atomic.BandInput.error : ∀ u ∈ IntegerBands.admissible self.ψ self.R,
+      IntegerBands.BandBound self.ψ (3 * self.R / 4)
+        (IntegerBands.normalized (Construction.order j) self.U self.B (UnitDensity.law (self.f u)) - u)
+  AbsoluteMoment.Atomic.BandInput.line : ∀ u ∈ IntegerBands.admissible self.ψ self.R,
+      LineBounds (Construction.order j) self.U self.B (UnitDensity.law (self.f u))
+constructor:
+  AbsoluteMoment.Atomic.BandInput.mk {j : ℕ} (tree : SectionSix.Tree) (ψ : SectionNine.Family) (C R U : ℝ) (B : ℝ → ℝ)
+    (h : IntegerBands.Seq → tree.Target) (f : IntegerBands.Seq → ℕ → UnitDensity.Layer) (bands : SectionNine.Bands ψ C)
+    (radius : 0 < R) (even : ∀ (x : ℝ), B (-x) = B x) (pos : ∀ (x : ℝ), 0 < B x)
+    (realizes : ∀ u ∈ IntegerBands.admissible ψ R, tree.Realization (Construction.order j) (h u) (f u))
+    (nonreal : ∀ u ∈ IntegerBands.admissible ψ R, ∃ ℓ r, (h u ℓ r).im ≠ 0)
+    (continuous :
+      ∀ (m : AtomicMellin.Sites 5) (k : ℕ),
+        ContinuousOn (fun u => UnitHaar.increment (Construction.order j) m (f u k)) (IntegerBands.admissible ψ R))
+    (error :
+      ∀ u ∈ IntegerBands.admissible ψ R,
+        IntegerBands.BandBound ψ (3 * R / 4)
+          (IntegerBands.normalized (Construction.order j) U B (UnitDensity.law (f u)) - u))
+    (line : ∀ u ∈ IntegerBands.admissible ψ R, LineBounds (Construction.order j) U B (UnitDensity.law (f u))) :
+    BandInput j
+def AbsoluteMoment.Atomic.LineBounds : ℝ → ℝ → (ℝ → ℝ) → MeasureTheory.Measure AtomicMellin.Units₅ → Prop :=
+fun J U B η => ∃ S r R P, S.η = η ∧ S.J = J ∧ S.U = U ∧ S.B = B ∧ S.Estimates r R P
+structure SectionNine.System.Estimates (S : SectionNine.System) (r R P : ℝ) : Prop
+number of parameters: 4
+fields:
+  SectionNine.System.Estimates.disk : 0 < r
+  SectionNine.System.Estimates.radius : r ≤ 1 / 4
+  SectionNine.System.Estimates.ball_nonneg : 0 ≤ R
+  SectionNine.System.Estimates.nonneg : 0 ≤ P
+  SectionNine.System.Estimates.size : ∀ z ∈ Metric.ball 0 r, 2 * (P * ‖z‖ ^ 2) ≤ R
+  SectionNine.System.Estimates.origin : ∀ z ∈ Metric.ball 0 r, SectionNine.Bound S.ψ (S.equation z 0) (P * ‖z‖ ^ 2)
+  SectionNine.System.Estimates.difference : ∀ z ∈ Metric.ball 0 r,
+      ∀ {u v : SectionNine.Profile} {D : ℝ},
+        SectionNine.Bound S.ψ u R →
+          SectionNine.Bound S.ψ v R →
+            SectionNine.Bound S.ψ (u - v) D → SectionNine.Bound S.ψ (u - v - (S.equation z u - S.equation z v)) (D / 2)
+constructor:
+  SectionNine.System.Estimates.mk {S : SectionNine.System} {r R P : ℝ} (disk : 0 < r) (radius : r ≤ 1 / 4)
+    (ball_nonneg : 0 ≤ R) (nonneg : 0 ≤ P) (size : ∀ z ∈ Metric.ball 0 r, 2 * (P * ‖z‖ ^ 2) ≤ R)
+    (origin : ∀ z ∈ Metric.ball 0 r, SectionNine.Bound S.ψ (S.equation z 0) (P * ‖z‖ ^ 2))
+    (difference :
+      ∀ z ∈ Metric.ball 0 r,
+        ∀ {u v : SectionNine.Profile} {D : ℝ},
+          SectionNine.Bound S.ψ u R →
+            SectionNine.Bound S.ψ v R →
+              SectionNine.Bound S.ψ (u - v) D →
+                SectionNine.Bound S.ψ (u - v - (S.equation z u - S.equation z v)) (D / 2)) :
+    S.Estimates r R P
+IntegerBands.solve_discrete {ψ : SectionNine.Family} {C R J U : ℝ} {B : ℝ → ℝ}
+  {η : IntegerBands.Seq → MeasureTheory.Measure AtomicMellin.Units₅} (hp : SectionNine.Bands ψ C) (hR : 0 < R)
+  (hJ : 0 < J) (he : ∀ (x : ℝ), B (-x) = B x) (hb : ∀ (x : ℝ), 0 < B x)
+  (hμ : ∀ u ∈ IntegerBands.admissible ψ R, MeasureTheory.IsProbabilityMeasure (η u))
+  (hc :
+    ∀ (m : AtomicMellin.Sites 5), ContinuousOn (fun u => AtomicMellin.padicZ (η u) J m) (IntegerBands.admissible ψ R))
+  (herr :
+    ∀ u ∈ IntegerBands.admissible ψ R, IntegerBands.BandBound ψ (3 * R / 4) (IntegerBands.normalized J U B (η u) - u)) :
+  ∃ u ∈ IntegerBands.admissible ψ R,
+    0 < R * B 0 / 4 ∧
+      AtomicMellin.F (AtomicMellin.padicZ (η u) J) J 0 = ↑(R * B 0 / 4) ∧
+        ∀ (k : ℤ), k ≠ 0 → AtomicMellin.F (AtomicMellin.padicZ (η u) J) J k = 0
+SectionNine.System.Estimates.outputs {S : SectionNine.System} {r R P : ℝ} (h : S.Estimates r R P) (lam : ℝ)
+  (h0 : AtomicMellin.F (AtomicMellin.padicZ S.η S.J) S.J 0 = ↑lam)
+  (hf : ∀ (k : ℤ), k ≠ 0 → AtomicMellin.F (AtomicMellin.padicZ S.η S.J) S.J k = 0) :
+  ∃ D,
+    ReturnBridge.PowerData S.η S.J lam (S.L * (2 * P)) S.U S.B D ∧
+      SectionTen.SamplesOn S.scheme.grid S.J D r fun i => S.L * (2 * P) * S.H i.fst
+AbsoluteMoment.Atomic.BandInput.harmonics {j : ℕ} (A : BandInput j) : HarmonicConstruction j
+AbsoluteMoment.Atomic.theorem11_of_band_estimates (h : ∀ᶠ (j : ℕ) in Filter.atTop, Nonempty (BandInput j)) : Theorem11
+'AbsoluteMoment.Atomic.theorem11_of_band_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+def AbsoluteMoment.Atomic.Construction.CentralLemma : ℕ → Prop :=
+fun j =>
+  ∀ (cD : ℝ),
+    0 < cD → ∃ c C, 0 < c ∧ 0 < C ∧ ∀ᶠ (σ : ℝ) in Filter.atTop, ∃ Φ, Construction.CentralEstimates j cD c C σ Φ
+structure AbsoluteMoment.Atomic.Construction.CentralEstimates (j : ℕ) (cD c C σ : ℝ) (Φ : ℝ → ℝ) : Prop
+number of parameters: 6
+fields:
+  AbsoluteMoment.Atomic.Construction.CentralEstimates.continuous : Continuous Φ
+  AbsoluteMoment.Atomic.Construction.CentralEstimates.origin : Φ 0 = 1
+  AbsoluteMoment.Atomic.Construction.CentralEstimates.even : ∀ (w : ℝ), Φ (-w) = Φ w
+  AbsoluteMoment.Atomic.Construction.CentralEstimates.unit : ∀ (w : ℝ), |Φ w| ≤ 1
+  AbsoluteMoment.Atomic.Construction.CentralEstimates.support : ∀ (w : ℝ), ReturnBridge.window σ < |w| → Φ w = 0
+  AbsoluteMoment.Atomic.Construction.CentralEstimates.germ : (fun w => Φ w - Real.exp (-w ^ 2 / 2)) =O[nhds 0] fun w =>
+      |w| ^ Construction.alpha j
+  AbsoluteMoment.Atomic.Construction.CentralEstimates.equation : ∀ (n : ℕ),
+      0 < n →
+        |(∫ (w : ℝ), centralKernel Φ n w) +
+              Construction.kappa j cD σ * ↑n ^ (-Construction.order j) * ∫ (w : ℝ), Φ w ^ n| ≤
+          1 / σ ^ (25 * n)
+  AbsoluteMoment.Atomic.Construction.CentralEstimates.lower : ∀ (y : ℝ),
+      c * (Real.exp (-y ^ 2 / 2) + Construction.kappa j cD σ / Construction.rad y ^ Construction.m j) ≤
+        (inverseRow (fun w => ↑(Φ w)) y).re
+  AbsoluteMoment.Atomic.Construction.CentralEstimates.upper : ∀ (y : ℝ),
+      ‖inverseRow (fun w => ↑(Φ w)) y‖ ≤
+        C *
+          (1 / Construction.rad y ^ Construction.smooth j +
+            Construction.kappa j cD σ / Construction.rad y ^ Construction.m j)
+  AbsoluteMoment.Atomic.Construction.CentralEstimates.multiplier : ∀ (C₁ : ℝ),
+      0 < C₁ →
+        ∀ (f : ℝ → ℝ),
+          Construction.Multiplier (Construction.smooth j) (ReturnBridge.window σ) C₁ f →
+            ∀ (y : ℝ),
+              ‖inverseRow (modulatedProfile Φ f) y‖ ≤
+                C₁ * C *
+                  (1 / Construction.rad y ^ Construction.smooth j +
+                    Construction.kappa j cD σ / Construction.rad y ^ (Construction.m j + 2))
+constructor:
+  AbsoluteMoment.Atomic.Construction.CentralEstimates.mk {j : ℕ} {cD c C σ : ℝ} {Φ : ℝ → ℝ} (continuous : Continuous Φ)
+    (origin : Φ 0 = 1) (even : ∀ (w : ℝ), Φ (-w) = Φ w) (unit : ∀ (w : ℝ), |Φ w| ≤ 1)
+    (support : ∀ (w : ℝ), ReturnBridge.window σ < |w| → Φ w = 0)
+    (germ : (fun w => Φ w - Real.exp (-w ^ 2 / 2)) =O[nhds 0] fun w => |w| ^ Construction.alpha j)
+    (equation :
+      ∀ (n : ℕ),
+        0 < n →
+          |(∫ (w : ℝ), centralKernel Φ n w) +
+                Construction.kappa j cD σ * ↑n ^ (-Construction.order j) * ∫ (w : ℝ), Φ w ^ n| ≤
+            1 / σ ^ (25 * n))
+    (lower :
+      ∀ (y : ℝ),
+        c * (Real.exp (-y ^ 2 / 2) + Construction.kappa j cD σ / Construction.rad y ^ Construction.m j) ≤
+          (inverseRow (fun w => ↑(Φ w)) y).re)
+    (upper :
+      ∀ (y : ℝ),
+        ‖inverseRow (fun w => ↑(Φ w)) y‖ ≤
+          C *
+            (1 / Construction.rad y ^ Construction.smooth j +
+              Construction.kappa j cD σ / Construction.rad y ^ Construction.m j))
+    (multiplier :
+      ∀ (C₁ : ℝ),
+        0 < C₁ →
+          ∀ (f : ℝ → ℝ),
+            Construction.Multiplier (Construction.smooth j) (ReturnBridge.window σ) C₁ f →
+              ∀ (y : ℝ),
+                ‖inverseRow (modulatedProfile Φ f) y‖ ≤
+                  C₁ * C *
+                    (1 / Construction.rad y ^ Construction.smooth j +
+                      Construction.kappa j cD σ / Construction.rad y ^ (Construction.m j + 2))) :
+    Construction.CentralEstimates j cD c C σ Φ
+def AbsoluteMoment.Atomic.Construction.SideLemma : ℕ → Prop :=
+fun B =>
+  ∃ C,
+    0 < C ∧
+      ∀ᶠ (σ : ℝ) in Filter.atTop,
+        ∀ (z : ℤ → ℂ),
+          z 0 = 1 →
+            (∀ (q : ℤ), ‖z q‖ ≤ 1) →
+              ∀ (r : ℕ → ℝ), (∀ (n : ℕ), 0 < n → |r n| ≤ 1 / σ ^ (9 * n)) → ∃ G, Construction.SideEstimates B C σ z r G
+structure AbsoluteMoment.Atomic.Construction.SideEstimates (B : ℕ) (C σ : ℝ) (z : ℤ → ℂ) (r : ℕ → ℝ) (G : ℝ → ℂ) : Prop
+number of parameters: 6
+fields:
+  AbsoluteMoment.Atomic.Construction.SideEstimates.continuous : Continuous G
+  AbsoluteMoment.Atomic.Construction.SideEstimates.support : ∀ (w : ℝ), 1 < |w| → G w = 0
+  AbsoluteMoment.Atomic.Construction.SideEstimates.decay : ∀ (y : ℝ), ‖inverseRow G y‖ ≤ C / Construction.rad y ^ B
+  AbsoluteMoment.Atomic.Construction.SideEstimates.equation : ∀ (n : ℕ),
+      0 < n → (∫ (w : ℝ) in -1..1, sideKernel σ (Construction.delta σ) G z n w).re = r n
+constructor:
+  AbsoluteMoment.Atomic.Construction.SideEstimates.mk {B : ℕ} {C σ : ℝ} {z : ℤ → ℂ} {r : ℕ → ℝ} {G : ℝ → ℂ}
+    (continuous : Continuous G) (support : ∀ (w : ℝ), 1 < |w| → G w = 0)
+    (decay : ∀ (y : ℝ), ‖inverseRow G y‖ ≤ C / Construction.rad y ^ B)
+    (equation : ∀ (n : ℕ), 0 < n → (∫ (w : ℝ) in -1..1, sideKernel σ (Construction.delta σ) G z n w).re = r n) :
+    Construction.SideEstimates B C σ z r G
+def AbsoluteMoment.Atomic.Construction.ReturnsLemma : ℕ → Prop :=
+fun j =>
+  ∃ cD C₀ C₁,
+    0 < cD ∧ 0 ≤ C₀ ∧ 0 < C₁ ∧ ∀ᶠ (σ : ℝ) in Filter.atTop, ∃ ν M, Construction.ReturnEstimates j cD C₀ C₁ σ ν M
+structure AbsoluteMoment.Atomic.Construction.ReturnEstimates (j : ℕ) (cD C₀ C₁ σ : ℝ) (ν : ℝ → FiveResidue → ℝ)
+  (M : FiveResidue → ℝ → ℝ) : Prop
+number of parameters: 7
+fields:
+  AbsoluteMoment.Atomic.Construction.ReturnEstimates.data : ResidueData ν
+  AbsoluteMoment.Atomic.Construction.ReturnEstimates.nonreal : ∃ q, (residueTransform ν q 0).im ≠ 0
+  AbsoluteMoment.Atomic.Construction.ReturnEstimates.estimate : ∀ (n : ℕ),
+      0 < n →
+        ∀ (v : ℝ),
+          |v| ≤ ReturnBridge.window σ / σ →
+            ‖symReturn (residueTransform ν) n v -
+                  ↑(powerReturn cD (ReturnBridge.amplitude σ) (Construction.order j) n)‖ ≤
+              C₀ * Real.exp (-ReturnBridge.amplitude σ * ↑n / 8)
+  AbsoluteMoment.Atomic.Construction.ReturnEstimates.ratio : ∀ (u : FiveResidue) (w : ℝ),
+      |w| ≤ ReturnBridge.window σ → ν (w / σ) u / ν 0 u = 1 + Construction.small j σ * w ^ 2 * M u w
+  AbsoluteMoment.Atomic.Construction.ReturnEstimates.regular : ∀ (u : FiveResidue),
+      Construction.Multiplier (Construction.smooth j) (ReturnBridge.window σ) C₁ (M u)
+constructor:
+  AbsoluteMoment.Atomic.Construction.ReturnEstimates.mk {j : ℕ} {cD C₀ C₁ σ : ℝ} {ν : ℝ → FiveResidue → ℝ}
+    {M : FiveResidue → ℝ → ℝ} (data : ResidueData ν) (nonreal : ∃ q, (residueTransform ν q 0).im ≠ 0)
+    (estimate :
+      ∀ (n : ℕ),
+        0 < n →
+          ∀ (v : ℝ),
+            |v| ≤ ReturnBridge.window σ / σ →
+              ‖symReturn (residueTransform ν) n v -
+                    ↑(powerReturn cD (ReturnBridge.amplitude σ) (Construction.order j) n)‖ ≤
+                C₀ * Real.exp (-ReturnBridge.amplitude σ * ↑n / 8))
+    (ratio :
+      ∀ (u : FiveResidue) (w : ℝ),
+        |w| ≤ ReturnBridge.window σ → ν (w / σ) u / ν 0 u = 1 + Construction.small j σ * w ^ 2 * M u w)
+    (regular : ∀ (u : FiveResidue), Construction.Multiplier (Construction.smooth j) (ReturnBridge.window σ) C₁ (M u)) :
+    Construction.ReturnEstimates j cD C₀ C₁ σ ν M
+AbsoluteMoment.Atomic.Central.central_lemma {j : ℕ} (hj : 1 ≤ j) : Construction.CentralLemma j
+AbsoluteMoment.Atomic.Side.side_lemma (B : ℕ) : Construction.SideLemma B
+AbsoluteMoment.Atomic.HarmonicConstruction.returns {j : ℕ} (h : HarmonicConstruction j) : Construction.ReturnsLemma j
+AbsoluteMoment.Atomic.theorem11_of_three_lemmas (returns : ∀ᶠ (j : ℕ) in Filter.atTop, Construction.ReturnsLemma j)
+  (central : ∀ᶠ (j : ℕ) in Filter.atTop, Construction.CentralLemma j)
+  (side : ∀ᶠ (j : ℕ) in Filter.atTop, Construction.SideLemma (Construction.smooth j)) : Theorem11
+AbsoluteMoment.Atomic.theorem11_of_harmonics (hH : ∀ᶠ (j : ℕ) in Filter.atTop, HarmonicConstruction j) : Theorem11
+AbsoluteMoment.Atomic.Theorem11.finite_moments (h : Theorem11) (d : ℕ) :
+  ∃ j σ μ, 1 < σ ∧ PaperLaw j σ μ ∧ 0 < ↑μ {0} ∧ ∀ k ≤ d, MomentMatches μ k
+AbsoluteMoment.Atomic.counterexample_of_harmonics (hH : ∀ᶠ (j : ℕ) in Filter.atTop, HarmonicConstruction j) :
+  ∃ P, Counterexample P
+'AbsoluteMoment.Atomic.Central.central_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteMoment.Atomic.Side.side_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteMoment.Atomic.HarmonicConstruction.returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerBands.solve_discrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SectionNine.System.Estimates.outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteMoment.Atomic.BandInput.harmonics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteMoment.Atomic.theorem11_of_three_lemmas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteMoment.Atomic.theorem11_of_harmonics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteMoment.Atomic.Theorem11.finite_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteMoment.Atomic.counterexample_of_harmonics' depends on axioms: [propext, Classical.choice, Quot.sound]

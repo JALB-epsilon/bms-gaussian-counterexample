@@ -355,4 +355,3 @@ theorem baseline_estimate (k : ℕ) (hk : 1 ≤ k) :
 
 end
 end AbsoluteMoment.Atomic.Side
-

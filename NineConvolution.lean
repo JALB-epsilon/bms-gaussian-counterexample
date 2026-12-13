@@ -147,4 +147,3 @@ theorem single_band (hK : 1 ≤ K) (hM : 0 ≤ M) (hD : 0 ≤ D)
 
 end
 end SectionNine
-

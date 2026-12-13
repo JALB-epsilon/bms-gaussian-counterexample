@@ -300,10 +300,135 @@ name = "SiteLevel"
 name = "SiteLift"
 
 [[lean_lib]]
+name = "SiteFamily"
+
+[[lean_lib]]
+name = "NineTree"
+
+[[lean_lib]]
+name = "SevenSymbols"
+
+[[lean_lib]]
+name = "CyclicModes"
+
+[[lean_lib]]
+name = "CyclicCutoff"
+
+[[lean_lib]]
+name = "CyclicBand"
+
+[[lean_lib]]
+name = "SiteSigns"
+
+[[lean_lib]]
+name = "SiteNet"
+
+[[lean_lib]]
+name = "SiteBalance"
+
+[[lean_lib]]
+name = "CyclicFourth"
+
+[[lean_lib]]
+name = "CyclicClip"
+
+[[lean_lib]]
+name = "CyclicRestore"
+
+[[lean_lib]]
+name = "SiteDensity"
+
+[[lean_lib]]
+name = "SiteTails"
+
+[[lean_lib]]
+name = "SiteWeights"
+
+[[lean_lib]]
+name = "SevenCost"
+
+[[lean_lib]]
+name = "NineBudget"
+
+[[lean_lib]]
+name = "NineNormal"
+
+[[lean_lib]]
+name = "NineRearrange"
+
+[[lean_lib]]
+name = "NineGrid"
+
+[[lean_lib]]
+name = "CircleKernels"
+
+[[lean_lib]]
+name = "SiteRatios"
+
+[[lean_lib]]
+name = "SiteFrequencies"
+
+[[lean_lib]]
+name = "SiteReadiness"
+
+[[lean_lib]]
+name = "DensityTail"
+
+[[lean_lib]]
+name = "RateCalculus"
+
+[[lean_lib]]
+name = "DensityInputs"
+
+[[lean_lib]]
+name = "DensityChanges"
+
+[[lean_lib]]
+name = "DensityFactors"
+
+[[lean_lib]]
+name = "DensityRealization"
+
+[[lean_lib]]
+name = "EnvelopeSeries"
+
+[[lean_lib]]
+name = "EnvelopeBasic"
+
+[[lean_lib]]
+name = "NineLayout"
+
+[[lean_lib]]
+name = "NineLevels"
+
+[[lean_lib]]
+name = "NineSampling"
+
+[[lean_lib]]
+name = "NineLinear"
+
+[[lean_lib]]
+name = "EnvelopeBudget"
+
+[[lean_lib]]
+name = "EnvelopePeak"
+
+[[lean_lib]]
+name = "EnvelopeAbsorption"
+
+[[lean_lib]]
+name = "OtherTails"
+
+[[lean_lib]]
+name = "OtherMixing"
+
+[[lean_lib]]
+name = "OtherBounds"
+
+[[lean_lib]]
 name = "KernelAudit"
 
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
 rev = "e8ea1afc32790ce1d4e1a4e45cc412ba9388716b"
-

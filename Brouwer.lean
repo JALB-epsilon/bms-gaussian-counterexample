@@ -55,4 +55,3 @@ theorem brouwer_fixedPoints_nonempty {V : Type*}
   exact brouwer_fixed_point_isFixedPt s hcvx hcmpct hne f
 
 end IndependentBrouwer
-

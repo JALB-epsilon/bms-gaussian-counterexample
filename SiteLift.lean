@@ -74,4 +74,3 @@ lemma lift_next (hℓ : 2 ≤ ℓ) : Lift A (A.next hℓ) := Classical.choose_sp
 end Level
 
 end SectionFive.Scale
-

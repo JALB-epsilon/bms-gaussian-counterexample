@@ -13,12 +13,12 @@ python3 verify.py --cache --fresh
 lake env lean docs/ReadTheorem.lean
 ```
 
-On an existing checkout with the cache in place, omit `--cache`. A first run requires internet access and several gigabytes of disk space for the Lean dependencies and build artifacts. The repository contains the source and manifest only. The initial reproduction test used a locally populated dependency cache with these pins.
+On an existing checkout with the cache in place, omit `--cache`. A first run requires internet access and several gigabytes of disk space for the Lean dependencies and build artifacts. The repository omits compiled Lean artifacts and dependency caches. The initial reproduction test used a locally populated dependency cache with these pins.
 
 1. [verify.py](verify.py) checks that every top-level source module is in the inventory of [KernelAudit.lean](KernelAudit.lean). The audit file is the importing entry point. [ReadTheorem.lean](docs/ReadTheorem.lean) contains only queries.
 2. `lake build KernelAudit` elaborates the sources. The audit scans all recorded constants from the listed modules, including private declarations. It rejects direct project axioms and checks transitive axioms against `propext`, `Classical.choice` and `Quot.sound`. An admitted proof would introduce `sorryAx` and fail.
 3. `lake env leanchecker -v --fresh KernelAudit` replays the environment, including the imported dependencies, in a fresh native kernel. Without `--fresh` the script instead checks small batches of modules against their imports.
-4. The inspection script prints the statement, the inputs and the axiom reports together. The definition of a desired conclusion is distinct from a theorem proving it.
+4. The [inspection script](docs/ReadTheorem.lean) prints the statement, the inputs and the axiom reports together. Compare your output with the [recorded transcript](verification/statements.txt). The definition of a desired conclusion is distinct from a theorem proving it.
 
 ## Lean4Lean replay
 
@@ -57,4 +57,3 @@ Nanoda runs with a three-axiom allowlist. The two comparator implementations run
 ## Recorded result
 
 See [verification results](verification/RESULTS.md) for the tested snapshot, the number of roots, the helper exclusions, and the build and replay summaries.
-

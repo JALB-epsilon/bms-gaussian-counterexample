@@ -146,4 +146,3 @@ theorem solution_identity (hM : 0 < M) (hb : ∀ n, |K n| ≤ M)
   linarith
 
 end AbsoluteMoment.Atomic.Central
-

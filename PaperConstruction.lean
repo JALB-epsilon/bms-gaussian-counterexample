@@ -84,4 +84,3 @@ theorem paperLaw_of_profiles {j r : ℕ} {b : Budget (4*j+6) r}
     exact mt (hequiv _).mp (hd.next_not_summable hσ hw rfl)
 
 end AbsoluteMoment.Atomic
-

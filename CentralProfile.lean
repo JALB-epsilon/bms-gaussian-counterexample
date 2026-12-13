@@ -219,4 +219,3 @@ theorem Data.germ (h : Data J p D R κ T) :
       ring
 
 end AbsoluteMoment.Atomic.Central
-

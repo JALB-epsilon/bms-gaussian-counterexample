@@ -169,4 +169,3 @@ lemma raw_near (ℓ : ℕ) (i : ZMod (S.n ℓ)) {b : ℤ} (hb : |(b:ℝ)| ≤ 5^
     _ = _ := by rw [M,pow_add,mul_div_assoc]
 
 end SectionFive.Scale
-

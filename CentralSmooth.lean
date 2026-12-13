@@ -160,4 +160,3 @@ theorem Branch.shape_uniform {J R : ℝ} {p : ℕ} {D : ℝ → ℝ}
   exact ⟨b,C,hb,hC,hf⟩
 
 end AbsoluteMoment.Atomic.Central
-

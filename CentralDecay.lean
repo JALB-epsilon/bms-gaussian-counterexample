@@ -138,4 +138,3 @@ theorem lower_half {A L : ℝ} (hA : 0 < A) (hL : 0 < L) (j : ℕ) :
       (mul_pos hB (gauss_pos _)).le
 
 end AbsoluteMoment.Atomic.Central
-

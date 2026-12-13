@@ -132,4 +132,3 @@ theorem ScaledAt.vanish (k : ℕ) (h : f =ᶠ[𝓝 x] fun _ => (0:ℂ)) :
 
 end
 end SectionNine
-

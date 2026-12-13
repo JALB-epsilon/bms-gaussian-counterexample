@@ -1,20 +1,22 @@
-# Discrete steps with Gaussian mean absolute displacement
+# A non-Gaussian walk with Gaussian mean absolute displacement
 
-This is the Lean 4 companion to the manuscript of the same title. It studies a real random walk with iid steps and the observations
+[Proof map](docs/ProofMap.md) · [Checked statements](verification/statements.txt) · [Kernel results](verification/RESULTS.md)
+
+Can an asymmetric, purely atomic random walk have the same mean absolute displacement as a standard Gaussian walk at every integer time? The paper constructs a single step law with
 
 $$
 \mathbb E|X_1+\cdots+X_n|=\sqrt{2n/\pi}\qquad(n=1,2,\ldots).
 $$
 
-**Verification status.** Lean proves the implication from `HarmonicConstruction` for every sufficiently large $j$ to the full statement of Theorem 1.1. The central and side lemmas are proved. **The existence of the harmonic data in Sections 5–9 remains an input.** A second route in [BandConstruction.lean](BandConstruction.lean) proves both fixed-point arguments from explicit estimates. The project therefore gives a conditional verification of the counterexample.
+**Lean verification is conditional.** Lean proves the central and side lemmas and the implication from the remaining harmonic construction to Theorem 1.1. A second route derives both fixed points from quantitative estimates. The proof of those estimates for a common choice of data is incomplete. The [construction guide](docs/Construction.md) separates the checked steps from the remaining work.
 
 ## Read the proof
 
 Start with [the statement](Theorem11.lean), [the remaining hypothesis](Reductions.lean) and [the proof map](docs/ProofMap.md). The [guide to the hypothesis](docs/HarmonicData.md) expands the equations and estimates that a proof must supply.
 
-The quantifiers matter. For every sufficiently large integer $j$, Theorem 1.1 asks for **one** $\sigma>1$ and **one** probability law $\mu$. The same $\mu$ must satisfy all of the following.
+The quantifiers matter. For every sufficiently large integer $j$, Theorem 1.1 asks for **one** $\sigma>1$ and **one** probability law $\mu$. This $\mu$ must satisfy all six fields of `PaperLaw`.
 
-* It has total mass one on $\sigma^{-1}\mathbb Z[1/5]$ and assigns positive mass to every point of that group, including zero.
+* It gives total mass one to $\sigma^{-1}\mathbb Z[1/5]$ and assigns positive mass to every point of that group, including zero.
 * Reflection about any center changes the law.
 * The displayed expectation holds for every positive integer $n$.
 * All moments through order $4j+4$ exist and agree with the standard Gaussian moments. The absolute moment of order $4j+5$ is infinite.
@@ -51,4 +53,3 @@ lake env lean docs/ReadTheorem.lean
 ```
 
 [Third-party code](THIRD_PARTY.md) includes the attribution and license for the finite-dimensional fixed-point proof.
-

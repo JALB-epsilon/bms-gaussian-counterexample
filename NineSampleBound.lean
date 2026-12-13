@@ -175,4 +175,3 @@ theorem Cutoffs.estimates (h : Cutoffs S M) (hp : Bands ψ C)
 
 end
 end SectionNine
-

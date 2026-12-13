@@ -117,4 +117,3 @@ theorem eventually_fits (j : ℕ) {cD c : ℝ} (hcD : 0 < cD) (hc : 0 < c) (K : 
     nlinarith only [hfar]
 
 end AbsoluteMoment.Atomic.Construction
-

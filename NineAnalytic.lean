@@ -84,4 +84,3 @@ theorem analytic_sample {Ω : Set ℂ} (hΩ : IsOpen Ω) {ψ : Family} {C R : �
 
 end
 end SectionNine
-

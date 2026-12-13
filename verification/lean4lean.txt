@@ -1,9 +1,12 @@
+Skipping compiler-generated unsafe runtime code SectionFive.Scale.levels._unsafe_rec
 Skipping compiler-generated unsafe runtime code RieszDigits.code._unsafe_rec
 Skipping compiler-generated unsafe runtime code FiveConvolution.iterate._unsafe_rec
+Skipping compiler-generated unsafe runtime code SectionFive.Scale.root._unsafe_rec
 Skipping compiler-generated unsafe runtime code SectionFive.Scale.depth._unsafe_rec
 Skipping compiler-generated unsafe runtime code RieszDigits.coeff._unsafe_rec
 Skipping compiler-generated unsafe runtime code WeightedPerturbation.iter._unsafe_rec
 Skipping compiler-generated unsafe runtime code AbsoluteMoment.Atomic.Central.coeff._unsafe_rec
+Skipping compiler-generated unsafe runtime code SectionFive.Scale.seed._unsafe_rec
 Skipping compiler-generated unsafe runtime code AbsoluteMoment.Atomic.Side.UJet._unsafe_rec
 KernelAudit 0
 ExactObservations 7
@@ -105,6 +108,48 @@ SiteGeometry 31
 SiteSeparation 11
 SiteLevel 41
 SiteLift 9
-Lean4Lean replayed 4349 project declarations from an empty environment.
-Checked 62838 declarations including dependencies (counting inductive blocks once).
+SiteFamily 54
+NineTree 8
+SevenSymbols 43
+CyclicModes 43
+CyclicCutoff 69
+CyclicBand 25
+SiteSigns 7
+SiteNet 44
+SiteBalance 18
+CyclicFourth 34
+CyclicClip 27
+CyclicRestore 25
+SiteDensity 20
+SiteTails 19
+SiteWeights 33
+SevenCost 12
+NineBudget 15
+NineNormal 43
+NineRearrange 29
+NineGrid 16
+CircleKernels 16
+SiteRatios 79
+SiteFrequencies 19
+SiteReadiness 19
+DensityTail 38
+RateCalculus 26
+DensityInputs 40
+DensityChanges 55
+DensityFactors 34
+DensityRealization 24
+EnvelopeSeries 29
+EnvelopeBasic 25
+NineLayout 68
+NineLevels 18
+NineSampling 27
+NineLinear 24
+EnvelopeBudget 35
+EnvelopePeak 11
+EnvelopeAbsorption 20
+OtherTails 35
+OtherMixing 23
+OtherBounds 20
+Lean4Lean replayed 5618 project declarations from an empty environment.
+Checked 64226 declarations including dependencies (counting inductive blocks once).
 Exit 0

@@ -144,4 +144,3 @@ lemma homeo_unit_cube_of_convex_compact {V : Type*}
 }
 
 end IndependentBrouwer
-

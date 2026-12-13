@@ -101,4 +101,3 @@ def SideLemma (B : ℕ) : Prop :=
     ∃ G, SideEstimates B C σ z r G
 
 end AbsoluteMoment.Atomic.Construction
-

@@ -164,4 +164,3 @@ lemma Controlled.half_remainder (h : Controlled N A f) (hn : n < N) (y : ℝ) :
     (h.half_bound (n := n+1) hn y)
 
 end AbsoluteMoment.Atomic.Central
-

@@ -219,4 +219,3 @@ theorem grid_samples (G : SectionTen.Grid (Node n)) (he : ∀ i, G.flip i = flip
 
 end
 end SectionNine
-

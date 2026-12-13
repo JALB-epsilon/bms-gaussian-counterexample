@@ -133,4 +133,3 @@ theorem Bound.mul_part (hu : Bound ψ u D) (hp : Bands ψ C) (hM : 0 ≤ M)
 
 end
 end SectionNine
-

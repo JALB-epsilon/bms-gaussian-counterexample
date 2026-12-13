@@ -332,4 +332,3 @@ theorem profile_decay {B : ℕ} (hR : SmallBall R) (hA : 1 ≤ A) (hs : B+1 ≤ 
 
 end
 end AbsoluteMoment.Atomic.Side
-

@@ -177,4 +177,3 @@ theorem side_lemma (B : ℕ) : Construction.SideLemma B := by
 
 end
 end AbsoluteMoment.Atomic.Side
-

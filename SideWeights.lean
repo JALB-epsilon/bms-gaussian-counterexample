@@ -201,4 +201,3 @@ theorem sideQ_series {σ : ℝ} (hs : 4 ≤ σ) (δ : ℝ) {G : ℝ → ℂ}
   rfl
 
 end AbsoluteMoment.Atomic.Side
-

@@ -163,4 +163,3 @@ theorem radius_equation (hJ : 1 ≤ J) (κ : ℝ) (hu : 0 < u)
   linarith
 
 end AbsoluteMoment.Atomic.Central
-

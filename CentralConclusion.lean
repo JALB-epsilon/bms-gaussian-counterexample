@@ -17,8 +17,6 @@ namespace AbsoluteMoment.Atomic.Central
 
 open Construction ReturnBridge
 
-
-
 variable {j : ℕ} {R cD σ : ℝ} {D : ℝ → ℝ}
 
 private lemma base_width (h : Data (order j) (power j) D R
@@ -114,4 +112,3 @@ theorem central_lemma (hj : 1 ≤ j) : CentralLemma j := by
 #print axioms central_lemma
 
 end AbsoluteMoment.Atomic.Central
-

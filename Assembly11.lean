@@ -106,4 +106,3 @@ theorem Theorem11.original (h : Theorem11) :
 #print axioms Theorem11.original
 
 end AbsoluteMoment.Atomic
-

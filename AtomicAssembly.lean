@@ -824,4 +824,3 @@ theorem no_cramer (P : ProbabilityMeasure ℝ) {σ : ℝ} (hp : 0 < σ)
 
 end
 end AbsoluteMoment.Atomic
-

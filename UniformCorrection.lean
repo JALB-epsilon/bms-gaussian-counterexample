@@ -316,4 +316,3 @@ theorem analytic_sample {X : Type*} [NormedAddCommGroup X]
 
 end
 end AbsoluteMoment.UniformCorrection
-

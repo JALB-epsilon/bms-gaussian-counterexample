@@ -31,6 +31,12 @@ open AbsoluteMoment.Atomic
 #check theorem11_of_band_estimates
 #print axioms theorem11_of_band_estimates
 
+#print Construction.CentralLemma
+#print Construction.CentralEstimates
+#print Construction.SideLemma
+#print Construction.SideEstimates
+#print Construction.ReturnsLemma
+#print Construction.ReturnEstimates
 #check Central.central_lemma
 #check Side.side_lemma
 #check HarmonicConstruction.returns
@@ -38,6 +44,13 @@ open AbsoluteMoment.Atomic
 #check theorem11_of_harmonics
 #check Theorem11.finite_moments
 #check counterexample_of_harmonics
+#print axioms Central.central_lemma
+#print axioms Side.side_lemma
+#print axioms HarmonicConstruction.returns
+#print axioms IntegerBands.solve_discrete
+#print axioms SectionNine.System.Estimates.outputs
+#print axioms BandInput.harmonics
+#print axioms theorem11_of_three_lemmas
 #print axioms theorem11_of_harmonics
+#print axioms Theorem11.finite_moments
 #print axioms counterexample_of_harmonics
-

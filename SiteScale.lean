@@ -214,4 +214,3 @@ lemma M_unbounded : Tendsto S.M atTop atTop := by
 
 end Scale
 end SectionFive
-

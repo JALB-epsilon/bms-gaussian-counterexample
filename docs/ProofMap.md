@@ -48,6 +48,8 @@ The inverse transform is first computed on each residue class. [ScalarEstimates.
 
 ## The harmonic systems
 
+The [construction guide](Construction.md) identifies the modules covering Sections 5–10. The [statement transcript](../verification/statements.txt) lists the hypotheses in Lean's notation.
+
 The [guide to the return law](MellinGuide.md) explains how the 5-adic construction gives probabilities on real residue classes. The [integer guide](IntegerGuide.md) covers the compact fixed-point argument. The [continuous guide](ContinuumGuide.md) explains the correction for offsets near zero.
 
 The theorem `theorem11_of_band_estimates` uses `BandInput j` instead of exact cancellation. This input calls for a tree of sites, realizations by layers of a density on the units with continuous increments and a nonreal value, a uniform error bound in the integer bands, and quantitative estimates on the real line. In particular the proof still requires these data for every trial sequence in the prescribed ball and for all sufficiently large $j$. See [the exact input](../BandConstruction.lean).

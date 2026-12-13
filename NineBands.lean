@@ -209,4 +209,3 @@ theorem Bound.limit (hp : Bands ψ C) {f : ℕ → Profile} (h : ∀ n, Bound ψ
 
 end
 end SectionNine
-

@@ -275,4 +275,3 @@ theorem Layers.cancellation {σ : ℝ} (h : Layers Φ V) (hm : Measurable V)
     exact mul_le_mul_of_nonneg_left hd (by positivity)
 
 end AbsoluteMoment.Atomic.Central
-

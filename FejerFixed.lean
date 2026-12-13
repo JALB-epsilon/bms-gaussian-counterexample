@@ -106,4 +106,3 @@ theorem fejer_fixed {K : Set Seq} (hc : Convex ℝ K) (hk : IsCompact K)
 #print axioms fejer_fixed
 
 end IntegerBands
-

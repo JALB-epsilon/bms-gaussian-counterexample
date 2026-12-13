@@ -150,4 +150,3 @@ theorem holomorphic_limit {Ω : Set ℂ} (hΩ : IsOpen Ω) (hp : Bands ψ C)
 
 end
 end SectionNine
-

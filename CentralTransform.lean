@@ -19,8 +19,6 @@ namespace AbsoluteMoment.Atomic.Central
 
 open Construction ReturnBridge
 
-
-
 lemma gauss_osc (y : ℝ) : Integrable (oscillate gauss y) := by
   refine (integrable_exp_neg_mul_sq (by norm_num : (0:ℝ)<1/2)).mono' ?_ ?_
   · unfold oscillate phase gauss
@@ -162,4 +160,3 @@ theorem inverse_upper {B n : ℕ} (k : ℕ) (hn : n < B)
           (mul_le_mul_of_nonneg_left (le_add_of_nonneg_left hM.le) hC.le) (by positivity))
 
 end AbsoluteMoment.Atomic.Central
-

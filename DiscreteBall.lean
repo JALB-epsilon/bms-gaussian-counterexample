@@ -138,4 +138,3 @@ theorem admissible_fixed (hp : Bands ψ C) (hR : 0 ≤ R) (T : Seq → Seq)
 #print axioms admissible_fixed
 
 end IntegerBands
-

@@ -277,4 +277,3 @@ theorem side_scaled {σ δ r : ℝ} (hσ : 3 ≤ σ) (G : ℝ → ℂ) (z : ℤ 
 #print axioms side_scaled
 
 end AbsoluteMoment.Atomic
-

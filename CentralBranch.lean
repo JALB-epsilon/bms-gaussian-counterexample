@@ -99,4 +99,3 @@ theorem exists_branch (hJ : 1 ≤ J) (p : ℕ) : ∃ D R, Branch J p D R := by
     (hanti.antitoneOn ⟨le_rfl,hR.le⟩ hz hz.1).trans_eq (H_zero _)⟩
 
 end AbsoluteMoment.Atomic.Central
-

@@ -144,4 +144,3 @@ theorem stretch_symbol (hr : 1/256 ≤ r) (k : ℕ) : Symbol k taperConstant (st
 
 end
 end SectionNine
-

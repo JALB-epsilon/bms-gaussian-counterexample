@@ -295,4 +295,3 @@ theorem uniform_phase_decay (hD : IsClosed D) (hs : D ⊆ Ioo (-1:ℝ) 1)
 
 end
 end AbsoluteMoment.Atomic.Side
-

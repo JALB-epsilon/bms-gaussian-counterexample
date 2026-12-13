@@ -153,4 +153,3 @@ theorem moment_eq_gaussian {μ : Measure ℝ} [IsFiniteMeasure μ] {Φ : ℝ →
   rw [← he, ← ofReal_sub, norm_real]
 
 end AbsoluteMoment.Atomic
-

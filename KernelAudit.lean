@@ -96,6 +96,48 @@ import SiteGeometry
 import SiteSeparation
 import SiteLevel
 import SiteLift
+import SiteFamily
+import NineTree
+import SevenSymbols
+import CyclicModes
+import CyclicCutoff
+import CyclicBand
+import SiteSigns
+import SiteNet
+import SiteBalance
+import CyclicFourth
+import CyclicClip
+import CyclicRestore
+import SiteDensity
+import SiteTails
+import SiteWeights
+import SevenCost
+import NineBudget
+import NineNormal
+import NineRearrange
+import NineGrid
+import CircleKernels
+import SiteRatios
+import SiteFrequencies
+import SiteReadiness
+import DensityTail
+import RateCalculus
+import DensityInputs
+import DensityChanges
+import DensityFactors
+import DensityRealization
+import EnvelopeSeries
+import EnvelopeBasic
+import NineLayout
+import NineLevels
+import NineSampling
+import NineLinear
+import EnvelopeBudget
+import EnvelopePeak
+import EnvelopeAbsorption
+import OtherTails
+import OtherMixing
+import OtherBounds
 import Lean.Util.CollectAxioms
 
 open Lean Elab Command
@@ -138,7 +180,7 @@ open Lean Elab Command
     then walk their proof dependencies. This is separate from kernel replay. -/
 run_cmd do
   let env ← getEnv
-  let modules := #[`ExactObservations, `AtomicAssembly, `UniformCorrection, `AtomicSupport, `Bilateral, `Sampling, `Mellin, `IntervalSplit, `ExplicitRows, `RescaleRows, `ContinuousMellin, `RescaleIntervals, `MainIntegral, `PhysicalBounds, `Theorem11, `ReturnBridge, `MomentGerm, `PaperConstruction, `SideSpectrum, `SideSequence, `FiveConvolution, `ThreeEstimates, `SideWeights, `CentralLayers, `PoissonLaw, `CentralLaplace, `SideJet, `SideWindows, `ScalarEstimates, `ProfileDecay, `Assembly11, `CentralSeries, `CentralVolterra, `WeightedPerturbation, `AnalyticWindow, `CubicalPrep, `ConvexHomeos, `SideBaseline, `SideMotion, `ReturnLaw, `CentralBranch, `CentralProfile, `CubicalSperner, `UnitCubeFixed, `BetaBridge, `CentralLevels, `CentralEquation, `Brouwer, `SideDisplacement, `SideTransport, `FejerBands, `CylinderFourier, `SectionTen, `SideContraction, `SideLemma, `Reductions, `CentralShape, `CentralSmooth, `CentralProduct, `CentralGaussian, `NineBands, `UnitHaar, `CentralIBP, `CentralDecay, `UnitDensity, `CentralTransform, `CentralLower, `NinePicard, `NineAnalytic, `NineSamples, `CentralWindow, `CentralConclusion, `FejerFixed, `SiteTree, `SiteRealization, `NineQ, `NineCorrection, `SiteScale, `DiscreteBall, `SiteSamples, `NineConvolution, `NineMultiplier, `NineSampleBound, `RieszDigits, `SparseSpectrum, `RieszProduct, `DiscreteEquation, `BandConstruction, `NineSymbol, `NineTaper, `NineCutoffs, `RieszResponse, `RieszFactors, `DensityLayer, `SiteRelations, `SiteGeometry, `SiteSeparation, `SiteLevel, `SiteLift]
+  let modules := #[`ExactObservations, `AtomicAssembly, `UniformCorrection, `AtomicSupport, `Bilateral, `Sampling, `Mellin, `IntervalSplit, `ExplicitRows, `RescaleRows, `ContinuousMellin, `RescaleIntervals, `MainIntegral, `PhysicalBounds, `Theorem11, `ReturnBridge, `MomentGerm, `PaperConstruction, `SideSpectrum, `SideSequence, `FiveConvolution, `ThreeEstimates, `SideWeights, `CentralLayers, `PoissonLaw, `CentralLaplace, `SideJet, `SideWindows, `ScalarEstimates, `ProfileDecay, `Assembly11, `CentralSeries, `CentralVolterra, `WeightedPerturbation, `AnalyticWindow, `CubicalPrep, `ConvexHomeos, `SideBaseline, `SideMotion, `ReturnLaw, `CentralBranch, `CentralProfile, `CubicalSperner, `UnitCubeFixed, `BetaBridge, `CentralLevels, `CentralEquation, `Brouwer, `SideDisplacement, `SideTransport, `FejerBands, `CylinderFourier, `SectionTen, `SideContraction, `SideLemma, `Reductions, `CentralShape, `CentralSmooth, `CentralProduct, `CentralGaussian, `NineBands, `UnitHaar, `CentralIBP, `CentralDecay, `UnitDensity, `CentralTransform, `CentralLower, `NinePicard, `NineAnalytic, `NineSamples, `CentralWindow, `CentralConclusion, `FejerFixed, `SiteTree, `SiteRealization, `NineQ, `NineCorrection, `SiteScale, `DiscreteBall, `SiteSamples, `NineConvolution, `NineMultiplier, `NineSampleBound, `RieszDigits, `SparseSpectrum, `RieszProduct, `DiscreteEquation, `BandConstruction, `NineSymbol, `NineTaper, `NineCutoffs, `RieszResponse, `RieszFactors, `DensityLayer, `SiteRelations, `SiteGeometry, `SiteSeparation, `SiteLevel, `SiteLift, `SiteFamily, `NineTree, `SevenSymbols, `CyclicModes, `CyclicCutoff, `CyclicBand, `SiteSigns, `SiteNet, `SiteBalance, `CyclicFourth, `CyclicClip, `CyclicRestore, `SiteDensity, `SiteTails, `SiteWeights, `SevenCost, `NineBudget, `NineNormal, `NineRearrange, `NineGrid, `CircleKernels, `SiteRatios, `SiteFrequencies, `SiteReadiness, `DensityTail, `RateCalculus, `DensityInputs, `DensityChanges, `DensityFactors, `DensityRealization, `EnvelopeSeries, `EnvelopeBasic, `NineLayout, `NineLevels, `NineSampling, `NineLinear, `EnvelopeBudget, `EnvelopePeak, `EnvelopeAbsorption, `OtherTails, `OtherMixing, `OtherBounds]
   let allowed := #[`propext, `Classical.choice, `Quot.sound]
   let mut decls := #[]
   let mut counts := Array.replicate modules.size 0
@@ -156,4 +198,3 @@ run_cmd do
   for a in state.axioms do
     unless allowed.contains a do throwError "Unexpected transitive axiom {a}"
   logInfo m!"Checked {decls.size} project declarations, axioms {state.axioms}"
-

@@ -116,4 +116,3 @@ theorem sampled_decay (h : Fits j cD c (C₁*C+2*C₂) σ)
   · exact profile_error h hD hC₁ hC₂ hΦ hν hG
 
 end AbsoluteMoment.Atomic.Construction
-

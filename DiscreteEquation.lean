@@ -169,4 +169,3 @@ theorem solve_discrete (hp : Bands ψ C) (hR : 0 < R) (hJ : 0 < J)
 #print axioms solve_discrete
 
 end IntegerBands
-

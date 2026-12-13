@@ -266,4 +266,3 @@ theorem defect_size (ha : Size s a R) (hb : Size s b R)
 
 end
 end AbsoluteMoment.Atomic.Side
-

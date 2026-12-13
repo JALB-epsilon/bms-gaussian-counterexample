@@ -175,4 +175,3 @@ theorem local_difference (hK : 0 < K) (ha : Ready (rate K) a) (hb : Ready (rate 
 
 end
 end AbsoluteMoment.Atomic.Side
-

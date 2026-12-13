@@ -18,8 +18,6 @@ namespace AbsoluteMoment.Atomic.Central
 
 open Construction ReturnBridge
 
-
-
 def weight (k : ℕ) (x : ℝ) := x^k * gauss x
 
 def envelope (x : ℝ) := Real.exp (-(1/8)*x^2)
@@ -209,4 +207,3 @@ lemma terms_boundary (hf : ContDiff ℝ N f) (hk : k ≤ N) :
   rw [terms_jet hf hk le_rfl,Nat.descFactorial_self, Nat.sub_self,pow_zero,mul_one]
 
 end AbsoluteMoment.Atomic.Central
-

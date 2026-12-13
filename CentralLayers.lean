@@ -208,4 +208,3 @@ theorem Layers.weighted {α : ℕ} (h : Layers Φ V) (hα : 2 ≤ α)
     ring
 
 end AbsoluteMoment.Atomic.Central
-

@@ -463,4 +463,3 @@ theorem return_integral_of_symReturn {n : ℕ} (hn : 0 < n)
 #print axioms return_integral_of_symReturn
 
 end AbsoluteMoment.Atomic
-

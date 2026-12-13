@@ -19,8 +19,6 @@ namespace SectionFive
 
 open Finset
 
-
-
 abbrev Quad (ι : Type) := ι × ι × ι × ι
 
 variable {ι X : Type}
@@ -178,4 +176,3 @@ theorem lift_card {κ : Type} [Fintype κ] (a : κ → ℤ) (par : ι → κ) (b
       hin _ _ hh.2.2.2.1 hh.1.2.2.1,hin _ _ hh.2.2.2.2 hh.1.2.2.2⟩
 
 end SectionFive
-

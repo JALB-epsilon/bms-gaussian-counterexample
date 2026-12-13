@@ -1,8 +1,8 @@
-Found 99 audited modules.
+Found 141 audited modules.
 leanprover/lean4:v4.29.0-rc3
 Lean (version 4.29.0-rc3, arm64-apple-darwin24.6.0, commit 5d86aa4032284a5242470e95fbe25f1ff506763d, Release)
-info: KernelAudit.lean:139:0: Checked 4356 project declarations, axioms [propext, Quot.sound, Classical.choice]
-Build completed successfully (3544 jobs).
+info: KernelAudit.lean:181:0: Checked 5628 project declarations, axioms [propext, Quot.sound, Classical.choice]
+Build completed successfully (3587 jobs).
 replaying KernelAudit with --fresh
 Build, axiom audit and kernel replay passed. See README.md for the mathematical scope.
 lake env leanchecker -v --fresh KernelAudit

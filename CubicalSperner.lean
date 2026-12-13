@@ -17,8 +17,6 @@ namespace IndependentBrouwer
 
 open Classical
 
-
-
 section completeness
 
 lemma complete_simplex_iff {SC} m I(hs : simplex SC m I) :
@@ -341,8 +339,6 @@ lemma complete_boundary_face_last {SC n1} {hn1 : n1 + 1 = SC.n} (I : Fin (n1 + 1
 
 end completeness
 
-
-
 section handshake
 
 variable {A B : Type*}
@@ -451,8 +447,6 @@ lemma handshake_1 (r : A → B → Prop)
 }
 
 end handshake
-
-
 
 lemma odd_of_boundary_faces SC {n1} {hn1 : n1 + 1 = SC.n}:
     Odd (Finset.card { I : Fin (n1 + 1) → SC.G | complete_boundary_face SC I})
@@ -836,4 +830,3 @@ theorem weaker_cubical_sperner SC : ∃ I, complete_simplex SC SC.n I := by {
 }
 
 end IndependentBrouwer
-

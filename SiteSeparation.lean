@@ -18,8 +18,6 @@ namespace SectionFive.Scale
 
 variable (S : Scale)
 
-
-
 variable {ℓ : ℕ}
 
 lemma signed_abs (a : Sites 5) (s : Bool) :
@@ -125,4 +123,3 @@ lemma same_of_agree {a b : Sites 5} (ha : |(a.val:ℝ)| ≤ 2*S.M ℓ)
   linarith [S.light ℓ]
 
 end SectionFive.Scale
-

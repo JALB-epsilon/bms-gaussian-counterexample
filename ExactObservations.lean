@@ -61,4 +61,3 @@ def ExactLaw (μ : ProbabilityMeasure ℝ) : Prop :=
 
 end
 end AbsoluteMoment
-

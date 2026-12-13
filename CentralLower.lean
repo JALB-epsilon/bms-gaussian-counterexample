@@ -102,4 +102,3 @@ theorem inverse_lower (hj : m j < N) (hE : 0 < E) (hL : 0 < L) (ht : 0 < t) :
     exact (abs_le.mp ((Complex.abs_re_le_norm _).trans (htail.whole_decay le_rfl y))).1
 
 end AbsoluteMoment.Atomic.Central
-

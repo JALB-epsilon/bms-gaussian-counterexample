@@ -285,4 +285,3 @@ theorem cutoff_of_not_integrable {μ : Measure ℝ} {k : ℕ}
   simpa only [Real.norm_eq_abs, abs_pow] using top_unique (not_lt.mp h)
 
 end AbsoluteMoment.Atomic
-
