@@ -1,14 +1,17 @@
 import CircleEvidence
 import FinalPower
 import IntegerError
+import CommonLayout
+import UniformGerm
+import UnitTransfer
 
 /-!
 # The eight numbered lemmas
 
 Print the declarations that carry each mathematical assertion. A lemma
 in the article can use several declarations. The supplementary checker
-also inspects each transitive axiom report, including the reports for
-independent_power and lemma8_1 printed by their own source modules.
+also inspects each transitive axiom report, including those
+printed by the supplementary proof modules.
 -/
 open AbsoluteMoment.Atomic
 
@@ -17,6 +20,7 @@ open AbsoluteMoment.Atomic
 #print axioms returns_lemma
 #check Central.central_lemma
 #print axioms Central.central_lemma
+#check CentralProfile.uniform_germ
 #check Side.side_lemma
 #print axioms Side.side_lemma
 
@@ -34,6 +38,8 @@ open AbsoluteMoment.Atomic
 #print axioms RieszDigits.Blocks.layer_core
 #check RieszDigits.Blocks.early_localized
 #print axioms RieszDigits.Blocks.early_localized
+-- The complete bound for arbitrary 5-adic units.
+#check UnitTransfer.lemma6_1
 
 -- Lemma 8.1. The sharper band estimate before the fixed point argument.
 #check IntegerError.lemma8_1
@@ -50,3 +56,6 @@ open AbsoluteMoment.Atomic
 #print SectionNine.Layout.factor
 #check SectionNine.eventually_concrete
 #print axioms SectionNine.eventually_concrete
+
+-- The same sites, measure and envelope serve Lemmas 8.1, 9.1 and 9.2.
+#check HarmonicBounds.same_layout

@@ -139,7 +139,7 @@ For nonzero $z$, the weights and the rates both vary. The family of differences 
 
 ## Section 10. Fourier coefficients of the correction
 
-`SectionTen.Grid` enumerates signed sites with an involution exchanging signs and positive depths $S_i$. `SectionTen.SamplesOn` requires the classes modulo $5^{S_i}$ to be disjoint, the samples to be constant on each class and zero elsewhere, and the class values to be analytic, even, and conjugate under reflection for real $z$. The quantitative inputs for $g\geq0$ are
+`SectionTen.Grid` enumerates signed sites with an involution exchanging signs and positive depths $S_i$. For a site $i$ on grid $\ell$, this depth is $D_\ell^+=D_\ell+2$ in the paper. `SectionTen.SamplesOn` requires the classes modulo $5^{S_i}$ to be disjoint, the samples to be constant on each class and zero elsewhere, and the class values to be analytic, even, and conjugate under reflection for real $z$. The quantitative inputs for $g\geq0$ are
 $$
  |d_g(m_i,z)|\leq W_i |z|^2/(1+g)^2,
  \qquad \sum_i W_i\rho^{-S_i}<\infty .

@@ -26,6 +26,8 @@ The [introduction](paper/01_Introduction.tex) explains how residues modulo power
 
 ## Verification
 
+[Direct answer to the original problem](transparency/formal/DirectAnswer.lean) gives one infinite iid sequence in the original units. The proof of `OriginalQuestion.example_in_original_units` gives an asymmetric law with positive mass at zero. The theorem `OriginalQuestion.not_forced_gaussian` negates the proposed implication. Both statements include integrability for every prefix.
+
 The [eight numbered lemmas](transparency/formal/README.md#the-eight-numbered-lemmas) have a [Lean index](transparency/formal/NumberedLemmas.lean) and a [replay transcript](transparency/formal/checked.txt). The [proof map](lean/docs/ProofMap.md) identifies which estimates feed the theorem and where the paper uses a different bound.
 
 [Theorem 1](lean/Theorem1.lean) has the unconditional proof [`theorem1`](lean/Counterexample.lean). It applies the reduction to the [proved harmonic construction](lean/CircleEvidence.lean). [Corollaries 1 and 2](lean/PlainStatement.lean) give the $\sqrt n$ formulation and the sharpness of the high-frequency condition, respectively. The [dependency trace](lean/verification/dependencies.txt) identifies the intermediate results used in Sections 2–10.

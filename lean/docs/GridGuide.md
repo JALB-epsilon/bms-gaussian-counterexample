@@ -11,9 +11,9 @@ The construction starts in the namespace `SectionFive.Scale`. In the code below,
 | Paper | Lean | Meaning |
 |---|---|---|
 | $n_\ell,x_{\ell r}$ | `S.n ℓ`, `S.x ℓ i` | $2^\ell N,\ r/n_\ell$ |
-| $d_*,e,q_\ell$ | `S.d`, `S.e`, `S.q ℓ` | The prescribed ceilings in Section 5.1 |
+| $d_*,e_*,q_\ell$ | `S.d`, `S.e`, `S.q ℓ` | The prescribed ceilings in Section 5.1 |
 | $D_{\ell-1}$ | `S.depth ℓ` | Depth inherited from the parent, zero at the root |
-| $D_\ell-D_{\ell-1}$ | `S.jump ℓ` | $2d_*+(q_\ell-1)e$ |
+| $D_\ell-D_{\ell-1}$ | `S.jump ℓ` | $2d_*+(q_\ell-1)e_*$ |
 | $H_\ell,D_\ell,M_\ell$ | `S.H ℓ`, `S.D ℓ`, `S.M ℓ` | Outer depth, final depth, and size $5^{D_{\ell-1}+d_*}$ |
 | $W_*,U,W_\ell$ | `Wstar`, `S.U`, `S.W ℓ` | Inverse-square sum, translation, and level weight |
 | $k_\ell,L_\ell,t_{\ell+1}$ | `S.k ℓ`, `S.loss ℓ`, `S.increment (ℓ+1)` | Crossing, log weight ratio, and increase in frequency |
@@ -39,7 +39,7 @@ The construction starts in the namespace `SectionFive.Scale`. In the code below,
 
 The signs of the first three grids are tied to their roots. [SiteSigns.lean](../SiteSigns.lean) chooses signs simultaneously for a finite family of tests. [SiteNet.lean](../SiteNet.lean) discretizes the three phases $\theta,5^{D_0}\theta,5^{D_1}\theta$ separately. The small digit coefficients permit mesh $N^{-2004}$, even when the depths are much larger. [SiteBalance.lean](../SiteBalance.lean) proves `S.balanced`. Its one sign assignment bounds every sine sum on the three early levels by $6023\sqrt{N\log N}$.
 
-The sampling weight in [SiteSamples.lean](../SiteSamples.lean) is `S.sampleMass`, equal to one on the first level and $n_\ell^{-4}$ thereafter. The field `S.H` always denotes the outer depth. For $J\ge N^{200}$, `tree_summable` proves summability of the sample weights divided by $\rho^{D_\ell+2}$, including all sites and both signs.
+The sampling weight in [SiteSamples.lean](../SiteSamples.lean) is `S.sampleMass`, equal to one on the first level and $n_\ell^{-4}$ thereafter. The field `S.H` always denotes the outer depth. For $J\ge N^{200}$, `tree_summable` proves summability of the sample weights divided by $\rho^{D_\ell^+}$ with $D_\ell^+=D_\ell+2$, including all sites and both signs.
 
 ## Dominant levels in Section 7
 

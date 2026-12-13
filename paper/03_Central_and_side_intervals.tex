@@ -149,11 +149,12 @@ positive minimum and the perturbation is \(O(\kappa)\).
 \subsection{One phase correction for all times}
 \begin{proof}[Proof of Lemma~\ref{lem:side}]
 We vary the speed of a phase on a short interval. For constant
-weights, its \(n\)-th power reads off the \(n\)-th sine coefficient.
+weights the change in the \(n\)-th integral selects the
+\(n\)-th sine coefficient.
 We bound the error from the varying weights in a norm that sums
 over all \(n\).
 
-Write \(\lambda_q=\pi/2+2\pi q\), \(b_q=\lambda_q^{-2}\) and \(p_q=(\sigma \lambda_q)^{-1}\).
+Write \(\lambda_q=\pi/2+2\pi q\), \(b_q=\lambda_q^{-2}\) and \(\delta_q=(\sigma \lambda_q)^{-1}\).
 The term \(q=0\) dominates all other translates. Indeed,
 \(z_0=1\), \(|z_q|\le1\) and \(|\lambda_q|\ge3\pi|q|/2\) for \(q\ne0\).
 For the Riemann zeta function,
@@ -190,15 +191,15 @@ bounds \(\|G_a\|_{C^B}\) by \(C_{B,K_0}\), so \(B\) integrations
 by parts yield the asserted decay of \(\check G_a\).
 
 Let \(M_n(a)\) be the left side of \eqref{eq:side} for \(G_a\),
-divided by \(\epsilon^n\). The substitution \(w=w_a(t)\) leaves
-the oscillation \(e^{\ii n\Omega t}\) unchanged. All dependence
-on \(a\) is now in the Jacobian and the weight,
+divided by \(\epsilon^n\). Substituting \(w=w_a(t)\) leaves the
+oscillation \(e^{\ii n\Omega t}\) unchanged, so \(a\) enters
+only through the Jacobian and the weight,
 \[
  M_n(a)=\Re{\sum_q b_q z_q^n
         \int_{-1}^1 g_{\rm out}(t)^n e^{\ii n\Omega t}
-          \frac{w_a'(t)}{(1+p_qw_a(t))^2}\,dt} .
+          \frac{w_a'(t)}{(1+\delta_qw_a(t))^2}\,dt} .
 \]
-If all \(p_q\) were zero, orthogonality on the support of \(g_{\rm in}\)
+If all \(\delta_q\) were zero, orthogonality on the support of \(g_{\rm in}\)
 would give \(M_n(a)-M_n(0)=nc_na_n/4\) exactly.
 We bound \(M_n(0)\) by choosing \(\Omega\) large and the error in
 this identity by choosing \(\sigma\) large.
@@ -213,7 +214,7 @@ of \(g_{\rm out}\) that equals one above \(3/4\) and zero below
  (g_{\rm out}^n e^{\ii n\Omega t})'=n\Omega\bigl(\ii+g_{\rm out}'/(\Omega g_{\rm out})\bigr)g_{\rm out}^n e^{\ii n\Omega t}.
 \]
 The factor in parentheses has modulus at least one, and its
-derivatives and those of \((1+p_qt)^{-2}\) are uniformly bounded
+derivatives and those of \((1+\delta_qt)^{-2}\) are uniformly bounded
 there. This part is \(O_{B_+}((n\Omega)^{-B_+-2})\).
 On the remaining part, one integration by parts against
 \(e^{\ii n\Omega t}\) suffices because \(g_{\rm out}\le3/4\).
@@ -234,7 +235,7 @@ The quotient vanishes off the plateau of \(g_{\rm out}\). Since
  \frac{M_n(a)-M_n(d)}{n}
  &=\frac{c_n}{4}(a_n-d_n)
    +\Re{\sum_q(-\ii\Omega)b_q z_q^n\int e^{\ii n\Omega t}E_q(t)\,dt},\\
- E_q&=V\left(\frac1{(1+p_q w_a)(1+p_q w_d)}-1\right).
+ E_q&=V\left(\frac1{(1+\delta_q w_a)(1+\delta_q w_d)}-1\right).
 \end{align*}
 
 For functions of period two we use
@@ -248,7 +249,7 @@ To apply the norm to \(E_q\), we replace \(t\) in \(w_a,w_d\)
 by \(tg_{\rm out}(t)\). This makes the maps periodic without
 changing \(E_q\), since \(g_{\rm out}=1\) wherever \(V\ne0\).
 The modified maps have norm at most \(C_{B_+,K_0}\), so for large
-\(\sigma\) the bound \(|p_q|\le1/\sigma\) permits us to expand
+\(\sigma\) the bound \(|\delta_q|\le1/\sigma\) permits us to expand
 both reciprocals in geometric series. We obtain
 \(\|E_q\|_{\mathcal W_{B_+}}\le C_{B_+,K_0}\sigma^{-1}\|a-d\|_{B_+}\).
 
@@ -265,7 +266,8 @@ since \(|r_n|/\epsilon^n\le\sigma^{-5n}\).
 We first choose \(K_0\) so that the term in \(\Omega^{-1}\) is at
 most \(r_{\rm s}/4\). For all sufficiently large \(\sigma\), the
 remaining term is at most \(r_{\rm s}/4\) and the Lipschitz constant
-is at most \(1/2\). These choices use only \(B\) and the prescribed
-bounds on \(z_q,r_n\). The fixed point in the ball therefore solves
-all the equations with the same constants for every admissible input.
+is at most \(1/2\). For each admissible pair of sequences
+\((z_q)\) and \((r_n)\), the fixed point gives one \(G\) solving
+all the equations. The constants \(C_B\) and \(\sigma_B\) depend
+only on \(B\).
 \end{proof}

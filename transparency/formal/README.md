@@ -1,6 +1,10 @@
 # Supplementary Lean checks
 
-Run `python3 transparency/formal/check.py` at the repository root after [building the project](../../lean/CHECKS.md). The runner uses the pinned toolchain, writes temporary object files, checks the axiom reports and calls `leanchecker` against the built dependencies. Add `--fresh` to replay the core and all 12 supplementary modules together from an empty environment. The [recorded log](checked.txt) includes that replay and the 34 transitive axiom reports.
+Run `python3 transparency/formal/check.py` at the repository root after [building the project](../../lean/CHECKS.md). The runner uses the pinned toolchain, writes temporary object files, checks the axiom reports and calls `leanchecker` against the built dependencies. Add `--fresh` to replay the core and all 16 supplementary modules together from an empty environment. The [recorded log](checked.txt) includes that replay and the 41 transitive axiom reports.
+
+## The question in its original units
+
+[DirectAnswer.lean](DirectAnswer.lean) gives two ways to read the conclusion. The theorem `OriginalQuestion.example_in_original_units` supplies one asymmetric law and one infinite iid process with the prescribed absolute expectations. The theorem `OriginalQuestion.not_forced_gaussian` refutes the assertion that every process with those expectations has Gaussian increments.
 
 ## The eight numbered lemmas
 
@@ -9,15 +13,17 @@ Run `python3 transparency/formal/check.py` at the repository root after [buildin
 | Lemma | Lean declarations | What to compare |
 |---|---|---|
 | 2.1 | `returns_lemma` | One family of positive residue laws controls all the returns. |
-| 2.2 | `Central.central_lemma` | The central cancellation, lower bound and multiplier estimates hold together. |
+| 2.2 | `Central.central_lemma` and [uniform expansion](UniformGerm.lean) | The central cancellation, lower bound and multiplier estimates hold together. |
 | 2.3 | `Side.side_lemma` | The scale threshold precedes the input weights and the whole residual sequence. One function solves every equation. |
 | 4.1 | [`BridgeAudit.independent_power`](FinalPower.lean) | Every sufficiently large real $J$ admits a common neighborhood for all positive times. |
-| 6.1 | [`average_bounds`, `layer_partial`, `layer_core`](../../lean/RieszResponse.lean) and [`early_localized`](../../lean/DensityLayer.lean) | The factor $1-c$ survives rescaling, and the increment is exact on the core. |
+| 6.1 | [`average_bounds`, `layer_partial`, `layer_core`](../../lean/RieszResponse.lean), [`early_localized`](../../lean/DensityLayer.lean) and [the full 5-adic estimate](UnitTransfer.lean) | The factor $1-c$ survives rescaling, and the increment is exact on the core. |
 | 8.1 | [`IntegerError.lemma8_1`](IntegerError.lean) | The output has conjugate symmetry and the band error is bounded by $C(N^{-100}+N^{10}R^2)$ at $R=N^{-20}$. |
 | 9.1 | [`SectionNine.Layout.linear_bound`](../../lean/NineLinear.lean) | The linearization is close to the identity on each band. |
-| 9.2 | [`origin_bound`](../../lean/NineConclusion.lean), [`higher_bound`](../../lean/NineHigher.lean) and [`eventually_concrete`](../../lean/NineConcrete.lean) | The nonlinear term has a small value at zero and a difference bound on the ball. The construction supplies the estimates uniformly. |
+| 9.2 | [`origin_bound`](../../lean/NineConclusion.lean), [`higher_bound`](../../lean/NineHigher.lean) and [`eventually_concrete`](../../lean/NineConcrete.lean), together with [the common bounds](CommonLayout.lean) | The nonlinear term has a small value at zero and a difference bound on the ball. The construction supplies the estimates uniformly. |
 
-The index uses 13 declarations because some lemmas have several parts. A statement query displays a type. The replay checks the proof term. [The inventory test](../run.py) compares section numbers, labels, queries and recorded reports to catch changes between versions. Assessing whether each formula in the prose expresses the corresponding type requires a mathematical reading.
+In Lemma 6.1 the finite layer only depends on the residue of $y$ modulo $5^{D_\ell}$. The proof of `UnitTransfer.lemma6_1` starts from the character integral for arbitrary unit $y$. It proves summability, the bound with constant 16 using the maximum over the actual grid, and equality on the core. In Lemma 2.2 the proof of `CentralProfile.uniform_germ` bounds the remainder on the unit interval independently of $\sigma$. The theorem `HarmonicBounds.same_layout` obtains the integer error and both interval estimates on the same data.
+
+The index uses 16 declarations because some lemmas have several parts. A statement query displays a type. The replay checks the proof term. [The inventory test](../run.py) compares section numbers, labels, queries and recorded reports to catch changes between versions. Assessing whether each formula in the prose expresses the corresponding type requires a mathematical reading.
 
 ## A probability statement independent of the project notation
 

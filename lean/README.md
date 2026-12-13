@@ -4,6 +4,8 @@
 
 The article and the code use the same numbering. In the namespace `AbsoluteMoment.Atomic`, [`theorem1`](Counterexample.lean) proves [Theorem 1](Theorem1.lean), and [`corollary1` and `corollary2`](PlainStatement.lean) prove Corollaries 1 and 2. The proof constructs the harmonic data in [CircleEvidence.lean](CircleEvidence.lean) and applies the Fourier estimates in [Reductions.lean](Reductions.lean).
 
+The [direct answer](../transparency/formal/DirectAnswer.lean) places the asymmetric law and its independent copies on one infinite probability space in the original units. It also proves the logical negation of the proposed characterization.
+
 Start with [PlainStatement.lean](PlainStatement.lean) for the precise mathematical conclusions. All four theorem types use Lean core and mathlib alone.
 
 | Theorem in `AbsoluteMoment.Atomic` | Conclusion |

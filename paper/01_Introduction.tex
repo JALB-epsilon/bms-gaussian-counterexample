@@ -27,8 +27,8 @@ They described recovery as a ``delicate nonlinear inverse problem''
 and wrote that ``\emph{the general case remains (stubbornly) open}''
 \cite[p.~238]{BMS}. For the Gaussian sequence they asked,
 ``what if symmetry is dropped?'' \cite[p.~245]{BMS}.
-One of the three authors suggested that an asymmetric example
-might exist.
+In the English edition, one of the authors suggested that an
+asymmetric example might exist.
 
 Thirty-one years later, we construct such a law. Its atoms are
 the points of \(\sigma^{-1}\Lambda\) for some \(\sigma>1\), where,
@@ -130,12 +130,13 @@ and \(22/25\) coincide. At \(q=25\), all three coincide at \(1\).}\label{fig:ret
 \end{figure}
 
 Because \(7\) and \(22\) both reduce to \(2\) modulo five,
-moving mass between \(7/25\) and \(22/25\) changes the average
-at \(q=1\) and preserves it at every multiple of five.
-At \(q=5^g\) all \(x=m/5^r\) with \(r\le g\) have phase one,
-and their combined mass tends to one. Yet the atoms are dense,
-so their phases cannot all coincide at a fixed nonzero frequency.
-Thus
+moving mass between the atoms indexed by \(7/25\) and \(22/25\)
+changes the average at \(q=1\) and preserves it at every multiple
+of five. At \(q=5^g\), \(g=0,1,\ldots\), the atom \(x/\sigma\)
+with \(x=m/5^r\) has phase one whenever \(r\le g\). The combined
+mass of these atoms tends to one as \(g\) increases. Since the
+atoms are dense, their phases cannot all coincide at any fixed
+nonzero frequency. Thus
 \[
  \varphi(2\pi\sigma5^g)\longrightarrow1,\qquad
  |\varphi(t)|<1\quad(t\ne0).
@@ -222,18 +223,18 @@ unchanged. We choose the complex rates so that a finer grid
 dominates before this first surviving harmonic. Small changes
 of the shifts then cancel the remaining errors.
 
-This cancellation controls the peak centers, a set of measure
-zero in \eqref{eq:absolute}. To control the integral, we give each
-peak a common local factor \(F\) and adjust the rates across its
-interval as \(t^{-2}\) varies. The returns then contribute a
-constant times \(n^{-J}\int F^n\), up to an exponentially small
-error. Near zero we produce the opposite term by integrating over
-the levels of \(F\), where \eqref{eq:gamma} turns multiplication
-by \(n^{-J}\) into convolution.
+The peak centers have measure zero in \eqref{eq:absolute}.
+To control the integral we give each peak a common local factor
+\(F\) and adjust the rates across the interval as \(t^{-2}\)
+varies. The returns then contribute a constant times
+\(n^{-J}\int F^n\) up to an exponentially small error.
+Near zero, integrating over the levels of \(F\) turns multiplication
+by \(n^{-J}\) into convolution via \eqref{eq:gamma} and produces
+the opposite term.
 
 On two side intervals we vary the phase with a sine series.
-For constant weights the \(n\)-th power selects the \(n\)-th
-coefficient. Following Il'inskii and Chistyakov
+For constant weights the change in the \(n\)-th integral
+selects the \(n\)-th coefficient. Building on Il'inskii and Chistyakov
 \cite[Example~1 and Lemma~2]{IC}, we control the varying weights
 and solve for all coefficients at once.
 
@@ -244,7 +245,8 @@ the mass of its own class.
 
 \subsection*{Structure of the proof}
 Section~\ref{sec:steps} states Theorem~\ref{thm:law} and its corollaries.
-Sections~\ref{sec:bounds}--\ref{sec:proof} prove it from three lemmas.
+Sections~\ref{sec:bounds}--\ref{sec:proof} prove it from three lemmas
+and give the masses in \eqref{eq:mass}.
 Section~\ref{sec:local} proves Lemmas~\ref{lem:central} and~\ref{lem:side}.
 Section~\ref{sec:residue} reduces Lemma~\ref{lem:returns} to the power
 law in Lemma~\ref{lem:power}. Sections~\ref{sec:harmonics}--\ref{sec:discrete}

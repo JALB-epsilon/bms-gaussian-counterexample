@@ -66,20 +66,21 @@ lemma chooses \(\eta\) to cancel the resulting oscillations in
 only an exponentially small error.
 
 \begin{lemma}[Power law]\label{lem:power}
-For every sufficiently large \(J\) one can choose \(\eta\) with
-continuous density at least \(1/4\) relative to \(\omega\), and
-constants \(c_D,r_*>0\), so that \(Z(m)\) is nonreal for some
-integer unit \(m\) and
+For every sufficiently large real \(J\) there exist a law \(\eta\)
+with continuous density at least \(1/4\) relative to \(\omega\),
+constants \(c_D,r_*>0\), and functions \(Z_g(m,\cdot)\) indexed
+by \(g,m\in\Z\) with \(b\nmid m\), such that \(Z(m)\) is nonreal
+for some such \(m\) and
 \begin{equation}\label{eq:power}
  \sum_{g\in\Z} b^{-2g}\sum_m' w_{gm}(z)
         \exp[-t\rho^g Z_g(m,z)]=c_Dt^{-J}\qquad(t>0,\ |z|<r_*).
 \end{equation}
 On this disk the functions \(Z_g(m,z)\) are even and analytic,
 \(Z_g(m,0)=Z(m)\), and \(\Re{Z_g}\ge1/4\).
-There are even analytic masses \(\beta_z(u)\) on \(H\), real for
-real \(z\), of total mass zero, with
+There are masses \(\beta_z(u)\) on \(H\), even and analytic in
+\(z\), real for real \(z\), of total mass zero, with
 \begin{align}
- \widehat\beta_z(b^gm)&=\rho^g[Z_g(m,z)-Z(m)]\quad(g\ge0),\label{eq:beta}\\
+ \widehat\beta_z(b^gm)&=\rho^g[Z_g(m,z)-Z(m)]\quad(g\in\Z_{\ge0},\ b\nmid m),\label{eq:beta}\\
  |\beta_z(u)|&\le C|z|^2 P(u),\qquad
  P(u)=(\rho/b)^{\cond(u)},\quad \cond(u)=\min\{s\in\Z_{\ge0}:b^s u=0\text{ in }H\}.
  \label{eq:conductor}

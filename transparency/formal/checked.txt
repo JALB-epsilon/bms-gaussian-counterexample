@@ -22,10 +22,50 @@ Checked the closed path-space theorem with axioms [propext, Quot.sound, Classica
 'AbsoluteMoment.Atomic.PaperLaw.explicit_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AbsoluteMoment.Atomic.theorem1_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntegerError.lemma8_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OriginalQuestion.example_in_original_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OriginalQuestion.not_forced_gaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+OriginalQuestion.example_in_original_units :
+  ∃ μ P,
+    IsProbabilityMeasure μ ∧
+      IsProbabilityMeasure P ∧
+        0 < μ {0} ∧
+          (∀ (c : ℝ), Measure.map (fun x => 2 * c - x) μ ≠ μ) ∧
+            (∀ (m : ℝ) (v : ℝ≥0), μ ≠ gaussianReal m v) ∧
+              iIndepFun (fun i ω => ω i) P ∧
+                (∀ (i : ℕ), HasLaw (fun ω => ω i) μ P) ∧
+                  ∀ (n : ℕ),
+                    0 < n →
+                      Integrable (fun ω => |∑ i ∈ Finset.range n, ω i|) P ∧
+                        ∫ (ω : ℕ → ℝ), |∑ i ∈ Finset.range n, ω i| ∂P = √↑n
+OriginalQuestion.not_forced_gaussian :
+  ¬∀ (μ : Measure ℝ) (P : Measure (ℕ → ℝ)),
+      IsProbabilityMeasure μ →
+        IsProbabilityMeasure P →
+          iIndepFun (fun i ω => ω i) P →
+            (∀ (i : ℕ), HasLaw (fun ω => ω i) μ P) →
+              (∀ (n : ℕ),
+                  0 < n →
+                    Integrable (fun ω => |∑ i ∈ Finset.range n, ω i|) P ∧
+                      ∫ (ω : ℕ → ℝ), |∑ i ∈ Finset.range n, ω i| ∂P = √↑n) →
+                ∃ m v, μ = gaussianReal m v
+'CentralProfile.uniform_germ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitTransfer.layer_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitTransfer.early_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitTransfer.lemma6_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicBounds.same_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
 AbsoluteMoment.Atomic.returns_lemma : ∀ᶠ (j : ℕ) in Filter.atTop, Construction.ReturnsLemma j
 'AbsoluteMoment.Atomic.returns_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
 AbsoluteMoment.Atomic.Central.central_lemma {j : ℕ} (hj : 1 ≤ j) : Construction.CentralLemma j
 'AbsoluteMoment.Atomic.Central.central_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+CentralProfile.uniform_germ {j : ℕ} (hj : 1 ≤ j) (cD : ℝ) (hcD : 0 < cD) :
+  ∃ c C M,
+    0 < c ∧
+      0 < C ∧
+        0 < M ∧
+          ∀ᶠ (σ : ℝ) in Filter.atTop,
+            ∃ Φ,
+              Construction.CentralEstimates j cD c C σ Φ ∧
+                ∀ (w : ℝ), |w| ≤ 1 → |Φ w - Real.exp (-w ^ 2 / 2)| ≤ M * |w| ^ Construction.alpha j
 AbsoluteMoment.Atomic.Side.side_lemma (B : ℕ) : Construction.SideLemma B
 'AbsoluteMoment.Atomic.Side.side_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
 BridgeAudit.independent_power :
@@ -76,6 +116,27 @@ RieszDigits.Blocks.early_localized.{u_1} {ι : Type u_1} [Fintype ι] {a : ι �
   SectionSix.Localized J M H (H + (q - 1) * e) (R ^ 2 / RieszDigits.Blocks.scale J H e q)
     (R ^ 2 / RieszDigits.Blocks.scale J H e q) (1 / 4 / RieszDigits.mass J H e q) (RieszDigits.both a) B (b.early J q B)
 'RieszDigits.Blocks.early_localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitTransfer.lemma6_1 :
+  ∃ N₀,
+    ∀ (S : SectionFive.Scale),
+      N₀ ≤ S.N →
+        ∀ (s : S.Signs) (J : ℝ),
+          ↑S.N ^ 200 ≤ J →
+            ∀ (δ : S.Shift),
+              S.Admissible δ →
+                ∀ ℓ ≤ 2,
+                  ∀ (r : ZMod (S.n ℓ)) (y : AtomicMellin.Units₅),
+                    UnitTransfer.matchesAt (S.H ℓ - 1) y ((S.tree s).site ℓ r) →
+                      have c := UnitTransfer.coefficient J (S.H ℓ) S.e (S.q ℓ) y ((S.tree s).site ℓ r);
+                      have B := S.rateChange s J δ ℓ (r, true);
+                      have f := S.layerArray s J δ ℓ;
+                      Summable (UnitTransfer.termAt J y f) ∧
+                        -(1 / 4) ≤ c ∧
+                          c ≤ 1 ∧
+                            ‖UnitTransfer.incrementAt J y f - ↑c * B‖ ≤
+                                (1 - c) * (16 * UnitTransfer.maxChange S s J δ ℓ ^ 2 / ↑(S.q ℓ)) ∧
+                              (UnitTransfer.matchesAt (S.D ℓ) y ((S.tree s).site ℓ r) →
+                                UnitTransfer.incrementAt J y f = B)
 IntegerError.lemma8_1 :
   ∃ C,
     0 < C ∧
@@ -119,7 +180,54 @@ SectionNine.eventually_concrete (D : ℝ) (hD : 0 ≤ D) :
           S.DensityInputs J δ →
             S.Balanced s → SectionEight.Small S D δ → LineBounds J S.U (SectionSeven.envelope S.W S.v) (S.eta s J δ)
 'SectionNine.eventually_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+HarmonicBounds.same_layout :
+  ∃ C,
+    0 < C ∧
+      ∃ N₀,
+        ∀ (S : SectionFive.Scale),
+          N₀ ≤ S.N →
+            ∀ (s : S.Signs),
+              S.Balanced s →
+                ∀ (J : ℝ),
+                  ↑S.N ^ 200 ≤ J →
+                    ∀ u ∈ IntegerBands.admissible SectionNine.partition (1 / ↑S.N ^ 20),
+                      have η := S.eta s J (SectionEight.displacement S u);
+                      have F := IntegerBands.normalized J S.U (SectionSeven.envelope S.W S.v) η;
+                      IntegerBands.RealSequence F ∧
+                        IntegerBands.BandBound SectionNine.partition
+                            (C * (1 / ↑S.N ^ 100 + ↑S.N ^ 10 * (1 / ↑S.N ^ 20) ^ 2)) (F - u) ∧
+                          ∃ A,
+                            A.η = η ∧
+                              A.J = J ∧
+                                A.N = ↑S.N ∧
+                                  A.U = S.U ∧
+                                    A.B = SectionSeven.envelope S.W S.v ∧
+                                      A.scheme = SectionSeven.sampling (S.tree s) S.v ∧
+                                        (∀ {f : SectionNine.Profile} {D : ℝ},
+                                            SectionNine.Bound SectionNine.partition f D →
+                                              SectionNine.Bound SectionNine.partition (f - A.system.linear f)
+                                                (SectionNine.linearConstant HarmonicBounds.M / ↑S.N ^ 10 * D)) ∧
+                                          ∀ (z : ℂ),
+                                            ‖z‖ ≤ 1 / 4 →
+                                              SectionNine.Bound SectionNine.partition (A.system.equation z 0)
+                                                  (SectionNine.initialConstant HarmonicBounds.M
+                                                        SectionSeven.exteriorFactor *
+                                                      ↑S.N ^ 10 *
+                                                    ‖z‖ ^ 2) ∧
+                                                ∀ {f g : SectionNine.Profile} {D : ℝ},
+                                                  SectionNine.Bound SectionNine.partition f (1 / ↑S.N ^ 20) →
+                                                    SectionNine.Bound SectionNine.partition g (1 / ↑S.N ^ 20) →
+                                                      SectionNine.Bound SectionNine.partition (f - g) D →
+                                                        SectionNine.Bound SectionNine.partition
+                                                          (A.system.residual z f g)
+                                                          (SectionNine.higherConstant HarmonicBounds.M * ↑S.N ^ 10 *
+                                                              (1 / ↑S.N ^ 20 + 1 / ↑S.N ^ 20 + ‖z‖ ^ 2) *
+                                                            D)
 replaying NumberedLemmas
+replaying CommonLayout
+replaying UnitTransfer
+replaying UniformGerm
+replaying DirectAnswer
 replaying IntegerError
 replaying GaussianMoments
 replaying ZetaWeight
@@ -133,4 +241,4 @@ replaying CheckFinal
 replaying FinalTarget
 replaying ManuscriptAudit with --fresh
 Fresh replay of the main proof and all supplementary modules passed.
-All 12 supplementary modules and 34 axiom reports passed.
+All 16 supplementary modules and 41 axiom reports passed.

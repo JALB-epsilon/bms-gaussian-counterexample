@@ -93,7 +93,7 @@ we divide each increment among several depths and use a product
 of positive factors. The sine bound \eqref{eq:sine} controls the
 two grids whose increments are nearly imaginary.
 For \(\ell=0,1,2\) put
-\(I_\ell=\{H_\ell+ie:0\le i<q_\ell\}\),
+\(I_\ell=\{H_\ell+ie_*:0\le i<q_\ell\}\),
 \(\gamma=1/8\), and
 \[
  A_{\ell r}=\frac{B_{\ell r}}{\gamma\sum_{s\in I_\ell}\rho^{s-1}},
@@ -118,7 +118,7 @@ Thus \(b\nmid f\). For fixed \(s\) the numerators are distinct even
 modulo \(b^{s-1}\). Indeed, at the largest power where two coefficients
 differ, their difference is \(\gg M_\ell/N\) in absolute value.
 After division by this power, all lower terms together contribute
-\(O(M_\ell b^{-e})\).
+\(O(M_\ell b^{-e_*})\).
 The absolute numerators lie between \(M_\ell/10\) and
 \(2M_\ell b^{s-H_\ell}<b^{s-1}/10\). Thus \(\Pi_\ell\) has mean one.
 
@@ -137,6 +137,8 @@ It equals \(B_{\ell r}\) when \(y\equiv m_{\ell r}\pmod{b^{D_\ell}}\).
 \end{lemma}
 
 \begin{proof}
+Only the residue of \(y\) modulo \(b^{D_\ell}\) enters this
+layer, so it suffices to take an integer representative.
 The linear terms give \(cB_{\ell r}\). Fix the largest depth \(s\)
 of a product term. By \eqref{eq:character} its numerator must be
 congruent to \(y\) modulo \(b^{s-1}\) to contribute. The separation

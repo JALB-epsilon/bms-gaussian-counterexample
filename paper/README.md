@@ -12,7 +12,7 @@ A single sum distinguishes the two experiments on page 1 almost surely. Their fi
 
 Page 4 contains Theorem 1 and both corollaries. Corollary 1 rescales the result to $\sqrt n$. Corollary 2 shows that even for a characteristic function real near zero, a pointwise strict bound at nonzero frequencies cannot replace Cramér’s uniform bound at infinity. Section 2.2 states the three estimates. The proof in Section 2.3 starts on page 7, where equation (2.9) gives the individual probabilities. Page 8 verifies positivity, normalization, asymmetry and the moment statements. Sections 3–10 establish the estimates.
 
-The [lemma index](../transparency/formal/NumberedLemmas.lean) connects all eight lemmas with the [recorded Lean statements](../transparency/formal/checked.txt). The [moment check](../transparency/formal/GaussianMoments.lean) proves the numerical formula in part (iii), including the convention at order zero. The [sum-law check](../transparency/formal/SumLaws.lean) proves that every partial sum has an atom at zero. The [central estimate](../transparency/formal/CentralWalk.lean) verifies the order of the loss in the introduction for the same law.
+The [direct answer in the original units](../transparency/formal/DirectAnswer.lean) proves that the identities do not force Gaussianity. The [lemma index](../transparency/formal/NumberedLemmas.lean) connects all eight lemmas with the [recorded Lean statements](../transparency/formal/checked.txt). The [moment check](../transparency/formal/GaussianMoments.lean) proves the numerical formula in part (iii), including the convention at order zero. The [sum-law check](../transparency/formal/SumLaws.lean) proves that every partial sum has an atom at zero. The [central estimate](../transparency/formal/CentralWalk.lean) verifies the order of the loss in the introduction for the same law.
 
 The [Lean proof](../lean/Counterexample.lean) is `theorem1`. The [two corollaries](../lean/PlainStatement.lean) are `corollary1` and `corollary2`. The [equivalence proof](../lean/CompareWalk.lean) compares the compact theorem with a statement using only mathlib imports. The [verification section](12_Formal_verification.tex) links to the tested revision.
 
@@ -42,7 +42,7 @@ Compile [paper.tex](paper.tex) in this directory. It contains the title, author 
 
 ## Build
 
-The 28-page PDF was compiled from the 16 TeX files with pdfLaTeX. Run the following commands from the repository root. Repeated passes resolve the internal references.
+The 29-page PDF was compiled from the 16 TeX files with pdfLaTeX. Run the following commands from the repository root. Repeated passes resolve the internal references.
 
 ```sh
 cd paper

@@ -35,14 +35,14 @@ Lean indexes the coefficients by all natural numbers. The zero mode has no effec
 
 ## The diagonal term
 
-Write $B_q=\pi/2+2\pi q$, $p_q=1/(\sigma B_q)$ and $c_n=\Re\sum_q B_q^{-2} z_q^n$. Let $M_n(a)$ be the real integral above with $G=G_a$ and $\epsilon=1$. For $V=U_a-U_b$,
+Write $\lambda_q=\pi/2+2\pi q$, $\delta_q=1/(\sigma \lambda_q)$ and $c_n=\Re\sum_q \lambda_q^{-2} z_q^n$. Let $M_n(a)$ be the real integral above with $G=G_a$ and $\epsilon=1$. For $V=U_a-U_b$,
 $$
  \frac{w_a'}{(1+p w_a)^2}-\frac{w_b'}{(1+p w_b)^2}
  =\left(\frac{V}{(1+p w_a)(1+p w_b)}\right)'.
 $$
-Integrating by parts leaves a factor $-inA$. The term with both denominators replaced by one contributes $n(a_n-b_n)/4$ at a fixed $q$ before multiplication by $B_q^{-2}z_q^n$. The factor $1/4$ is the product of the window integral $1/2$ and the sine coefficient $1/2$. The rest is a sampled Fourier coefficient of
+Integrating by parts leaves a factor $-inA$. The term with both denominators replaced by one contributes $n(a_n-b_n)/4$ at a fixed $q$ before multiplication by $\lambda_q^{-2}z_q^n$. The factor $1/4$ is the product of the window integral $1/2$ and the sine coefficient $1/2$. The rest is a sampled Fourier coefficient of
 $$
- E_q=V\big[(1+p_qw_a)^{-1}(1+p_qw_b)^{-1}-1\big].
+ E_q=V\big[(1+\delta_qw_a)^{-1}(1+\delta_qw_b)^{-1}-1\big].
 $$
 On the period-two interval the sample has index $-4Kn$. Its weight is at least $(1+n)^s$. The weighted absolute sum over $n$ and then $q$ gives a bound $C_{s,K}\sigma^{-1}\|a-b\|_s$ for the error in $(M_n(a)-M_n(b))/n$.
 

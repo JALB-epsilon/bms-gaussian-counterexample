@@ -79,7 +79,7 @@ def manifest(path, expected):
     return len(files)
 
 
-MANUSCRIPT_TAG = "manuscript-2026-12-13-r3"
+MANUSCRIPT_TAG = "manuscript-2026-12-13-r4"
 GITHUB = "https://github.com/JALB-epsilon/non-gaussian-walk-lean/"
 
 
@@ -105,7 +105,8 @@ def check_project_links(article):
     required = {"", "paper", "lean", "transparency", "lean/Counterexample.lean",
                 "lean/PlainStatement.lean", "lean/CircleEvidence.lean", "lean/docs/ProofMap.md",
                 "lean/docs/TraceTheorem.lean", "lean/verification/statements.txt",
-                "transparency/formal/NumberedLemmas.lean"}
+                "transparency/formal/NumberedLemmas.lean",
+                "transparency/formal/DirectAnswer.lean", "transparency/formal/checked.txt"}
     check(required <= seen, "Missing manuscript links " + str(sorted(required - seen)))
     return len(seen)
 
@@ -138,15 +139,16 @@ def check_article(driver, steps, formal, names):
 # Ordered by section. A single paper lemma can use several Lean declarations.
 LEMMAS = (
     (2, "returns", ("AbsoluteMoment.Atomic.returns_lemma",)),
-    (2, "central", ("AbsoluteMoment.Atomic.Central.central_lemma",)),
+    (2, "central", ("AbsoluteMoment.Atomic.Central.central_lemma", "CentralProfile.uniform_germ")),
     (2, "side", ("AbsoluteMoment.Atomic.Side.side_lemma",)),
     (4, "power", ("BridgeAudit.independent_power",)),
     (6, "partial", ("RieszDigits.average_bounds", "RieszDigits.Blocks.layer_partial",
-                    "RieszDigits.Blocks.layer_core", "RieszDigits.Blocks.early_localized")),
+                    "RieszDigits.Blocks.layer_core", "RieszDigits.Blocks.early_localized",
+                    "UnitTransfer.lemma6_1")),
     (8, "integer", ("IntegerError.lemma8_1",)),
     (9, "linear", ("SectionNine.Layout.linear_bound",)),
     (9, "nonlinear", ("SectionNine.Layout.origin_bound", "SectionNine.Layout.higher_bound",
-                      "SectionNine.eventually_concrete")),
+                      "SectionNine.eventually_concrete", "HarmonicBounds.same_layout")),
 )
 
 
@@ -172,6 +174,18 @@ def check_lemmas(driver, body, index, transcript):
         expected = "'" + name + "' depends on axioms: [propext, Classical.choice, Quot.sound]"
         check(transcript.splitlines().count(expected) == 1, "Review the axiom report for " + name)
     print(f"Lemma index: {len(found)} numbered lemmas, {len(names)} declarations.")
+
+
+def check_original_answer(transcript):
+    """Require both statements and the combined native replay in the release log."""
+    for theorem in ("example_in_original_units", "not_forced_gaussian"):
+        name = "OriginalQuestion." + theorem
+        axioms = "'" + name + "' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        check(transcript.splitlines().count(name + " :") == 1, "Missing type for " + name)
+        check(transcript.splitlines().count(axioms) == 1, "Missing axiom report for " + name)
+    check("replaying ManuscriptAudit with --fresh" in transcript.splitlines() and
+          "Fresh replay of the main proof and all supplementary modules passed."
+          in transcript.splitlines(), "Missing combined fresh replay record")
 
 
 def evidence():
@@ -205,8 +219,10 @@ def evidence():
     formal = (ROOT / "paper/12_Formal_verification.tex").read_text(encoding="utf-8")
     check_article(main, steps, formal, names)
     body = "\n".join((ROOT / "paper" / f).read_text(encoding="utf-8") for f in inputs)
+    transcript = (HERE / "formal/checked.txt").read_text(encoding="utf-8")
+    check_original_answer(transcript)
     check_lemmas(main, body, (HERE / "formal/NumberedLemmas.lean").read_text(encoding="utf-8"),
-                  (HERE / "formal/checked.txt").read_text(encoding="utf-8"))
+                 transcript)
     targets = check_project_links(main + body)
     print(f"Manuscript: {targets} local GitHub targets at {MANUSCRIPT_TAG}.")
     check(DIGEST.fullmatch(report["sha256"]), "Invalid export digest")

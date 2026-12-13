@@ -39,8 +39,8 @@ Here \((-1)!!=1\).
 \end{theorem}
 
 Since \(\Lambda\) is closed under addition, \(S_n\) belongs to
-\(\sigma^{-1}\Lambda\) with probability one. A Gaussian of variance
-\(n\) gives that countable set probability zero. Thus the two
+\(\sigma^{-1}\Lambda\) with probability one. The Gaussian \(N(0,n)\)
+gives that countable set probability zero. Thus the two
 sums have mutually singular laws for every \(n\ge1\), even though
 their first absolute moments agree.
 
@@ -57,6 +57,8 @@ Set \(\widetilde X=\sqrt{\pi/2}\,X\) in Theorem~\ref{thm:law}.
 The identity follows from \(\sqrt{\pi/2}\,\sqrt{2n/\pi}=\sqrt n\).
 The atom at zero rules out a Gaussian of positive variance, while
 \(\operatorname{Var}(\widetilde X)=\pi/2\) rules out a point mass.
+A center of symmetry for \(\widetilde X\) would rescale to one
+for \(X\), so the example is asymmetric in these units as well.
 \end{proof}
 
 \begin{corollary}\label{cor:sharp}
@@ -67,7 +69,7 @@ satisfying \eqref{eq:question} whose characteristic function
                   |\varphi(t)|<1\qquad(t\ne0).
 \]
 For some \(\sigma>1\) we have \(\varphi(2\pi\sigma5^g)\to1\)
-as \(g\to\infty\), so \(\limsup_{|t|\to\infty}|\varphi(t)|=1\).
+as \(g\to\infty\) through integers, so \(\limsup_{|t|\to\infty}|\varphi(t)|=1\).
 \end{corollary}
 \begin{proof}
 Take the law in Theorem~\ref{thm:law}. If \(|\varphi(t)|=1\),
@@ -136,9 +138,10 @@ points of that class.
 \noindent\emph{Fourier conventions.}
 We use \(e^{\ii tx}\) for characteristic functions and
 \(\widehat\nu(q)=\sum_{u\in H}e^{2\pi\ii qu}\nu(u)\) for the
-corresponding transform on \(H\). For the estimates on frequency
-bands in Section~\ref{sec:bands} we measure frequency in cycles.
-The inverse transforms are
+corresponding transform on \(H\). We use angular frequency
+\(w\) for characteristic functions and frequency \(\xi\) in
+cycles for the band estimates in Section~\ref{sec:bands}.
+The corresponding inverse transforms are
 \[
  \check f(y)=\mathcal F^{-1}f(y)
     =\frac1{2\pi}\int_\R f(w)e^{-\ii wy}\,dw,\qquad
@@ -170,7 +173,9 @@ these coefficients are positive. By \eqref{eq:absolute}, the required equations 
 
 \smallskip
 \noindent\emph{Scales.}
-Fix a sufficiently large power of two \(N\), then take
+The sample size \(n\) ranges over all positive integers.
+We choose the initial grid size \(N\) once for the whole sequence.
+Take \(N\) to be a sufficiently large power of two and choose
 \(j\) with \(J=2j+\tfrac12\ge N^{200}\). Put
 \[
  \alpha=2J+4=4j+5,\qquad L=2+J/2,\qquad
@@ -324,10 +329,11 @@ and \(d=W/\sigma\), we obtain
  r_n=-\frac{\sigma}{2}I_n(\Psi_0),\qquad
  |r_n|\le\sigma^{-9n}.
 \]
-The last bound holds because
-\(\sigma^{2-25n}+W\sigma^{-125n}=o(\sigma^{-9n})\) uniformly in
-\(n\ge1\). Lemma~\ref{lem:side} with \(z_q=z_q(0)\) and these
-residuals supplies \(G\). Writing
+Indeed, after division by \(\sigma^{-9n}\) the bound on
+\(|r_n|\) is at most \(C(\sigma^{-14}+W\sigma^{-116})=o(1)\)
+for every \(n\ge1\). Thus one \(\sigma\) suffices, and
+Lemma~\ref{lem:side} with \(z_q=z_q(0)\) supplies one \(G\)
+for the entire sequence. Writing
 \(G_\sigma(v)=\epsilon G(\sigma(v-\pi/2))\), supported in
 \((\pi/4,3\pi/4)\), we substitute \(w=\sigma(v-\pi/2)\) in
 \eqref{eq:side} to obtain

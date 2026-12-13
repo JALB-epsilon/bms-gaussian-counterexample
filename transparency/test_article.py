@@ -2,7 +2,8 @@
 """Regression tests for the article links, headings and exported names."""
 import unittest
 
-from run import GITHUB, MANUSCRIPT_TAG, ROOT, check_article, check_lemmas, check_project_links
+from run import (GITHUB, MANUSCRIPT_TAG, ROOT, check_article, check_lemmas,
+                 check_original_answer, check_project_links)
 
 
 def article_inputs():
@@ -58,6 +59,14 @@ class ArticleTest(unittest.TestCase):
         for src in (r"\setcounter{corollary}{4}", r"\addtocounter{theorem}{1}"):
             with self.assertRaises(ValueError):
                 check_article(self.main, src + self.steps, self.formal, self.names)
+
+    def test_original_units_and_replay_record(self):
+        log = (ROOT / "transparency/formal/checked.txt").read_text(encoding="utf-8")
+        check_original_answer(log)
+        for old in ("example_in_original_units :", "not_forced_gaussian :",
+                    "'OriginalQuestion.not_forced_gaussian'", "ManuscriptAudit with --fresh"):
+            with self.subTest(old=old), self.assertRaises(ValueError):
+                check_original_answer(log.replace(old, "missing"))
 
     def test_lemma_tracking(self):
         body = "\n".join(f.read_text(encoding="utf-8")

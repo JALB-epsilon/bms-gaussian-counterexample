@@ -12,7 +12,8 @@ ROOT = HERE.parent.parent
 MODULES = (
     "FinalTarget", "CheckFinal", "SumLaws", "FinalPower", "CentralLimit",
     "RealMoments", "CentralWalk", "BaseFive", "ZetaWeight", "GaussianMoments",
-    "IntegerError", "NumberedLemmas",
+    "IntegerError", "DirectAnswer", "UniformGerm", "UnitTransfer", "CommonLayout",
+    "NumberedLemmas",
 )
 REQUIRED = (
     "pathSpaceTransfer",
@@ -49,6 +50,13 @@ REQUIRED = (
     "SectionNine.eventually_concrete",
     "IntegerError.lemma8_1",
     "AbsoluteMoment.Atomic.Decay.real_moments",
+    "OriginalQuestion.example_in_original_units",
+    "OriginalQuestion.not_forced_gaussian",
+    "CentralProfile.uniform_germ",
+    "UnitTransfer.layer_transfer",
+    "UnitTransfer.early_unit",
+    "UnitTransfer.lemma6_1",
+    "HarmonicBounds.same_layout",
 )
 
 

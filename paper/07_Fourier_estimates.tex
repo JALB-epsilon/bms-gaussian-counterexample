@@ -31,8 +31,11 @@ points. On the line, \(\av y^2\) makes the samples summable
 over \(g\), while \(K^4\) supplies the decay across grids needed
 for the coefficient estimate in Section~\ref{sec:coeff}.
 
-We take \(\mathcal X\) to be the space of continuous complex-valued
-functions on \(\R\) with finite norm in \eqref{eq:bands}. Since
+The spaces \(\mathcal Y\) and \(\mathcal X\) consist of complex
+sequences on \(\Z\) and continuous complex functions on \(\R\),
+respectively, of finite norm in \eqref{eq:bands}. The supremum
+runs over \(y\in\R/\Z\) for sequences and \(y\in\R\) for functions.
+Since
 Fourier inversion gives \(\|\psi_Ku\|_\infty\le C K^{-4}\|u\|_{\mathcal X}\),
 every Cauchy sequence converges uniformly. Passing to the limit in
 the integral on each band proves completeness.
@@ -61,7 +64,8 @@ We also need a bound for \(n\) samples per unit length. If
    e^{-2\pi\ii(g-r/n)\xi}f_{gr}(\xi)\right)^\vee(y)\right|
           \le CD(1+K/n).
 \end{equation}
-On \(\Z\) use only \(g=0\) and omit \(\av y^2\).
+For sequences, retain only the terms with \(g=0\) and omit
+the weight \(\av y^2\).
 As \(g,r\) vary, \(g-r/n\) ranges once over \(n^{-1}\Z\).
 Using \(\av y^2\le C\av g^2(1+K|y-g+r/n|)^2\) in
 \eqref{eq:kernel} reduces the estimate to a lattice sum. Its nearest
@@ -111,8 +115,10 @@ geometric tails. Increasing \(C_1\) absorbs any fixed power of
 \(1+X_\ell\).
 
 For \eqref{eq:envder}, fix \(\varepsilon=\operatorname{sgn}\xi\)
-(either sign at zero) and cancel \(e^{2\pi\varepsilon v_\infty\xi}\)
-from the quotient, writing \(P_{\ell\tau}=V/\mathcal B_*\).
+(either sign at zero). Dividing numerator and denominator by
+\(e^{2\pi\varepsilon v_\infty\xi}\) leaves only exponentials
+that are bounded by one on the chosen half-line. Write the
+resulting quotient as \(P_{\ell\tau}=V/\mathcal B_*\).
 When \(\tau=\varepsilon\), the scaled logarithmic slope of \(V\)
 has magnitude
 \(2\pi K(v_\infty-v_\ell)=K\sum_{i\ge\ell}L_i/k_i\ll N^{1.1}X_\ell\).
@@ -159,10 +165,10 @@ The rounding error is independent of the frequency and the sign since
           =O(N^{-300})
 \]
 by \eqref{eq:sites}.
-Since \((1+K)|\delta_{\ell r}|\ll NR(1+X_\ell)\),
-the product rule and \eqref{eq:envder} give the first of the
-following estimates. The second bounds the remaining integers
-whose last class is \(\mathcal C_{\ell r}^\tau\).
+Since \((1+K)|\delta_{\ell r}|\ll NR(1+X_\ell)\), the product
+rule and \eqref{eq:envder} give \eqref{eq:site-bounds} at the
+site. Estimate~\eqref{eq:other-bounds} concerns the remaining
+integers in \(\mathcal R_{\ell r}^\tau\).
 \begin{align}
  [T_{\tau m_{\ell r}}]_K&\ll N^5 E_\ell(K),\qquad
  [T_{\tau m_{\ell r}}-e^{\tau\ii a v_\ell}P_{\ell\tau}]_K

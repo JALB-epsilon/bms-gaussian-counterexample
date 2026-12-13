@@ -14,7 +14,9 @@ the common complex disk,
  B_z(0)=0,\qquad B_z(b^g m)=\rho^g Z(m)(e^{p d_g(m,z)}-1)
               \quad(g\ge0,\ m\in E).
 \]
-We use the character expansion in Appendix~\ref{sec:adic}.
+With the characters of Appendix~\ref{sec:adic}, set
+\(\beta_z(u)=\widehat B_z(u)=
+\int_{\Z_5} B_z(q)\overline{\gamma_u(q)}\,dq\).
 By \eqref{eq:adic-class}, the indicator of a class modulo \(b^S\)
 has coefficients of modulus \(b^{-S}\) at conductors at most \(S\)
 and zero elsewhere. Their absolute sum is one.
@@ -29,14 +31,14 @@ is bounded by
 \[
  C_{N,J}
  \begin{cases}
- b^{-S_\ell},&\cond\le S_\ell,\\
- (\rho/b)^\cond,&\cond>S_\ell.
+ b^{-D_\ell^+},&\cond\le D_\ell^+,\\
+ (\rho/b)^\cond,&\cond>D_\ell^+.
  \end{cases}
 \]
-For \(\cond\le S_\ell\), the bound follows from boundedness
-of \(Z\) and the Haar mass \(b^{-S_\ell}\) of the class.
-For \(\cond(u)>S_\ell\), every nonzero coefficient of
-\(\one_{\mathcal U}\) has index \(v\) with \(\cond(v)\le S_\ell\),
+For \(\cond\le D_\ell^+\), the bound follows from boundedness
+of \(Z\) and the Haar mass \(b^{-D_\ell^+}\) of the class.
+For \(\cond(u)>D_\ell^+\), every nonzero coefficient of
+\(\one_{\mathcal U}\) has index \(v\) with \(\cond(v)\le D_\ell^+\),
 so \(\cond(u-v)=\cond(u)\). The convolution therefore uses only
 coefficients of \(Z\) at conductor \(\cond(u)\), with weights
 of absolute sum one.
@@ -59,23 +61,23 @@ we have \(|d_{g,\mathcal U}(z)|\ll N^{10}|z|^2 h_\ell^*\av g^{-2}\).
 For \(|d|\le1\) and \(p\le1/2\),
 \(|e^{pd}-1|\le p|d|e^{p|d|}\le2p|d|\). Hence the scalar multiplying
 each rescaled function is \(O_{N,J}(\rho^g |z|^2 h_\ell^*\av g^{-2})\).
-If \(\cond\le g+S_\ell\), the rescaled bound follows from
-\(\rho^g b^{-g-S_\ell}\le(\rho/b)^\cond\rho^{-S_\ell}\).
-If \(\cond>g+S_\ell\), it follows from
+If \(\cond\le g+D_\ell^+\), the rescaled bound follows from
+\(\rho^g b^{-g-D_\ell^+}\le(\rho/b)^\cond\rho^{-D_\ell^+}\).
+If \(\cond>g+D_\ell^+\), it follows from
 \(\rho^g b^{-g}(\rho/b)^{\cond-g}=(\rho/b)^\cond\).
 The estimates sum over all sites, both signs and all \(g\ge0\) since
 \[
- \sum_\ell n_\ell h_\ell^*\rho^{-S_\ell}<\infty,
+ \sum_\ell n_\ell h_\ell^*\rho^{-D_\ell^+}<\infty,
  \qquad \sum_{g\ge0}\av g^{-2}<\infty .
 \]
 To see the first convergence, recall that \(q_\ell=1\) for
-\(\ell\ge3\). Hence \(S_\ell=S_2+2d_*(\ell-2)\). Since
+\(\ell\ge3\). Hence \(D_\ell^+=D_2^++2d_*(\ell-2)\). Since
 \(p=2\log b/J\), \(d_*=\lceil2000\log_b N\rceil\) and
 \(J\ge N^{200}\), we have \(2pd_*\le .01\log2\) for large \(N\).
 It follows that
 \[
- n_\ell h_\ell^*\rho^{-S_\ell}
- =n_\ell^{-3}e^{pS_\ell}\ll_{N,J}n_\ell^{-2.99}
+ n_\ell h_\ell^*\rho^{-D_\ell^+}
+ =n_\ell^{-3}e^{pD_\ell^+}\ll_{N,J}n_\ell^{-2.99}
  \qquad(\ell\ge3).
 \]
 

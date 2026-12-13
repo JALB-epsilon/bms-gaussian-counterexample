@@ -66,10 +66,10 @@ continuity.
 \subsection{Sampling on the line}
 To assign a single displacement to each unit at a given scale,
 we pass from the nested classes in Section~\ref{sec:prescribe}
-to smaller, disjoint classes. Let \(S_\ell=D_\ell+2\). The residue classes
+to smaller, disjoint classes. Let \(D_\ell^+=D_\ell+2\). The residue classes
 \[
  \mathcal U_{\ell r}^\tau=\{y\in E:y\equiv\tau m_{\ell r}
-                                \pmod{b^{S_\ell}}\}
+                                \pmod{b^{D_\ell^+}}\}
 \]
 are pairwise disjoint. Each child of a level-\(\ell\) site
 differs from its parent modulo \(b^{D_\ell+1}\), and all its
@@ -128,8 +128,12 @@ coefficient \(f^\vee(k/n_\ell)/n_\ell\) at index \(k\).
 The series converges absolutely by \eqref{eq:Lbound}.
 Both signs use the same grid positions.
 
-Summing the zero shifts gives \(\sum_{\ell,\tau}P_{\ell\tau}\theta_\ell\),
-whose difference from one is bounded in \eqref{eq:diagonal}.
+The zero shifts in \eqref{eq:sampling} therefore sum to
+\[
+ u(\xi)\sum_{\ell,\tau} P_{\ell\tau}(\xi)\theta_\ell(\xi).
+\]
+Equation~\eqref{eq:diagonal} bounds the difference between the
+multiplier of \(u(\xi)\) and one.
 Since \(f\) vanishes outside
 \([-n_\ell/32,n_\ell/32]\), the nonzero shifts vanish for
 \(|\xi|\le n_\ell/2\), all shifts vanish in the transition, and
