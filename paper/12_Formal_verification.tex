@@ -2,31 +2,32 @@
 \section*{Formal verification and reproducibility}
 The repository \href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/tree/main/paper}{\texttt{JALB-epsilon/non-gaussian-walk-lean}}
 contains the paper and the
-\href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/tree/main/lean}{Lean proof}. In the formalization,
-\href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/main/lean/Counterexample.lean}{\texttt{theorem1}}
+\href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/tree/4f07a4134494bc92d0616c177983ebd0e8ede0c8/lean}{Lean proof}. At commit
+\href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/tree/4f07a4134494bc92d0616c177983ebd0e8ede0c8}{\texttt{4f07a41}},
+\href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/4f07a4134494bc92d0616c177983ebd0e8ede0c8/lean/Counterexample.lean}{\texttt{theorem1}}
 proves Theorem~\ref{thm:law} and
-\href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/main/lean/PlainStatement.lean}{\texttt{corollary1}}
+\href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/4f07a4134494bc92d0616c177983ebd0e8ede0c8/lean/PlainStatement.lean}{\texttt{corollary1}}
 proves Corollary~\ref{cor:sqrt}. The proof of Theorem~\ref{thm:law} uses
-\href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/main/lean/CircleEvidence.lean}{\texttt{harmonic\_construction}}
+\href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/4f07a4134494bc92d0616c177983ebd0e8ede0c8/lean/CircleEvidence.lean}{\texttt{harmonic\_construction}}
 to supply the return data. The declaration
-\href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/main/lean/CompareWalk.lean}{\texttt{check\_theorem1\_iff}}
-proves that the \href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/main/lean/Theorem1.lean}{compact statement}
-and its \href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/main/lean/MathlibWalkStatement.lean}{expanded form}
+\href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/4f07a4134494bc92d0616c177983ebd0e8ede0c8/lean/CompareWalk.lean}{\texttt{check\_theorem1\_iff}}
+proves that the \href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/4f07a4134494bc92d0616c177983ebd0e8ede0c8/lean/Theorem1.lean}{compact statement}
+and its \href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/4f07a4134494bc92d0616c177983ebd0e8ede0c8/lean/MathlibWalkStatement.lean}{expanded form}
 in mathlib imply each other. Both directions keep the same law and scale.
 
-The \href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/main/lean/docs/ProofMap.md}{proof map}
+The \href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/4f07a4134494bc92d0616c177983ebd0e8ede0c8/lean/docs/ProofMap.md}{proof map}
 links each section to the code. The
-\href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/main/lean/CHECKS.md}{verification guide}
+\href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/4f07a4134494bc92d0616c177983ebd0e8ede0c8/lean/CHECKS.md}{verification guide}
 gives commands for Lean~4.29.0-rc3 and mathlib \texttt{e8ea1af}.
-The \href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/main/lean/verification/statements.txt}{axiom reports}
+The \href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/4f07a4134494bc92d0616c177983ebd0e8ede0c8/lean/verification/statements.txt}{axiom reports}
 list only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
-The \href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/tree/main/transparency/formal}{supplementary proofs}
+The \href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/tree/4f07a4134494bc92d0616c177983ebd0e8ede0c8/transparency/formal}{supplementary proofs}
 compare both normalizations on one probability space. They verify
-\href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/main/transparency/formal/SumLaws.lean}{mutual singularity of the sums},
-the \href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/main/transparency/formal/CentralWalk.lean}{asymptotics at zero},
-the \href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/main/transparency/formal/FinalPower.lean}{power law},
-the \href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/main/transparency/formal/ZetaWeight.lean}{value of \(W_*\)}
-and the \href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/main/transparency/formal/BaseFive.lean}{choice of five}.
+\href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/4f07a4134494bc92d0616c177983ebd0e8ede0c8/transparency/formal/SumLaws.lean}{mutual singularity of the sums},
+the \href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/4f07a4134494bc92d0616c177983ebd0e8ede0c8/transparency/formal/CentralWalk.lean}{asymptotics at zero},
+the \href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/4f07a4134494bc92d0616c177983ebd0e8ede0c8/transparency/formal/FinalPower.lean}{power law},
+the \href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/4f07a4134494bc92d0616c177983ebd0e8ede0c8/transparency/formal/ZetaWeight.lean}{value of \(W_*\)}
+and the \href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/4f07a4134494bc92d0616c177983ebd0e8ede0c8/transparency/formal/BaseFive.lean}{choice of five}.
 The
-\href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/tree/main/transparency}{research record}
+\href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/tree/4f07a4134494bc92d0616c177983ebd0e8ede0c8/transparency}{research record}
 documents the approaches tested and includes a reproducible benchmark.
