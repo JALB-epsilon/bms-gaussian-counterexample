@@ -1,11 +1,13 @@
 % !TeX root = paper.tex
 \section{The central and side intervals}\label{sec:local}
 
-The returns in \eqref{eq:split} contribute a factor \(n^{-J}\)
-by \eqref{eq:returns}. We first reproduce that factor near
-zero by using \eqref{eq:gamma} to turn multiplication by \(n^{-J}\)
-into convolution. We then correct the remaining errors on a side
-interval by varying a phase.
+In \eqref{eq:split}, the distant intervals contribute
+\(D_\sigma n^{-J}\int_\R F^n\) up to an exponentially small
+error. To produce its negative near zero, we express both
+integrals in \eqref{eq:central} as Laplace transforms. This
+turns the factor \(n^{-J}\) into a convolution in the level
+variable. A change of phase on a side interval then cancels
+the remaining errors for all \(n\) at once.
 
 \subsection{Inverse levels at the origin}
 \begin{proof}[Proof of Lemma~\ref{lem:central}]
@@ -19,16 +21,16 @@ Integration over levels gives
  \quad
  \int_\R\Phi^n=2n\int_0^\infty e^{-nu}V_*(u)\,du .
 \]
-For the first identity, the two intervals at level \(u\) start
-at zero. Their indicators differ only between their endpoints.
-Integrating the absolute difference against \(dw/w^2\) on the
-positive half-line gives
-\(\big|1/V_*(u)-(2u)^{-1/2}\big|\).
-For the profile below, \(V_*(u)\sim\sqrt{2u}\) at zero and
-\(V_*\) is nondecreasing. This bound is \(O(u^{-1/2})\) near
-zero and \(O(1)\) for \(u\ge1\).
-Hence it is integrable against \(e^{-nu}\,du\), as required for
-Fubini's theorem. Tonelli's theorem gives the second identity.
+The singular weight in the first identity causes no difficulty
+because the two intervals at level \(u\) start at zero. Their
+indicators differ only between the endpoints, where the integral
+of the absolute difference against \(dw/w^2\) is
+\(\big|1/V_*(u)-(2u)^{-1/2}\big|\). For the profile constructed
+below, \(V_*(u)\sim\sqrt{2u}\) at zero and \(V_*\) is
+nondecreasing. The bound is therefore \(O(u^{-1/2})\) near zero
+and \(O(1)\) for \(u\ge1\), which justifies Fubini's theorem
+after multiplication by \(e^{-nu}\). The second identity follows
+directly from Tonelli's theorem.
 
 By \eqref{eq:gamma}, convolution with
 \(u^{J-1}/\Gamma(J)\) on \(u>0\) multiplies a Laplace transform by
@@ -55,25 +57,41 @@ the ball into itself with Lipschitz constant at most
 The fixed point is real on the real axis, with \(H_0(0)=1\) and
 \(H_0'(0)=-a_J\).
 
-To recover the profile, invert \(s=V(u)^2/2\).
-Write \(u=s\Xi(\kappa s^\beta)\), where
-\(\Xi(z)H_0(z\Xi(z)^\beta)^2=1\). The implicit function theorem gives an
-analytic branch with \(\Xi(0)=1\), \(\Xi'(0)=2a_J\).
+To recover the profile we invert \(s=V(u)^2/2\). Writing
+\(u=s\Xi(\kappa s^\beta)\) reduces the inversion to
+\(\Xi(z)H_0(z\Xi(z)^\beta)^2=1\). By the implicit function
+theorem this equation has an analytic branch with
+\(\Xi(0)=1\) and \(\Xi'(0)=2a_J\).
 For small \(z\ge0\), \(\Xi(z)\ge1\) and \(\Xi'(z)>0\), so
 \(s\mapsto s\Xi(\kappa s^\beta)\) is increasing.
-With \(T_\sigma\) as in Section~\ref{sec:bounds}, choose a smooth nonincreasing cutoff \(\vartheta\)
-equal to one through \(1\) and zero from \(2\) onwards. With \(s=w^2/2\) set
+We keep this inverse unchanged up to \(s=T_\sigma\), then
+cut off the resulting profile. Let \(\vartheta\) be smooth and
+nonincreasing, equal to one through \(1\) and zero from \(2\)
+onwards. With \(s=w^2/2\) we set
 \[
  \Phi(w)=\vartheta(s/T_\sigma)\exp[-s\Xi(\kappa s^\beta)]\quad(s\le2T_\sigma)
 \]
 and set \(\Phi=0\) elsewhere. The support lies in \([-W,W]\) since \(2\sqrt{T_\sigma}=W\).
 The argument of \(\Xi\) stays on the local branch because
 \(\kappa(2T_\sigma)^\beta=O(\sigma^{-2}\log\sigma)\).
-For \(u\le0.9T_\sigma\), the cutoff leaves the levels unchanged, so
-\(V_*=V\). For larger \(u\), \(V_*\asymp\sqrt{T_\sigma}\).
-Substituting \(V_*\) in \eqref{eq:volterra} gives an error bounded
-by \(C(1+u^{J+1/2})\) on \(u>0.9T_\sigma\). Its integral against
-\(2ne^{-nu}\) is \(O(e^{-0.45nT_\sigma})\), which gives \eqref{eq:central}.
+For \(0<u\le0.9T_\sigma\), the inverse level satisfies
+\(s=u/\Xi(\kappa s^\beta)\le u<T_\sigma\). The cutoff is one
+there, so \(V_*(u)=V(u)\). The error on substituting \(V_*\) in
+\eqref{eq:volterra} vanishes throughout this range, since the
+integral uses only earlier levels. For \(u>0.9T_\sigma\),
+monotonicity and the support bound imply
+\(V_*(u)\asymp\sqrt{T_\sigma}\). As \(V_*(s)\le\sqrt{2s}\),
+the absolute error is at most \(C(1+u^{J+1/2})\).
+Using half the exponent for decay on this range, we bound the error integral against
+\(2ne^{-nu}\,du\) by
+\[
+ C e^{-0.45nT_\sigma}\int_0^\infty
+       2ne^{-nu/2}(1+u^{J+1/2})\,du
+ \le C_J e^{-0.45nT_\sigma}.
+\]
+The substitution \(v=nu/2\) makes the last bound uniform for
+\(n\ge1\). Since \(T_\sigma=64\log\sigma\), this proves \eqref{eq:central}
+for all sufficiently large \(\sigma\).
 
 We can now read off the size of the loss at zero. For fixed
 \(\sigma\), \(0\le\Phi(w)\le e^{-w^2/2}\) and
@@ -95,27 +113,28 @@ The remainder is the integral from \(0\) to \(1\) of
  (1-r)s^{2\beta+1}e^{-s\Xi(z)}
        \big[s\Xi'(z)^2-\Xi''(z)\big],\qquad z=r\kappa s^\beta.
 \]
-Since \(2\beta\) is an integer, \(s^\beta\) is a polynomial on each half-line.
+Since \(2\beta\) is an integer, \(s^\beta=2^{-\beta}|w|^{2\beta}\) is polynomial on each half-line.
 The remainder vanishes to order \(4\beta+2>\alpha+2\) at zero.
 Each fixed one-sided derivative is bounded by a polynomial in
 \(|w|\) times \(C e^{-0.9s}\). These bounds are uniform in \(\sigma\)
 and persist after multiplication by the cutoff.
 
-For \eqref{eq:upper}, multiply by \(m(w)w^\ell\). Integrate the
-cutoff Gaussian term by parts \(B\) times on the whole line.
-Integrate the other terms \(\alpha+\ell+1\) times on each half-line.
-All boundary terms at zero below derivative order \(\alpha+\ell\)
-vanish. The remaining boundary terms and derivative integrals are
-bounded uniformly. A direct integral bound suffices for \(|y|\le1\).
+To prove \eqref{eq:upper} we multiply by \(m(w)w^\ell\) and
+integrate by parts. The cutoff Gaussian allows \(B\) integrations
+on the whole line. For the other terms we integrate
+\(\alpha+\ell+1\) times on each half-line. All boundary terms
+at zero below derivative order \(\alpha+\ell\) vanish, while the
+remaining boundary terms and derivative integrals are uniformly
+bounded. A direct integral bound suffices for \(|y|\le1\).
 
-For \eqref{eq:lower}, remove the cutoff from the first two terms.
-The errors have derivatives through order \(\alpha+1\) of \(L^1\)
+For the lower bound \eqref{eq:lower} we remove the cutoff from
+the first two terms. The errors have derivatives through order \(\alpha+1\) of \(L^1\)
 norm \(O(e^{-T_\sigma/2})\). Together with the remainder they contribute
 \(O((e^{-T_\sigma/2}+\kappa^2)\av y^{-\alpha-1})\) after inversion.
 For \(f(w)=|w|^\alpha e^{-w^2/2}\), the jump in \(f^{(\alpha)}\)
-at zero is \(2\alpha!\). Integrate by parts \(\alpha+1\) times on
-each half-line to isolate this jump, then once more to bound the
-remainder. This gives
+at zero is \(2\alpha!\). Integrating by parts \(\alpha+1\) times
+on each half-line isolates this jump. One more integration bounds
+the remainder, yielding
 \[
  \check f(y)=(-1)^{(\alpha+1)/2}\frac{\alpha!}{\pi}|y|^{-\alpha-1}
              +O(|y|^{-\alpha-2})\quad(|y|\ge1).
@@ -149,26 +168,31 @@ Take a smooth nondecreasing step \(\Theta\) from zero to one on \([-1/16,1/16]\)
  g_{\rm out}(t)=\Theta(t+3/4)-\Theta(t-3/4),\qquad
  g_{\rm in}(t)=\Theta(t+1/4)-\Theta(t-1/4).
 \]
-The outer window confines the phase to \((-1,1)\). It equals
-one on the support of the inner window, where we change the speed. Set \(\Omega=4\pi K_0\) for a positive integer \(K_0\).
-The translates of \(g_{\rm in}\) by multiples of \(1/2\) sum to one
-by telescoping.
-Thus \(\int g_{\rm in}(t)e^{\ii m\Omega t}\,dt=\tfrac12\one_{m=0}\) for \(m\in\Z\).
+The outer window confines the phase to \((-1,1)\) and equals
+one on the support of the inner window, where we vary the speed.
+We choose \(\Omega=4\pi K_0\) with \(K_0\) a positive integer.
+Since the translates of \(g_{\rm in}\) by multiples of \(1/2\)
+telescope to one, we have
+\(\int g_{\rm in}(t)e^{\ii m\Omega t}\,dt=\tfrac12\one_{m=0}\)
+for every \(m\in\Z\).
 
 Put \(B_+=B+1\). For a real sequence \(a\) with
-\(\|a\|_{B_+}=\sum_{n\ge1}(1+n)^{B_+}|a_n|\le r_{\rm s}\), set
+\(\|a\|_{B_+}=\sum_{n\ge1}(1+n)^{B_+}|a_n|\le r_{\rm s}\),
+we change the speed through the map \(t\mapsto w_a(t)\) defined by
 \[
  U_a(t)=\Omega^{-1}g_{\rm in}(t)\sum_{n\ge1}a_n\sin(n\Omega t),\qquad
  w_a(t)=t+U_a(t),\qquad G_a(w_a(t))=g_{\rm out}(t)e^{\ii \Omega t}.
 \]
 Choose \(r_{\rm s}>0\) so small that \(\|U_a'\|_\infty\le1/2\) for every \(K_0\).
-The map \(w_a\) fixes a neighborhood of each endpoint. Hence
-\(G_a\) has compact support in \((-1,1)\). Differentiating the inverse
-gives \(\|G_a\|_{C^B}\le C_{B,K_0}\). Integrating by parts \(B\) times
-gives the asserted decay of \(\check G_a\).
+Since \(w_a\) fixes a neighborhood of each endpoint, \(G_a\)
+has compact support in \((-1,1)\). Differentiating the inverse
+bounds \(\|G_a\|_{C^B}\) by \(C_{B,K_0}\), so \(B\) integrations
+by parts yield the asserted decay of \(\check G_a\).
 
-Let \(M_n(a)\) be the left side of \eqref{eq:side} for \(G_a\), divided
-by \(\epsilon^n\). Changing variables from \(w\) to \(t\) gives
+Let \(M_n(a)\) be the left side of \eqref{eq:side} for \(G_a\),
+divided by \(\epsilon^n\). The substitution \(w=w_a(t)\) leaves
+the oscillation \(e^{\ii n\Omega t}\) unchanged. All dependence
+on \(a\) is now in the Jacobian and the weight,
 \[
  M_n(a)=\Re{\sum_q b_q z_q^n
         \int_{-1}^1 g_{\rm out}(t)^n e^{\ii n\Omega t}
@@ -212,7 +236,8 @@ For functions of period two we use
 \(\widehat f(k)=\tfrac12\int_{-1}^1 f(t)e^{-\pi\ii kt}\,dt\)
 and the norm
 \(\|f\|_{\mathcal W_{B_+}}=\sum_{k\in\Z}(1+|k|)^{B_+}|\widehat f(k)|\).
-Its weight is submultiplicative. The sine series gives
+The weight is submultiplicative, so products are bounded in this
+norm. In particular, the sine series yields
 \(\|V\|_{\mathcal W_{B_+}}\le C_{B_+,K_0}\|a-d\|_{B_+}\).
 In \(E_q\) replace \(t\) in \(w_a,w_d\) by \(tg_{\rm out}(t)\), which agrees
 with \(t\) wherever \(V\ne0\). The modified maps have norm at most
@@ -228,7 +253,10 @@ shows that the map
 has Lipschitz constant at most \(C_{B_+,K_0}/\sigma\).
 Also \(\|\mathcal T(0)\|_{B_+}\le C_{B_+}(\Omega^{-1}+\sigma^{-5})\)
 since \(|r_n|/\epsilon^n\le\sigma^{-5n}\).
-Choose \(K_0\) large, then \(\sigma\) large, so these bounds are
-at most \(1/2\) and \(r_{\rm s}/2\), respectively. The fixed point in the ball
-gives all the equations.
+We first choose \(K_0\) so that the term in \(\Omega^{-1}\) is at
+most \(r_{\rm s}/4\). For all sufficiently large \(\sigma\), the
+remaining term is at most \(r_{\rm s}/4\) and the Lipschitz constant
+is at most \(1/2\). These choices use only \(B\) and the prescribed
+bounds on \(z_q,r_n\). The fixed point in the ball therefore solves
+all the equations with the same constants for every admissible input.
 \end{proof}

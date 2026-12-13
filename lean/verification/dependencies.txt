@@ -1,4 +1,4 @@
-AbsoluteMoment.Atomic.theorem1 (66 dependencies checked)
+AbsoluteMoment.Atomic.theorem1 (74 dependencies checked)
   2.3  AbsoluteMoment.Atomic.theorem1_of_harmonics  Reductions.lean
   2.3  AbsoluteMoment.Atomic.theorem1_of_three_lemmas  Assembly1.lean
   2.3  AbsoluteMoment.Atomic.Construction.eventual_paperLaw  Assembly1.lean
@@ -34,6 +34,11 @@ AbsoluteMoment.Atomic.theorem1 (66 dependencies checked)
   5  AtomicMellin.padicD_power_law  Mellin.lean
   5  AtomicMellin.fourier_logProfile_mellin  Mellin.lean
   5  AtomicMellin.mellin_mixture  Mellin.lean
+  5  SectionFive.Scale.digit_bit  SiteGeometry.lean
+  5  SectionFive.Scale.digit_unit  SiteGeometry.lean
+  5  SectionFive.Scale.Level.child_inherits  SiteLevel.lean
+  5  SectionFive.Scale.Level.child_leaves  SiteLevel.lean
+  5  SectionFive.Scale.Level.child_inj  SiteLevel.lean
   6  RieszDigits.Blocks.layer_partial  RieszResponse.lean
   6  SectionSix.Tree.Realization.at_site  SiteRealization.lean
   6  SectionFive.Scale.DensityInputs.other_re_early  OtherBounds.lean
@@ -46,6 +51,8 @@ AbsoluteMoment.Atomic.theorem1 (66 dependencies checked)
   7  SectionFive.Scale.peak_budget  EnvelopeAbsorption.lean
   7  SectionFive.Scale.level_budget  EnvelopeBudget.lean
   7  SectionFive.Scale.dominant  EnvelopeDominant.lean
+  7  SectionSeven.anchor_difference  SevenAnchor.lean
+  7  SectionFive.Scale.residual_product_scaled  OffAnchorDecay.lean
   7  SectionFive.Scale.off_cost  OffAnchorCost.lean
   7  SectionFive.Scale.exceptional_peak  EnvelopeAbsorption.lean
   8  AbsoluteMoment.Atomic.integer_band_estimates  CircleAssembly.lean
@@ -55,6 +62,7 @@ AbsoluteMoment.Atomic.theorem1 (66 dependencies checked)
   8  IntegerBands.normalized_real  DiscreteEquation.lean
   8  IntegerBands.solve_discrete  DiscreteEquation.lean
   9  SectionNine.eventually_concrete  NineConcrete.lean
+  9  SectionNine.Layout.sampling_split  NineSampling.lean
   9  SectionNine.Layout.linear_bound  NineLinear.lean
   9  SectionNine.Layout.origin_bound  NineConclusion.lean
   9  SectionNine.Layout.higher_bound  NineHigher.lean

@@ -1,13 +1,15 @@
 % !TeX root = paper.tex
 \section{Fourier coefficients of the correction}\label{sec:coeff}
 
-For fixed real \(z\), the changes of rate at all integer frequencies
-must be the Fourier transform of one signed measure. We extend the
-changes to a function \(B_z\) on \(\Z_b\). Its Fourier coefficients
-\(\beta_z(u)\) must satisfy \eqref{eq:beta} and \eqref{eq:conductor}.
-These bounds let us compare each change in probability with the
-original mass in Section~\ref{sec:residue}. For complex \(z\)
-in the common disk define
+To complete Lemma~\ref{lem:power}, we must realize the changes
+of rate from Section~\ref{sec:continuous} by a single signed
+measure \(\beta_z\) on \(H\) for each real \(z\). Only the scales
+\(g\ge0\) correspond to integer frequencies \(q=b^gm\).
+At these frequencies we need the values
+\(\rho^g[Z_g(m,z)-Z(m)]\) in \eqref{eq:beta}, with the coefficient
+bound \eqref{eq:conductor} that protects small residue masses.
+We extend these values to \(\Z_b\) by setting, for \(z\) in
+the common complex disk,
 \[
  B_z(0)=0,\qquad B_z(b^g m)=\rho^g Z(m)(e^{p d_g(m,z)}-1)
               \quad(g\ge0,\ m\in E).
@@ -31,22 +33,35 @@ is bounded by
  (\rho/b)^\cond,&\cond>S_\ell.
  \end{cases}
 \]
-The first bound follows from boundedness of \(Z\) and the
-Haar mass \(b^{-S_\ell}\) of the class. For the second, each
-nonzero coefficient of \(\one_{\mathcal U}\) has index \(v\) of
-conductor at most \(S_\ell\). If \(\cond(u)>S_\ell\), then
-\(\cond(u-v)=\cond(u)\). Convolution therefore uses only
-coefficients of \(Z\) of conductor \(\cond(u)\), with weights
+For \(\cond\le S_\ell\), the bound follows from boundedness
+of \(Z\) and the Haar mass \(b^{-S_\ell}\) of the class.
+For \(\cond(u)>S_\ell\), every nonzero coefficient of
+\(\one_{\mathcal U}\) has index \(v\) with \(\cond(v)\le S_\ell\),
+so \(\cond(u-v)=\cond(u)\). The convolution therefore uses only
+coefficients of \(Z\) at conductor \(\cond(u)\), with weights
 of absolute sum one.
 Rescaling a class by \(b^g\) gives the factor \(b^{-g}\) and
 replaces \(\cond\) by \((\cond-g)_+\) by \eqref{eq:adic-lift}.
 
-Each term in \(B_z\) on a rescaled class is therefore the rescaling
-of \(\one_{\mathcal U} Z\) times a constant bounded by
-\(C_{N,J}\rho^g|z|^2 h_\ell^*\av g^{-2}\) by \eqref{eq:Lbound}.
-For \(\cond\le g+S_\ell\) use
+Write \(d_{g,\mathcal U}(z)\) for the common value of \(d_g\)
+on \(\mathcal U\) and let \((f)_g\) be the rescaling in
+\eqref{eq:adic-lift}. The classes \(b^g\mathcal U\) are disjoint,
+so at most one term is nonzero at each point in the expansion
+\[
+ B_z=\sum_{g\ge0}\sum_{\ell,r_0,\tau}
+       \rho^g\big(e^{p d_{g,\mathcal U}(z)}-1\big)
+              (\one_{\mathcal U} Z)_g,
+ \qquad \mathcal U=\mathcal U_{\ell r_0}^\tau .
+\]
+By \eqref{eq:Lbound} and the fixed point bound
+\(\|u(z)\|_{\mathcal X}\ll N^{10}|z|^2\) in Section~\ref{sec:continuous},
+we have \(|d_{g,\mathcal U}(z)|\ll N^{10}|z|^2 h_\ell^*\av g^{-2}\).
+For \(|d|\le1\) and \(p\le1/2\),
+\(|e^{pd}-1|\le p|d|e^{p|d|}\le2p|d|\). Hence the scalar multiplying
+each rescaled function is \(O_{N,J}(\rho^g |z|^2 h_\ell^*\av g^{-2})\).
+If \(\cond\le g+S_\ell\), the rescaled bound follows from
 \(\rho^g b^{-g-S_\ell}\le(\rho/b)^\cond\rho^{-S_\ell}\).
-For \(\cond>g+S_\ell\) use
+If \(\cond>g+S_\ell\), it follows from
 \(\rho^g b^{-g}(\rho/b)^{\cond-g}=(\rho/b)^\cond\).
 The estimates sum over all sites, both signs and all \(g\ge0\) since
 \[

@@ -1,8 +1,12 @@
 % !TeX root = paper.tex
 \section{Prescribing values on the units}\label{sec:prescribe}
 
-We construct a positive density for \(\eta\) that realizes the
-following values for any complex displacements in the stated range.
+The sites \(m_{\ell r}\) chosen in Section~\ref{sec:harmonics}
+tell us where to prescribe the rates. We now construct one
+positive probability density for \(\eta\) that realizes all
+these values simultaneously. To leave room for the harmonic
+cancellation in Section~\ref{sec:discrete}, we allow any family
+of displacements within the following bounds. We require
 \begin{equation}\label{eq:prescribe}
  h(m_{\ell r})=h_{\ell r}=U+x_{\ell r}-\ii v_\ell+\delta_{\ell r},
  \qquad |\delta_{0r}|\le N^{-12},\quad
@@ -21,8 +25,9 @@ differ by at most \(1/n_\ell\), integration along the segment gives
  B_{\ell r}=-\ii t_\ell+O(1/n_\ell+pN^{.05}t_\ell)\quad(\ell\ge1).
 \end{equation}
 
-We compute the effect of one character by linearity. In the
-density we pair each character term with its conjugate. For \(b\nmid f\)
+We pair each character with its conjugate to keep the density
+real. By linearity it suffices to compute the change from one
+character. For \(b\nmid f\)
 and \(s\ge2\), adding \(c_f\chi_s(-fu)\) to \(d\eta/d\omega\)
 preserves its integral. The change in \(Z(y)\) on \(E\) is
 \(-\rho^{s-1}c_f\lambda_s(y-f)\), where
@@ -57,14 +62,17 @@ For \(\ell=0,1,2\) put
 \(\gamma=1/8\), and
 \[
  A_{\ell r}=\frac{B_{\ell r}}{\gamma\sum_{s\in I_\ell}\rho^{s-1}},
- \qquad P_\ell(u)=\prod_{s\in I_\ell}
+ \qquad \Pi_\ell(u)=\prod_{s\in I_\ell}
     \left(1-2\Re{\sum_r A_{\ell r}\chi_s(-m_{\ell r}u)}\right).
 \]
-Add \(\gamma(P_\ell-1)\) to the density. Each factor is positive.
-Indeed \(pD_2=o(1)\). The subtracted term is
-\(O(N(\log N)^2/q_0)=o(1)\) at level zero. At levels one and two
-it is \(O((t_\ell\sqrt{N\log N}+1)/q_\ell)=o(1)\) by
-\eqref{eq:tsize}, \eqref{eq:sine} and \eqref{eq:B}.
+The contribution to the density is \(\gamma(\Pi_\ell-1)\).
+Since \(pD_2=o(1)\), the denominator in \(A_{\ell r}\) is
+comparable to \(q_\ell\). At level zero, the term subtracted
+from one in each factor is \(O(N(\log N)^2/q_0)=o(1)\).
+At levels one and two, \eqref{eq:tsize}, \eqref{eq:sine} and
+\eqref{eq:B} bound it by
+\(O((t_\ell\sqrt{N\log N}+1)/q_\ell)=o(1)\). Thus every factor
+is positive.
 
 A nonconstant product term of largest depth \(s\) has numerator
 \[
@@ -77,7 +85,7 @@ differ, their difference is \(\gg M_\ell/N\) in absolute value.
 After division by this power, all lower terms together contribute
 \(O(M_\ell b^{-e})\).
 The absolute numerators lie between \(M_\ell/10\) and
-\(2M_\ell b^{s-H_\ell}<b^{s-1}/10\). Thus \(P_\ell\) has mean one.
+\(2M_\ell b^{s-H_\ell}<b^{s-1}/10\). Thus \(\Pi_\ell\) has mean one.
 
 \begin{lemma}[Partial increments]\label{lem:partial}
 For \(\ell=0,1,2\) and \(y\in\mathcal C_{\ell r}^+\), put
@@ -102,8 +110,8 @@ the linear term with numerator \(m_{\ell r}\) already occupies
 this residue, so no product of two or more factors can contribute.
 
 Each nonconstant factor supplies a coefficient of size
-\(O(B_\ell/q_\ell)=o(1)\). A product of at least two therefore
-costs at most \(C(B_\ell/q_\ell)^2\). Whenever \(\lambda_{s,r}\ne1\),
+\(O(B_\ell/q_\ell)=o(1)\). A product of two or more such coefficients
+has modulus at most \(C(B_\ell/q_\ell)^2\). Whenever \(\lambda_{s,r}\ne1\),
 we have \(1-\lambda_{s,r}\ge1\). Since \(\rho^{s-1}=1+o(1)\) uniformly
 on \(I_\ell\), the number of available depths is at most
 \[
@@ -122,20 +130,24 @@ integer units \(|m|<M_\ell/10\).
 
 \subsection{The later levels}
 From level three on, a single depth suffices. The bound on
-\(Q_\ell\) controls the fourth moment of the required trigonometric
-polynomial. We can therefore truncate its large values at small
-cost to each Fourier coefficient, then restore the prescribed
-coefficients while keeping the density positive.
-Fix \(\ell\ge3\) and abbreviate \(D=D_\ell\), \(M=M_\ell\) and \(m_r=m_{\ell r}\).
-On the full cyclic group modulo \(b^D\), with normalized counting
-measure, take
+\(Q_\ell\) controls the fourth moment of the trigonometric
+polynomial that prescribes the increments. We can therefore
+clip its large values with little change to any Fourier
+coefficient, filter out unwanted frequencies and restore the
+prescribed coefficients. The resulting corrections have summable
+supremum norms.
+
+Fix \(\ell\ge3\) and abbreviate \(D=D_\ell\), \(M=M_\ell\)
+and \(m_r=m_{\ell r}\). On the full cyclic group modulo
+\(b^D\) with normalized counting measure, define
 \[
  f(u)=-2\Re{\sum_{r<n_\ell}A_r\chi_D(-m_ru)},\qquad A_r=\rho^{1-D}B_{\ell r}.
 \]
 Since \(D=D_2+2d_*(\ell-2)\), we have \(\rho^{1-D}\ll n_\ell^{.01}\).
 Hence \(\max|A_r|\ll n_\ell^{-.78}\) by \eqref{eq:tsize} and \eqref{eq:B}.
-Apply \(|2\Re{z}|\le2|z|\) before expanding the fourth power.
-Orthogonality and the count of additive relations give
+Bounding \(|2\Re{z}|\) by \(2|z|\) before expanding the fourth
+power lets us use orthogonality and the count of additive relations.
+We obtain
 \(\|f\|_4^4\ll n_\ell^2\max|A_r|^4\ll n_\ell^{-1.12}\).
 Modular relations are integer equalities since \(4\max|m_r|<b^D\).
 Clipping to \([-n_\ell^{-.01},n_\ell^{-.01}]\) changes \(f\) in \(L^1\) by
@@ -149,28 +161,29 @@ For integers \(0<i<j<b^D/2\), write
 Since \(\widehat V_j(q)=(j-|q|)_+\) on centered representatives,
 \(\widehat K_{i,j}\) equals one for \(|q|\le i\) and vanishes for
 \(|q|\ge j\). Also \(\|K_{i,j}\|_1\le(j+i)/(j-i)\).
-Convolve the clipped polynomial with
+To keep only the frequencies near the sites, we convolve the
+clipped polynomial with
 \[
  K_{\lceil3M/2\rceil,\lfloor2M\rfloor}
      -K_{\lceil M/10\rceil,\lfloor M/6\rfloor}.
 \]
-This kernel has norm at most 20 in \(L^1\). Its multiplier is
-supported on \(M/10<|q|<2M\) and equals one on
-\(M/6\le|q|\le3M/2\). Remove frequencies divisible by \(b\) by
-subtracting the average over translates by multiples of \(b^{D-1}\).
-Both operations fix \(f\) and are bounded on \(L^\infty\).
-Each coefficient now differs from its target by \(O(n_\ell^{-1.09})\).
-On the full cyclic group restore the coefficients of
-\(\chi_D(-m_ru)\) and \(\chi_D(m_ru)\) to \(-A_r\) and
-\(-\overline{A_r}\), respectively. The added polynomial has norm
-\(O(n_\ell^{-.09})\). Every other coefficient is \(O(n_\ell^{-1.09})\).
-Restrict the resulting real polynomial to \(E\) and call it
-\(g_\ell\). It has norm \(O(n_\ell^{-.01})\) and mean zero under
-\(\omega\) by \eqref{eq:unit-average}, since \(D\ge2\) and each
-remaining frequency is prime to \(b\).
-For each fixed grid, clipping is \(1\)-Lipschitz. The subsequent
-operations are linear in the clipped values and the prescribed
-coefficients. Thus \(g_\ell\) depends continuously on the displacements.
+The kernel has \(L^1\) norm at most 20. Its multiplier vanishes
+outside \(M/10<|q|<2M\) and equals one on \(M/6\le|q|\le3M/2\).
+Subtracting the average over translates by multiples of \(b^{D-1}\)
+then removes the frequencies divisible by \(b\). Both operations
+fix \(f\) and are bounded on \(L^\infty\).
+As each coefficient has changed by at most \(O(n_\ell^{-1.09})\),
+we can restore the coefficients of \(\chi_D(-m_ru)\) and
+\(\chi_D(m_ru)\) to \(-A_r\) and \(-\overline{A_r}\) by adding a
+polynomial of norm \(O(n_\ell^{-.09})\). Every other coefficient
+is \(O(n_\ell^{-1.09})\).
+
+Let \(g_\ell\) be the restriction of the corrected polynomial to \(E\). It has norm \(O(n_\ell^{-.01})\) and mean
+zero under \(\omega\) by \eqref{eq:unit-average}, since \(D\ge2\)
+and every remaining frequency is prime to \(b\). For each fixed
+grid, clipping is \(1\)-Lipschitz and all later operations are
+linear in the clipped values and prescribed coefficients. Thus
+\(g_\ell\) depends continuously on the displacements.
 
 Distinct remaining frequencies are distinct modulo \(b^{D-1}\).
 Thus on \(\mathcal C_{\ell r}^+\) the increment in \(Z\) is
@@ -180,7 +193,7 @@ Thus on \(\mathcal C_{\ell r}^+\) the increment in \(Z\) is
 
 We have constructed the continuous probability density
 \[
- \frac{d\eta}{d\omega}=1+\gamma\sum_{\ell=0}^2(P_\ell-1)
+ \frac{d\eta}{d\omega}=1+\gamma\sum_{\ell=0}^2(\Pi_\ell-1)
                      +\sum_{\ell\ge3}g_\ell\ \ge\ 1/4 .
 \]
 Indeed the last sum converges uniformly with norm \(O(N^{-.01})\).
@@ -197,15 +210,21 @@ A small weight \(m^{-2}\) can be offset by the factor
 \(e^{-2\pi k\Im{h(m)}}\), so we must also bound the imaginary parts
 at the other integers.
 
-Summing the preceding errors gives \(|h(m)|\ll1\) outside all classes,
-and \(h(m)=0\) for \(|m|<M_0/10\). Every integer in at least one class has a deepest class,
-since members at level \(\ell\) have magnitude at least \(M_\ell/10\). Call this its last class. By reflection we may take
-it to be \(\mathcal C_{\ell r}^+\).
-After removing its site the total weight \(\sum m^{-2}\) is
-\(O(b^{-2H_\ell})\), by summing on \(m_{\ell r}+b^{H_\ell-1}\Z\).
-For \(\ell=0,1\) call representatives with \(|m|\ge M_{\ell+1}/10\)
-exceptional. Their weight is \(O(b^{-H_\ell}/M_{\ell+1})\).
-Writing \(\epsilon_m=t_{\ell+1}/8\) for these and zero otherwise, we have
+Outside all classes, summing the preceding errors gives
+\(|h(m)|\ll1\), with \(h(m)=0\) for \(|m|<M_0/10\).
+Every other integer unit has a deepest class, since membership
+at level \(\ell\) requires \(|m|\ge M_\ell/10\). We call this
+its \emph{last class} and by reflection take it to be
+\(\mathcal C_{\ell r}^+\). Removing the site and summing on
+\(m_{\ell r}+b^{H_\ell-1}\Z\) bounds the remaining weight
+\(\sum m^{-2}\) by \(O(b^{-2H_\ell})\).
+
+For \(\ell=0,1\), representatives with \(|m|\ge M_{\ell+1}/10\)
+can still receive higher-order contributions from the products
+at later levels \(i\le2\). We call these representatives
+\emph{exceptional}. Their total weight is
+\(O(b^{-H_\ell}/M_{\ell+1})\). With \(\epsilon_m=t_{\ell+1}/8\)
+for these representatives and zero otherwise, we have
 \begin{equation}\label{eq:other}
  |\Im{h(m)}|\le v_\ell+C/n_\ell+\epsilon_m,\qquad
  \begin{cases}
@@ -242,8 +261,7 @@ For \(0\le c\le1\), the absolute imaginary part of
 \(v_\ell-(1-c)t_\ell+O(1/n_\ell)\).
 The factor \(1-c\) in \eqref{eq:partial} lets this margin absorb the error even at
 level two, where \(N^{-1}(\log N)^2/t_2\ll N^{-.6}\log N\).
-For \(c<0\), use \(|c|\le1/4\) to retain at least \(3t_\ell/4\)
-of the same margin.
+For \(c<0\), the bound \(|c|\le1/4\) leaves a margin of at least \(3t_\ell/4\).
 
 Only exceptional representatives can receive a contribution from
 a later level \(i\le2\). They lie outside every class at that level.

@@ -2,10 +2,10 @@
 \appendix
 \section{Residues and Fourier analysis on the 5-adic integers}\label{sec:adic}
 
-The jumps in Section~\ref{sec:residue} use independent draws from
-one law. Its reductions modulo successive powers of five must agree.
-For example, a residue of \(17\) modulo \(25\) forces the residue
-\(2\) modulo \(5\). A \(5\)-adic integer \(y\) records a whole
+The jumps in Section~\ref{sec:residue} use independent draws
+from a single law whose reductions modulo successive powers of
+five must agree. For example, the residue \(17\) modulo \(25\)
+forces the residue \(2\) modulo \(5\). A \(5\)-adic integer \(y\) records a whole
 sequence \(y_s\in\{0,\ldots,5^s-1\}\) with
 \(y_{s+1}\equiv y_s\pmod{5^s}\). Addition and multiplication are
 performed at each depth. Write \([y]_{5^s}=y_s\).
@@ -21,7 +21,7 @@ gives mass \(5^{-s}\) to each residue class at depth \(s\). The units
 \(E\) gives \(\omega\), uniform on the \(4\cdot5^{s-1}\) unit
 classes at depth \(s\). With \(\chi_s(y)=e^{2\pi\ii [y]_{5^s}/5^s}\), the character
 average is the Ramanujan sum \(c_{5^s}([y]_{5^s})\) divided by
-\(4\cdot5^{s-1}\) \cite[Eq.~(2.5)]{Ram}. For \(s\ge1\),
+\(4\cdot5^{s-1}\) \cite[Eqs.~(2.5) and~(2.7)]{Ram}. For \(s\ge1\),
 \begin{equation}\label{eq:unit-average}
  \int_E\chi_s(yu)\,d\omega(u)
   =\frac{5\one_{5^s\mid y}-\one_{5^{s-1}\mid y}}4.
@@ -46,7 +46,7 @@ imaginary displacement. This requires \(b\ge5\).
 
 A larger base reduces this effect but brings the nearest
 nontrivial \(b\)-th root of unity closer to \(1\). The first
-term of \eqref{eq:Z} bounds \(\Re{Z}\) below by
+term of \eqref{eq:Z} bounds \(\Re{Z(y)}\) below for \(y\in E\) by
 \(1-\cos(2\pi/b)\). In Section~\ref{sec:continuous} we retain
 half that lower bound after correcting the rates and require
 the result to exceed \(1/4\). Since \(\cos(\pi/3)=1/2\),
@@ -57,7 +57,7 @@ The alignment of the atoms itself works in every prime base.
 Taibleson \cite[Ch.~II, \S6]{Tai} develops Fourier analysis on
 the ring of integers of a local field. For \(\Z_5\), the additive
 characters are indexed by \(H=\Z[1/5]/\Z\), as Enstad, Jakobsen
-and Luef show in \cite[pp.~189--190]{EJL}. For
+and Luef recall in \cite[pp.~189--190]{EJL}. For
 \(u=j/5^s\bmod1\) put \(\gamma_u(q)=\chi_s(jq)\) and
 \(\gamma_0=1\). Compatibility makes this independent of the
 representation. The least such \(s\) is the conductor exponent

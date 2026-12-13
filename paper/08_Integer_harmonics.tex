@@ -1,10 +1,12 @@
 % !TeX root = paper.tex
 \section{Cancellation of the integer harmonics}\label{sec:discrete}
 
-Write \(\mathcal F(u)_k=e^{-2\pi\ii kU}F_k/\mathcal B(k)\)
-for the normalized sums produced by the displacements below.
-We seek \(\mathcal F(u)=(R/4)\one_{\{k=0\}}\), so that
-\(\lambda=R\mathcal B(0)/4>0\).
+We now use the estimates of Section~\ref{sec:bands} to solve
+\eqref{eq:target} at the peak centers. For the displacements
+below, let \(\mathcal F(u)_k=e^{-2\pi\ii kU}F_k/\mathcal B(k)\).
+We seek \(\mathcal F(u)=(R/4)\one_{\{k=0\}}\), so that all
+nonzero harmonics vanish and \(\lambda=R\mathcal B(0)/4>0\).
+
 Changing \(h\) at a site by \(\delta\) multiplies that site's
 contribution by \(e^{s_k\delta}\). To make the linear term reproduce \(u_k\),
 we divide by \(s_k\), cancel the phase in \eqref{eq:site-symbol}
@@ -25,6 +27,16 @@ This gives \eqref{eq:small} and permits the construction of
 Section~\ref{sec:prescribe}.
 
 
+We use the same cutoff here and in Section~\ref{sec:continuous}
+to separate the extra copies produced by sampling. Choose a smooth
+even function \(\chi^{\rm hi}\) that vanishes on \([-1/2,1/2]\)
+and equals one for \(|\xi|\ge3/4\). Set
+\[
+ \chi_\ell^{\rm hi}(\xi)=\chi^{\rm hi}(\xi/n_\ell),\qquad
+ [\chi_\ell^{\rm hi}]_K\ll1 .
+\]
+The derivative bound follows from \(K\asymp n_\ell\) on any band meeting the transition.
+
 \begin{lemma}[Error on the integer frequencies]\label{lem:integer}
 Let \(u_{-k}=\overline{u_k}\) and \(\|u\|_{\mathcal Y}\le R=N^{-20}\).
 For the displacements \eqref{eq:delta}, the normalized sums
@@ -44,7 +56,7 @@ We group the terms by last class. The contribution from
 We sum within each band before taking the supremum.
 By \eqref{eq:grid}, \eqref{eq:envsum} and \eqref{eq:other-bounds},
 the representatives other than the sites in these classes
-contribute \(O(N^{24}b^{-d_*})\) in norm.
+contribute \(O(N^{13}b^{-d_*})\) in norm.
 
 For the sites, first replace \((1+e_{\ell r})e^{s_k\delta^\tau_{\ell r}}\)
 in \eqref{eq:site-symbol} by \(1+s_k\delta^\tau_{\ell r}\).
@@ -64,26 +76,32 @@ The resulting multiplier satisfies
  \sup_K\left[1-\sum_{\ell,\tau}P_{\ell\tau}\theta_\ell\right]_K
        \ll N^{-100}.
 \end{equation}
-Use \(\sum P_{\ell\tau}=1\) and \eqref{eq:envder} on the support
-of \(1-\theta_\ell\). There \(A_\ell\le N^{-1900}\).
-Use half the power for smallness and sum the other half by
-\eqref{eq:envsum}.
+Since \(\sum_{\ell,\tau}P_{\ell\tau}=1\), the defect is the sum
+of \(P_{\ell\tau}(1-\theta_\ell)\). On the support of each term
+\(A_\ell\le N^{-1900}\), so \eqref{eq:envder} supplies a factor
+\(N^{-950}\) while retaining \((A_\ell^*)^{1/2}\) for the summation
+in \eqref{eq:envsum}.
 
-The remaining grid averages of constants and linear terms equal
-the full averages times a smooth cutoff zero through
-\(|k|=n_\ell/2\) and one from \(3n_\ell/4\) on. The averages
-vanish throughout the transition. On this support the same small
-weight bound holds. Since
-\([1+s\delta^\tau_{\ell r}]_K\ll1+X_\ell\), \eqref{eq:grid}
-gives \(O(N^{-100})\) after summation.
+The error after removing the zero mode of the constant term and
+the diagonal linear term is the full grid average of these two
+terms times \(\chi_\ell^{\rm hi}(k)\). For \(|k|\le n_\ell/2\)
+the error and the cutoff both vanish. For
+\(n_\ell/2<|k|<3n_\ell/4\) the full average and the terms removed
+all vanish. For \(|k|\ge3n_\ell/4\) the cutoff is one and the
+terms removed vanish. On the support of the cutoff,
+\(A_\ell(|k|)\le N^{-1900}\). Since
+\([1+s\delta^\tau_{\ell r}]_K\ll1+X_\ell\), the same split of
+\(A_\ell\) and \eqref{eq:grid} give \(O(N^{-100})\) after summation.
+
 For the Taylor and rounding errors, \eqref{eq:small} gives
 \[
  \left[(1+e_{\ell r})e^{s\delta^\tau_{\ell r}}
                  -1-s\delta^\tau_{\ell r}\right]_K
        \ll (N^{-300}+N^2R^2)(1+X_\ell)^6 e^{CX_\ell}.
 \]
-Multiply by \eqref{eq:envder} and use \eqref{eq:grid}
-and \eqref{eq:envsum}. The cost is \(O(N^5(N^{-300}+N^2R^2))\).
+After multiplication by the weight in \eqref{eq:envder},
+the grid bound \eqref{eq:grid} and summation by \eqref{eq:envsum}
+bound the error by \(O(N^5(N^{-300}+N^2R^2))\).
 
 Outside all classes, \(|h(m)|\ll1\). For \(k\ne0\) the normalized
 contribution is \(O(e^{-2\pi|k|(v_0-C)})\), whose absolute sum
@@ -94,38 +112,58 @@ unchanged. The constant terms from the sites give
               2\sum_\ell W_\ell\cos(a v_\ell)
                      =-2W_0+O(W_1)=-W_*+O(W_1).
 \]
-This proves \eqref{eq:discrete-error} since \(\mathcal B(0)\asymp1\).
+Since \(\mathcal B(0)\asymp1\), the net cost at zero from these
+constant terms is \(O(M_0^{-1}+W_1)\). Collecting the errors gives
+\[
+\begin{aligned}
+ \|\mathcal F(u)-u\|_{\mathcal Y}
+ &\ll \underbrace{N^{13}b^{-d_*}}_{\text{other representatives}}
+      +\underbrace{N^{-100}(1+R)}_{\text{cutoffs}}
+      +\underbrace{N^{-295}+N^7R^2}_{\text{rounding and Taylor error}}\\
+ &\quad+\underbrace{e^{-2\pi(v_0-C)}}_{\text{outside, } k\ne0}
+      +\underbrace{M_0^{-1}+W_1}_{k=0}.
+\end{aligned}
+\]
+Here \(M_0=b^{d_*}\ge N^{2000}\), \(W_1=W_0 e^{-L_0}\)
+and \(v_0\sim(\log N)^2\). This gives \eqref{eq:discrete-error},
+whose right side is \(o(R)\).
 \end{proof}
 
 \subsection*{A single solution for all integer frequencies}
 The first grid cancels the leading term at zero. To retain a
 smaller positive constant, set
 \[
- \mathcal P(u)=u-\mathcal F(u)+(R/4)\one_{\{k=0\}}.
+ \mathcal H(u)=u-\mathcal F(u)+(R/4)\one_{\{k=0\}}.
 \]
-The error in Lemma~\ref{lem:integer} is \(o(R)\), so \(\mathcal P\)
+The error in Lemma~\ref{lem:integer} is \(o(R)\), so \(\mathcal H\)
 maps the closed ball of conjugate-symmetric sequences into itself.
-This ball is compact for coordinatewise convergence. Indeed,
-each frequency lies in at most three bands, and the Fourier
-coefficients of each band have modulus at most \(R\).
-Hence \(|u_k|\le3R\). The band conditions are closed since each
-uses finitely many coordinates. The ball is therefore a closed
-subset of a countable product of compact disks.
+To see compactness for coordinatewise convergence, observe that
+each frequency lies in at most three bands and the Fourier
+coefficients of each band have modulus at most \(R\). Thus
+\(|u_k|\le3R\). Each band condition involves finitely many
+coordinates, so the ball is a closed subset of a countable
+product of compact disks.
 
-For fixed \(m\), only finitely many levels change \(h(m)\), and
-each displacement in \eqref{eq:delta} is a finite sum.
-The continuity established in Section~\ref{sec:prescribe} and
-the majorant \(C_{N,J,k}m^{-2}\) for each fixed \(k\) give
-coordinatewise continuity of \(\mathcal P\) by dominated convergence.
-Let \(P_M\) multiply coordinate \(k\) by \((1-|k|/M)_+\) for
-\(M\ge1\). Convolution by the Fej\'er kernel contracts each band
-\cite[Ch.~2, \S5.2]{SS}. Thus \(P_M\mathcal P\) maps the compact
-convex section supported in \(|k|<M\) into itself. Brouwer's
-theorem gives a fixed point \(u^{(M)}\) in this section.
-Take a coordinatewise convergent subsequence as \(M\to\infty\).
-For each \(k\), the multiplier tends to one. Passing to the limit
-in \(u^{(M)}_k=(1-|k|/M)_+\mathcal P(u^{(M)})_k\) gives a fixed
-point of \(\mathcal P\).
+For fixed \(m\) only finitely many levels change \(h(m)\), since
+\(M_\ell/10>|m|\) eventually. Each displacement in \eqref{eq:delta}
+is a finite sum. The products at levels \(0,1,2\) are polynomials
+in finitely many \(A_{\ell r}\) and their conjugates. At later
+levels clipping and restoration are continuous by
+Section~\ref{sec:prescribe}. The bounds in \eqref{eq:other} and
+the bound outside all classes give \(|h(m)|\ll1+|U|+v_\infty\)
+uniformly on the ball. For each fixed \(k\), dominated convergence
+with majorant \(C_{N,J,k}m^{-2}\) now gives coordinatewise continuity
+of \(\mathcal H\).
+
+Let \(\Sigma_Q\) multiply coordinate \(k\) by \((1-|k|/Q)_+\) for
+integers \(Q\ge1\). Convolution by the Fej\'er kernel contracts each band
+\cite[Ch.~2, \S5.2]{SS}. Thus \(\Sigma_Q\mathcal H\) maps the compact
+convex section supported in \(|k|<Q\) into itself. Brouwer's
+theorem gives a fixed point \(u^{(Q)}\) in this section.
+Along a coordinatewise convergent subsequence as \(Q\to\infty\),
+the multiplier tends to one at each fixed \(k\). Passing to the limit
+in \(u^{(Q)}_k=(1-|k|/Q)_+\mathcal H(u^{(Q)})_k\) gives a fixed
+point of \(\mathcal H\).
 The resulting measure \(\eta\) satisfies \eqref{eq:target}
 with \(F_0=R\mathcal B(0)/4>0\).
 Equation~\eqref{eq:mellin} gives \eqref{eq:power} at \(z=0\).

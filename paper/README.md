@@ -10,7 +10,7 @@ Lawrence Berkeley National Laboratory · Department of Statistics, University of
 
 A single sum distinguishes the two experiments on page 1 almost surely. Their first absolute moments agree for every sample size. The introduction states the 1995 question and cites [Enstad, Jakobsen and Luef, p. 189](https://comptes-rendus.academie-sciences.fr/mathematique/item/10.1016/j.crma.2018.12.004.pdf#page=2) at the definition of $\mathbb Z[1/5]$. Figure 1 on page 2 shows how the atoms indexed by $3/5$, $7/25$ and $22/25$ contribute to the characteristic function. The text then explains the character associated with $7/25$. Page 3 defines Euler's gamma function and uses equation (1.3) to motivate the power law. Appendix A derives the character formulas from finite sums. Its paragraph on the choice of base explains the two numerical bounds that select five. The [supplementary Lean proof](../transparency/formal/BaseFive.lean) checks this calculation.
 
-Page 4 contains Theorem 1 and both corollaries. Corollary 1 rescales the result to $\sqrt n$. Corollary 2 gives a characteristic function whose modulus is strictly below one at every nonzero frequency and comes arbitrarily close to one at infinity. The three estimates appear in Section 2.2. The proof begins in Section 2.3 on page 6. Equation (2.9) on page 7 gives the probability of each step. Sections 3–10 prove the estimates.
+Page 4 contains Theorem 1 and both corollaries. Corollary 1 rescales the result to $\sqrt n$. Corollary 2 shows that even for a characteristic function real near zero, a pointwise strict bound at nonzero frequencies cannot replace Cramér’s uniform bound at infinity. Section 2.2 states the three estimates. The proof in Section 2.3 starts on page 7, where equation (2.9) gives the individual probabilities. Page 8 verifies positivity, normalization, asymmetry and the moment statements. Sections 3–10 establish the estimates.
 
 The [moment check](../transparency/formal/GaussianMoments.lean) proves the numerical formula in part (iii), including the convention at order zero. The [sum-law check](../transparency/formal/SumLaws.lean) proves that every partial sum has an atom at zero. The [central estimate](../transparency/formal/CentralWalk.lean) verifies the order of the loss in the introduction for the same law.
 
@@ -42,11 +42,15 @@ Compile [paper.tex](paper.tex) in this directory. It contains the title, author 
 
 ## Build
 
-From the repository root, use either of the following commands.
+The 28-page PDF was compiled from the 16 TeX files with pdfLaTeX. Run the following commands from the repository root. Repeated passes resolve the internal references.
 
 ```sh
-(cd paper && latexmk -pdf -interaction=nonstopmode -halt-on-error paper.tex)
-(cd paper && tectonic paper.tex)
+cd paper
+export SOURCE_DATE_EPOCH=1797148800 FORCE_SOURCE_DATE=1 TZ=UTC
+for pass in 1 2 3
+do
+    pdflatex -halt-on-error -interaction=nonstopmode -file-line-error -no-shell-escape paper.tex || exit 1
+done
 ```
 
-The TikZ diagram is part of [01_Introduction.tex](01_Introduction.tex). It needs the PGF/TikZ package and uses no external image assets. The bibliography is part of the source. A separate BibTeX run is unnecessary. The [recorded hashes](../lean/verification/PAPER.sha256) identify the released files. TeX versions and build dates may change the PDF bytes on a new build.
+The TikZ diagram is part of [01_Introduction.tex](01_Introduction.tex). The bibliography is part of the source. The [recorded hashes](../lean/verification/PAPER.sha256) identify the released files. The fixed build timestamp removes one source of variation. TeX installations and build directories can still change the PDF bytes. Tectonic also compiles the article, with different pagination.

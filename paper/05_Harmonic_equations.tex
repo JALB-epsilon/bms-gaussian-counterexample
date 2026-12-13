@@ -3,27 +3,31 @@
 
 \noindent\emph{Proof of Lemma~\ref{lem:power}
 (Sections~\ref{sec:harmonics}--\ref{sec:coeff}).}
-We first prove \eqref{eq:power} at the interval centers, where
-\(z=0\). For \(y\in E\) use the principal logarithm and set
+At the centers of the return intervals (\(z=0\)), the geometric
+spacing turns \eqref{eq:power} into a periodicity problem. We
+compute the Fourier coefficients of the periodic factor to see
+which values of \(Z\) we need to prescribe. On \(E\) we use the
+principal logarithm and write
 \[
  h(y)=p^{-1}\log(Z(y)/C_\rho),\qquad
  s_\xi=-a+2\pi\ii\xi,\qquad F_k=\sum_m' m^{-2}e^{s_k h(m)}
                      \quad(k\in\Z).
 \]
-Let \(D(t)\) denote the left side of \eqref{eq:power} at \(z=0\).
-It converges absolutely and locally uniformly for \(t>0\).
-Shifting \(g\) by one and using \(\rho^J=b^{-2}\) shows that
-\(e^{Jr}D(e^r)\) has period \(p\).
-Its \(k\)-th Fourier coefficient is
+Let \(D(t)\) be the left side of \eqref{eq:power} at \(z=0\).
+The lower bound on \(\Re{Z}\) ensures absolute and locally uniform
+convergence for \(t>0\). Since \(\rho^J=b^{-2}\), shifting the
+summation index \(g\) by one shows that \(e^{Jr}D(e^r)\) has
+period \(p\). Its \(k\)-th Fourier coefficient is
 \begin{equation}\label{eq:mellin}
  \frac{\Gamma(J-2\pi\ii k/p)}{p}
           C_\rho^{-J+2\pi\ii k/p} F_k .
 \end{equation}
-Indeed the substitution \(r\mapsto r-pg\) in the term at level \(g\)
-unfolds one period into the line. The integral is absolutely
-convergent by the lower bound on \(\Re{Z}\). Substitution of \(e^r\)
-then gives the gamma integral. Its formula for positive real rates
-extends to \(\Re{Z}>0\) by analyticity. The gamma function has
+To compute it we translate \(r\) by \(-pg\) in the term at scale
+\(g\). The translated periods tile the line, and the lower bound
+on \(\Re{Z}\) makes the resulting integral absolutely convergent.
+Substitution of \(e^r\) then reduces the integral to the gamma
+integral, whose formula for positive rates extends by analyticity
+to the right half-plane. The gamma function has
 no zeros \cite[\S5.2(i)]{DLMF}. Hence the periodic factor is a
 positive constant precisely when
 \begin{equation}\label{eq:target}
@@ -39,14 +43,18 @@ coefficients, up to sign, of the positive atomic measure
 on the circle. Equation~\eqref{eq:target} would make this measure
 \(\lambda\) times uniform measure, which has no atoms.
 
-We choose groups of integers \(m\) for which the real parts of
-\(h(m)\) form a nearly equally weighted grid modulo one.
-An exact grid of \(n\) points with equal weights cancels all modes
-\(0<|k|<n\). A common imaginary part \(-v\) multiplies the size of
-its terms by \(e^{2\pi kv}\). We increase \(v\) from one grid to
-the next so that a finer grid dominates before the first uncancelled
-positive mode of the coarser grid. The opposite integers handle
-negative modes. Small displacements correct the errors.
+Complex values of \(h\) let different grids control different
+harmonics. We choose groups of integers \(m\) for which
+\(\Re{h(m)}\) forms a nearly equally weighted grid modulo one.
+An exact grid of \(n\) equally weighted points cancels all modes
+\(0<|k|<n\). Giving its points a common imaginary part \(-v\)
+multiplies each term in \(F_k\) by
+\(e^{-\ii s_k v}=e^{\ii av}e^{2\pi kv}\).
+As we increase \(v\) from one grid to the next, the finer grid
+can therefore dominate before the first uncancelled positive
+mode of the coarser one. The opposite integers handle the
+negative modes. We then correct the remaining errors by small
+displacements of the grid points.
 
 \subsection{Scales}
 Fix a sufficiently large power of two \(N\), then take
@@ -134,19 +142,22 @@ ordered solutions of \(m_r+m_s=m_u+m_w\) on grid \(\ell\).
 
 For integers \(0\le z<N^{10}\), set
 \[
- T_{\ell r}(z)=b\big(\lfloor b^{d_*-x_{\ell r}}/b\rfloor+z\big)
+ \mathfrak d_{\ell r}(z)=b\big(\lfloor b^{d_*-x_{\ell r}}/b\rfloor+z\big)
                    +1+(r\bmod 2).
 \]
-To form a child, add \(b^{D_{\ell-1}}T_{\ell r}(z)\) to its parent.
-At level zero take the parent to be zero. The relative error in
-\eqref{eq:sites} is \(O(N^{10}b^{-d_*})\). Since
-\(T_{\ell r}(z)\equiv1+(r\bmod2)\pmod b\), siblings differ in the
-first digit beyond their parent's depth, and neither digit is zero.
+A child is obtained by adding \(b^{D_{\ell-1}}\mathfrak d_{\ell r}(z)\)
+to its parent, with parent zero at level zero. Thus the relative
+error in \eqref{eq:sites} is \(O(N^{10}b^{-d_*})\).
+For two siblings the increments, divided by \(b^{D_{\ell-1}}\),
+are congruent to \(1\) and \(2\) modulo \(b\). Thus the parent
+and its two children occupy three distinct classes modulo
+\(b^{D_{\ell-1}+1}\). This separation depends only on their
+differences and survives a common change of sign.
 
-Construct the first three grids unsigned, with \(z=0\).
-Choose an independent fair sign for each root. Apply it to that
-root and all its descendants on these grids. Magnitudes on each
-grid are separated by \(\gg M_\ell/N\).
+For the first three grids we start with \(z=0\) and positive
+sites. We then choose an independent fair sign for each root and
+give its descendants on these grids the same sign. The magnitudes
+on each grid remain separated by \(\gg M_\ell/N\).
 For \eqref{eq:sine} treat
 \(\theta,b^{D_0}\theta,\ldots,b^{D_{\ell-1}}\theta\) as separate
 circle coordinates. At fixed coordinates each root contributes an
@@ -156,9 +167,10 @@ exceeding \(C_0\sqrt{N\log N}\) in absolute value is at most
 A net of mesh \(N^{-2004}\) has polynomial size in dimension at
 most three. A fixed large \(C_0\) therefore suffices for both grids.
 
-From level three on, add the positive increment to the signed parent.
-Distinct parents are distinct modulo \(b^{D_{\ell-1}}\) even up to
-sign, by their sizes. Choose the \(z\)'s independently and uniformly.
+From level three on, we add the positive increment to the signed
+parent, choosing the \(z\)'s independently and uniformly. The size
+bounds keep distinct parents distinct modulo \(b^{D_{\ell-1}}\),
+even up to sign.
 A relation reduces modulo \(b^{D_{\ell-1}}\) to a parent relation,
 which holds as an integer equality by the same size bound.
 Each parent quadruple has at most 16 lifts. In a nontrivial lift
@@ -168,5 +180,5 @@ one choice for that \(z\). Including the trivial relations gives
  \E(Q_\ell\mid\text{earlier grids})
      \le 2n_\ell^2+16N^{-10}Q_{\ell-1}<4n_\ell^2.
 \]
-Use \(Q_2\le n_2^4\) at the first step and choose a suitable lift
-at each subsequent step.
+Here \(Q_2\le n_2^4\) suffices for the first step. The conditional
+bound guarantees a suitable lift at every subsequent step.

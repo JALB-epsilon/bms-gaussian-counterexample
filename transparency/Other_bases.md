@@ -53,7 +53,7 @@ In [Section 6](../paper/06_Values_on_the_units.tex) two different depths give ze
 
 ## Site selection and frequency cutoffs
 
-The grid and site construction of [Section 5](../paper/05_Harmonic_equations.tex) uses the distinct nonzero block digits 1 and 2. Neither needs a multiplicative inverse. The counting of additive relations is over the integers since the sizes exclude wraparound. Distinct signed frequencies stay distinct modulo $b^{H_\ell-1}$ by the same size comparison, also for even $b$. The scale bounds used there follow from
+The grid and site construction of [Section 5](../paper/05_Harmonic_equations.tex) uses two increments whose multipliers of the parent period are 1 and 2 modulo the base, before any common sign change. Neither needs a multiplicative inverse. The counting of additive relations is over the integers since the sizes exclude wraparound. Distinct signed frequencies stay distinct modulo $b^{H_\ell-1}$ by the same size comparison, also for even $b$. The scale bounds used there follow from
 
 $$
 N^{2000}\le b^{d_*}<b N^{2000},\qquad b^{-e}\le N^{-20}.

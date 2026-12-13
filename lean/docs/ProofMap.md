@@ -27,9 +27,11 @@ From the root of a built checkout run
 lake env lean lean/docs/TraceTheorem.lean
 ```
 
-[TraceTheorem.lean](TraceTheorem.lean) uses Lean’s axiom collector on the checked kernel environment. It verifies that 66 named results occur in the transitive dependencies of `theorem1` and checks five further dependencies across the two corollaries. The [transcript](../verification/dependencies.txt) lists each result with its module. A theorem imported for comparison can be in the environment without being a dependency. For instance, the main proof uses `AtomicMellin.padicD_power_law`. The general equivalence `AtomicMellin.return_power_law_iff` is useful when reading the paper.
+[TraceTheorem.lean](TraceTheorem.lean) uses Lean’s axiom collector on the checked kernel environment. It verifies that 74 named results occur in the transitive dependencies of `theorem1` and checks five further dependencies across the two corollaries. The [transcript](../verification/dependencies.txt) lists each result with its module. A theorem imported for comparison can be in the environment without being a dependency. For instance, the main proof uses `AtomicMellin.padicD_power_law`. The general equivalence `AtomicMellin.return_power_law_iff` is useful when reading the paper.
 
 The section labels below describe the mathematics. The trace checks which named results occur in declaration types and proof terms. The equivalence theorem above checks the final proposition.
+
+The trace includes the residue change in [Section 5](../../paper/05_Harmonic_equations.tex) (`child_inherits`, `child_leaves`), the $N^{13}$ bound in [equation (7.10)](../../paper/07_Fourier_estimates.tex) (`residual_product_scaled` followed by `off_cost`), and the separation of shifted copies in [Section 9](../../paper/09_Interval_weights.tex) (`sampling_split`). The [grid guide](GridGuide.md) explains how the signed residue classes work.
 
 ## The random walk
 
@@ -61,7 +63,7 @@ To recover the original normalization, [`PaperLaw.original`](../Theorem1.lean) s
 | Lemma 2.2 | `Construction.CentralLemma j` | [`central_lemma`](../CentralConclusion.lean) proves it for $j\ge1$. See [the central guide](CentralGuide.md). |
 | Lemma 2.3 | `Construction.SideLemma B` | [`side_lemma`](../SideLemma.lean) proves it for every natural $B$. See [the side guide](SideGuide.md). |
 
-The common constants are chosen before the large scale $\sigma$. Each estimate then holds for all sufficiently large $\sigma$. This order allows `eventual_paperLaw` in [Assembly1.lean](../Assembly1.lean) to choose a common scale and apply the lemmas to each other's outputs.
+In `ReturnsLemma` the bound on the derivatives of every multiplier is chosen before the scale and residue. In `SideLemma` a constant and threshold are chosen before the allowed inputs $z_q$ and $r_n$. In particular the input sequences can depend on $\sigma$. The [three statements](../ThreeEstimates.lean) give the quantifier order explicitly. Each estimate then holds for all sufficiently large $\sigma$. This order allows `eventual_paperLaw` in [Assembly1.lean](../Assembly1.lean) to choose a common scale and apply the lemmas to each other's outputs.
 
 ## Exact cancellation
 

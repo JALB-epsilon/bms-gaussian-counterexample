@@ -1,80 +1,85 @@
 % !TeX root = paper.tex
 \section{Introduction}\label{sec:intro}
 
-Consider two experiments. In the first we add \(n\) independent
-standard Gaussian observations. In the second we add \(n\) independent
-draws from a fixed law on a countable subgroup of \(\R\).
-A single sum tells the experiments apart almost surely. It belongs
-to the subgroup with probability zero in the first experiment and
-probability one in the second. Yet we can choose the second law so
-that the expected distance from zero is the same in both experiments
-for every \(n\).
+Suppose we add \(n\) independent observations drawn either from
+the standard Gaussian law or from a fixed law concentrated on a
+countable subgroup of \(\R\). A single sum distinguishes
+the two laws almost surely, since it belongs to the subgroup with
+probability zero in the Gaussian case and probability one in the
+other. Yet we can choose the second law so that the expected
+distance of the sum from zero is the same in both cases for
+every \(n\).
 
 Let \(S_n=X_1+\cdots+X_n\), where the \(X_i\) are independent
 with a common law. Klebanov asked how much of this law one can
 recover from \((\E|S_n|)_{n\ge1}\) \cite[p.~238]{BMS}.
-If \(\E X_1=0\) and \(\E X_1^2=1\), the central limit theorem gives
-\(\E|S_n|/\sqrt n\to\sqrt{2/\pi}\), since the normalized sums
-have bounded second moments. For Gaussian observations the ratio
-equals its limit at every time. In 1995 Braverman, Mallows and
-Shepp proved that the identities
+For any law of mean zero and variance one, the central limit
+theorem and the uniform \(L^2\) bound on \(S_n/\sqrt n\) imply
+\(\E|S_n|/\sqrt n\to\sqrt{2/\pi}\). For standard Gaussian observations
+the ratio equals its limit at every sample size, so
 \begin{equation}\label{eq:question}
-        \E|S_n|=\sqrt{2n/\pi}\qquad(n=1,2,\ldots)
+        \E|S_n|=\sqrt{2n/\pi}\qquad(n=1,2,\ldots).
 \end{equation}
+In 1995 Braverman, Mallows and Shepp proved that these identities
 characterize the standard Gaussian among symmetric laws
-\cite[Theorem~2.1 and the preceding discussion, p.~242]{BMS}.
-Their abstract calls recovery a ``delicate nonlinear inverse problem'' and states that
-``\emph{the general case remains (stubbornly) open}'' \cite[p.~238]{BMS}.
-On p.~245 the authors ask, ``what if symmetry is dropped?'' One of the
-three authors suggested that an asymmetric example might exist.
+\cite[Theorem~2.1 and its application, pp.~241--243]{BMS}.
+They described recovery as a ``delicate nonlinear inverse problem''
+and wrote that ``\emph{the general case remains (stubbornly) open}''
+\cite[p.~238]{BMS}. For the Gaussian sequence they asked,
+``what if symmetry is dropped?'' \cite[p.~245]{BMS}.
+One of the three authors suggested that an asymmetric example
+might exist.
 
-Thirty-one years later, we construct such an example.
-The law in the second experiment assigns positive mass to every
-point of \(\sigma^{-1}\Lambda\) and no mass elsewhere
-(Theorem~\ref{thm:law}). Here \(\sigma>1\) and
-\(\Lambda\) is the additive group \mbox{\cite[p.~189]{EJL}}
+Thirty-one years later, we construct such a law. Its atoms are
+the points of \(\sigma^{-1}\Lambda\) for some \(\sigma>1\), where,
+following Enstad, Jakobsen and Luef \cite[p.~189]{EJL}, we write
 \[
  \Lambda=\Z[1/5]=\left\{\frac{m}{5^r}:m\in\Z,\ r=0,1,2,\ldots\right\}.
 \]
-If \(p_0=\Pr\{X_1=0\}\), then \(\Pr\{S_n=0\}\ge p_0^n>0\).
-We can prescribe any finite number of Gaussian moments before
-choosing the law. Once chosen, the same law works for every \(n\).
+Every one of these points has positive mass. In particular, if
+\(p_0=\Pr\{X_1=0\}\), then \(\Pr\{S_n=0\}\ge p_0^n>0\) for every
+\(n\). We can also choose the law to match as many ordinary Gaussian
+moments as we wish (Theorem~\ref{thm:law}). The choice may
+depend on the prescribed order, but it works for every \(n\).
+Its characteristic function is real near zero despite the asymmetry.
 
 \subsection*{The idea of the proof}
-For \(z=x+\ii y\) with \(x,y\in\R\), write \(\Re{z}=x\) and
-\(\Im{z}=y\). Let \(\varphi(t)=\E e^{\ii tX_1}\).
-Independence gives \(\E e^{\ii tS_n}=\varphi(t)^n\). In particular,
-\(\E\cos(tS_n)=\Re{\varphi(t)^n}\). Applying
+Let \(\varphi(t)=\E e^{\ii tX_1}\) be the characteristic function
+of \(X_1\). We write \(\Re{z}=x\) and \(\Im{z}=y\) for
+\(z=x+\ii y\) with \(x,y\in\R\). Independence gives
+\(\E e^{\ii t S_n}=\varphi(t)^n\), so
+\(\E\cos(t S_n)=\Re{\varphi(t)^n}\). Applying
 \(\pi|x|=\int_\R(1-\cos(tx))\,dt/t^2\) to \(S_n\) and taking
-expectations gives \cite[Eq.~(2.1)]{BMS}
+expectations yields \cite[Eq.~(2.3), p.~240]{BMS}
 \begin{equation}\label{eq:absolute}
  \E|S_n|=\frac1\pi\int_\R
         \frac{1-\Re{\varphi(t)^n}}{t^2}\,dt .
 \end{equation}
-For Gaussian observations \(\Re{\varphi(t)^n}=e^{-nt^2/2}\).
-We lower this curve near zero and restore the lost area at
-distant frequencies, with weight \(t^{-2}\) in both regions.
-The same choice of \(\varphi\) must balance these areas for
-every power \(n\).
+For Gaussian observations the real part in \eqref{eq:absolute}
+is \(e^{-nt^2/2}\). We lower this curve slightly near zero and
+restore the lost area at distant frequencies. The challenge is
+to find one characteristic function whose powers balance the two
+areas, with weight \(t^{-2}\), for every \(n\).
 
-The size of the loss determines the required contribution from
-the distant frequencies. Take \(J=2j+1/2\) for a large integer
-\(j\). Near zero we arrange that
-\(\varphi(t)-e^{-t^2/2}\sim-c|t|^{2J+4}\), with \(c>0\).
+The size of the loss near zero tells us how much the distant
+frequencies must contribute. Suppose
+\(\varphi(t)-e^{-t^2/2}\sim-c|t|^{2J+4}\) as \(t\to0\), with
+\(c>0\) and \(J=2j+1/2\) for a large integer \(j\).
 At \(t=u/\sqrt n\) for fixed \(u\ne0\), the difference has order
-\(n^{-J-2}\). Taking the \(n\)-th power and weighting by \(t^{-2}\)
-each supply a factor of \(n\). The width is of order \(n^{-1/2}\),
-so the total loss has order \(n^{-J-1/2}\).
-We give the distant peaks a common profile whose \(n\)-th power
-has the same width. Their weights and phases must then supply the
-factor \(n^{-J}\).
+\(n^{-J-2}\). Passing to the difference of the \(n\)-th powers
+and weighting by \(t^{-2}\) each supply a factor of \(n\).
+The width \(n^{-1/2}\) then brings the loss to order
+\(n^{-J-1/2}\). If the distant peaks have this same width after
+taking powers, their weights and phases must together supply
+the remaining factor \(n^{-J}\).
 
-Powers decay exponentially wherever \(|\varphi|\le r<1\).
-To obtain peaks approaching one we use the denominators in
-\(\Lambda\). At frequency \(2\pi\sigma q\), an atom \(x/\sigma\)
-contributes the phase \(e^{2\pi\ii qx}\) to the average.
-Multiplying \(q\) by five raises each phase to its fifth power
-(Figure~\ref{fig:returns}).
+Wherever \(|\varphi|\le r<1\), powers decay exponentially.
+To obtain a polynomial contribution away from zero, we need
+\(|\varphi|\) to return arbitrarily close to one. The denominators
+in \(\Lambda\) make this possible. At frequency \(2\pi\sigma q\)
+the atom \(x/\sigma\) contributes the phase \(e^{2\pi\ii qx}\),
+so multiplying \(q\) by five raises every phase to its fifth
+power (Figure~\ref{fig:returns}).
 
 \begin{figure}[!ht]
 \centering
@@ -123,55 +128,52 @@ labels the phase \(e^{2\pi\ii qx}\) of the atom \(x/\sigma\). At \(q=5\), the po
 and \(22/25\) coincide. At \(q=25\), all three coincide at \(1\).}\label{fig:returns}
 \end{figure}
 
-Transferring mass between the two atoms labelled \(7/25\)
-and \(22/25\) changes the average at \(q=1\) and preserves it
-at every multiple of five. More generally, at \(q=5^g\) the phase of every
-\(x=m/5^r\) with \(r\le g\) is \(1\). The mass of these atoms
-tends to one as \(g\) grows.
-At any fixed nonzero frequency the phases cannot all coincide,
-since the atoms are dense. Together these facts give the
-\emph{returns}
+Because \(7\) and \(22\) both reduce to \(2\) modulo five,
+moving mass between \(7/25\) and \(22/25\) changes the average
+at \(q=1\) and preserves it at every multiple of five.
+At \(q=5^g\) all \(x=m/5^r\) with \(r\le g\) have phase one,
+and their combined mass tends to one. Yet the atoms are dense,
+so their phases cannot all coincide at a fixed nonzero frequency.
+Thus
 \[
  \varphi(2\pi\sigma5^g)\longrightarrow1,\qquad
  |\varphi(t)|<1\quad(t\ne0).
 \]
 
-These returns explain the role of a high-frequency bound in
-an earlier uniqueness theorem. Il'inskii and Chistyakov
-\cite[Theorem~3]{IC}, extending Braverman \cite{Br}, proved
-Gaussian uniqueness in \eqref{eq:question} when \(\varphi\)
-is real near zero and satisfies \emph{Cram\'er's condition},
-\(\limsup_{|t|\to\infty}|\varphi(t)|<1\). Our characteristic
-function is real near zero. Its returns violate precisely the
-high-frequency condition (Corollary~\ref{cor:sharp}).
+These \emph{returns} violate Cram\'er's condition
+\(\limsup_{|t|\to\infty}|\varphi(t)|<1\). Extending Braverman
+\cite{Br}, Il'inskii and Chistyakov \cite[Theorem~3]{IC} proved
+Gaussian uniqueness under this condition when \(\varphi\) is
+real near zero. Corollary~\ref{cor:sharp} shows that the
+pointwise bound above cannot replace it.
 
-The phases that have yet to reach one give us room to adjust
-the peaks. When \(r>g\), the phase depends on \(m\) modulo
-\(5^{r-g}\). For example, both \(7\) and \(22\) reduce to \(2\)
-modulo \(5\). A \(5\)-adic integer
-records compatible residues modulo \(5,25,125,\ldots\)
-\cite{Gou,Bril}. We construct the fractional part of \(\sigma X_1\)
-by adding independent jumps modulo one (Section~\ref{sec:residue}).
-A jump with denominator \(5^r\) takes its numerator from the
-first \(r\) digits of a draw from a common law on the \(5\)-adic
-units, the elements with nonzero first digit.
+The phases that have yet to reach one let us adjust each peak.
+At \(q=5^g\), the phase of \(x=m/5^r\) with \(r>g\) depends only
+on \(m\) modulo \(5^{r-g}\). To keep the choices consistent
+across scales we use \(5\)-adic integers, which record compatible
+residues modulo \(5,25,125,\ldots\) \cite{Gou,Bril}.
+We build the fractional part of \(\sigma X_1\) from independent
+jumps modulo one (Section~\ref{sec:residue}). Each jump of
+denominator \(5^r\) takes its numerator from the first \(r\)
+digits of a draw from a common law on the \(5\)-adic units,
+the elements with nonzero first digit.
 
-The fraction \(7/25\) defines the additive character
-\(q\mapsto e^{2\pi\ii\,7[q]_{25}/25}\) on \(\Z_5\), where
-\([q]_{25}\) is the residue modulo \(25\). Every continuous
-character arises from a unique element of \(\Lambda\) modulo one
-\cite[p.~190]{EJL}. Appendix~\ref{sec:adic} computes the average of a
-character over the units as a Ramanujan sum \cite[Eq.~(2.5)]{Ram}
-and explains how this average and the spacing of the roots of unity
-lead to the choice of five.
+To average these phases, we view them as additive characters
+on \(\Z_5\). For instance, \(7/25\) gives
+\(q\mapsto e^{2\pi\ii\,7[q]_{25}/25}\), where \([q]_{25}\) is
+the residue modulo \(25\). Every continuous character arises
+from a unique element of \(\Lambda\) modulo one
+\cite[p.~190]{EJL}. The uniform average over the units is a
+normalized Ramanujan sum \cite[Eqs.~(2.5) and~(2.7)]{Ram}.
+Appendix~\ref{sec:adic} uses it to explain the choice of five.
 
 \subsection*{From geometric scales to a power law}
-The mass distribution determines how long each return contributes.
+The mass distribution determines how long each peak persists.
 A peak of modulus \(e^{-\lambda}\) has modulus \(e^{-n\lambda}\)
-after taking powers. A continuum of rates gives the desired
-power law directly. For Euler's gamma function
-\(\Gamma(z)=\int_0^\infty e^{-u}u^{z-1}\,du\), \(\Re{z}>0\),
-put \(u=s\lambda\), where \(s>0\) is a rescaled sample size. Then
+at time \(n\). With a continuum of rates, the power law follows
+from Euler's gamma function
+\(\Gamma(z)=\int_0^\infty e^{-u}u^{z-1}\,du\), \(\Re{z}>0\).
+For a rescaled sample size \(s>0\), setting \(u=s\lambda\) gives
 \begin{equation}\label{eq:gamma}
  \frac1{\Gamma(J)}\int_0^\infty e^{-s\lambda}\lambda^{J-1}\,d\lambda
     =s^{-J}\qquad(J>0).
@@ -191,19 +193,28 @@ Hence \(s^JD_{\rm geom}(s)\) is periodic in \(\log s\) with period
 scales \cite{FGD}. To recover \eqref{eq:gamma} up to a constant
 factor, we must cancel all the nonconstant Fourier modes.
 
-With positive real rates, each \(m\) gives a shifted copy of the
-same periodic function with a positive weight. Cancellation would
-force the weighted shifts to be uniform on a circle
-(Section~\ref{sec:harmonics}). A countable set has zero uniform
-measure. We use the complex values that Braverman, Mallows and
-Shepp identified as a difficulty in the asymmetric case
-\cite[p.~245]{BMS}. At opposite frequencies the rates are
-conjugate. For \(\lambda>0\) and \(\theta\in\R\), their average
+Now sum over all integers \(m\) prime to five. For positive
+real rates each progression contributes a shifted copy of the
+same periodic profile. Replacing \(s\) by \(\lambda_m s\)
+shifts the profile by \(\log\lambda_m\) and multiplies its
+weight by \(\lambda_m^{-J}\). A constant sum would require the
+weighted shifts to be uniform on a circle
+(Section~\ref{sec:harmonics}), which is impossible for a
+countable set.
+
+Braverman, Mallows and Shepp identified complex characteristic
+functions as the obstacle to their argument \cite[p.~245]{BMS}.
+We use the freedom that complex values provide. At opposite
+frequencies the rates are conjugate, so their exponentials have
+average
 \[
  \tfrac12\big(e^{-s(\lambda+\ii\theta)}+e^{-s(\lambda-\ii\theta)}\big)
            =e^{-s\lambda}\cos(s\theta)
+ \qquad(\lambda>0,\ \theta\in\R).
 \]
-can have either sign even though every atom has positive mass.
+This quantity can have either sign even though every atom has
+positive mass.
+
 An equally weighted grid of \(M\) shifts multiplies the
 \(k\)-th Fourier coefficient by
 \[
@@ -214,32 +225,34 @@ unchanged. We choose the complex rates so that a finer grid
 dominates before this first surviving harmonic. Small changes
 of the shifts then cancel the remaining errors.
 
-The centers of the peaks have measure zero in \eqref{eq:absolute}.
-We give each peak a common factor \(F\) in local coordinates
-and adjust the rates across each interval as \(t^{-2}\) varies.
-The returns then contribute a constant times \(n^{-J}\int F^n\),
-up to an exponentially small error. To produce the opposite term
-near zero we integrate over the levels of \(F\). By \eqref{eq:gamma},
-multiplication by \(n^{-J}\) becomes convolution in the level
-variable. On a pair of side intervals we then vary the phase
-by a sine series. For constant weights the \(n\)-th power selects
-the \(n\)-th coefficient. Building on Il'inskii and Chistyakov
-\cite[Example~1 and Lemma~2]{IC}, we control the variation of the
-weights and solve for all coefficients at once.
+This cancellation controls the peak centers, a set of measure
+zero in \eqref{eq:absolute}. To control the integral, we give each
+peak a common local factor \(F\) and adjust the rates across its
+interval as \(t^{-2}\) varies. The returns then contribute a
+constant times \(n^{-J}\int F^n\), up to an exponentially small
+error. Near zero we produce the opposite term by integrating over
+the levels of \(F\), where \eqref{eq:gamma} turns multiplication
+by \(n^{-J}\) into convolution.
 
-To recover positive probabilities we group the
-atoms \(x/\sigma\) by the fractional part of \(x\). The masses of
-these classes can be arbitrarily small. An error bound relative to
-each class's own mass lets us prove positivity after Fourier inversion.
+We remove the remaining errors on a pair of side intervals by
+varying the phase with a sine series. For constant weights the
+\(n\)-th power selects the \(n\)-th coefficient. Building on
+Il'inskii and Chistyakov \cite[Example~1 and Lemma~2]{IC},
+we control the variation of the weights and solve for all
+coefficients at once.
+
+Once the integral identities hold, we still have to recover
+positive probabilities by Fourier inversion. We group the
+atoms \(x/\sigma\) by the fractional part of \(x\).
+Since these classes can have arbitrarily small mass, we bound
+each correction relative to the mass of its own class.
 
 \subsection*{Structure of the proof}
-Section~\ref{sec:bounds} states the three lemmas used to prove
-Theorem~\ref{thm:law} in Section~\ref{sec:proof}.
-Section~\ref{sec:local} proves Lemmas~\ref{lem:central}
-and~\ref{lem:side} on the central and side intervals.
-Section~\ref{sec:residue} reduces the return estimate,
-Lemma~\ref{lem:returns}, to the power law in Lemma~\ref{lem:power}.
-Sections~\ref{sec:harmonics}--\ref{sec:discrete} establish this law
-at the interval centers (\(z=0\)). Section~\ref{sec:continuous}
-extends it across the intervals. Section~\ref{sec:coeff} constructs
-the signed masses \(\beta_z\) that realize the extension.
+Section~\ref{sec:proof} proves Theorem~\ref{thm:law} from the three
+lemmas in Section~\ref{sec:bounds}. Section~\ref{sec:local} proves
+Lemmas~\ref{lem:central} and~\ref{lem:side}.
+Section~\ref{sec:residue} reduces Lemma~\ref{lem:returns} to the
+power law in Lemma~\ref{lem:power}. Sections~\ref{sec:harmonics}--\ref{sec:discrete}
+establish it at the peak centers, Section~\ref{sec:continuous}
+extends it across the intervals, and Section~\ref{sec:coeff}
+constructs the signed masses \(\beta_z\) that realize the extension.

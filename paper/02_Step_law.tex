@@ -2,9 +2,15 @@
 \section{The counterexample and its proof}\label{sec:law}
 
 \subsection{The step law}\label{sec:steps}
-Let \(X_1,X_2,\ldots\) be independent copies of a real random
-variable \(X\), and write \(S_n=X_1+\cdots+X_n\). We choose the
-scale \(\sigma\) and the masses \(p_x\) together.
+Let \(X_1,X_2,\ldots\) be independent copies of \(X\), and write
+\(S_n=X_1+\cdots+X_n\). The identities \eqref{eq:question} already
+force mean zero and variance one \cite[p.~245]{BMS}.
+The mean vanishes because \(n|\E X|\le\E|S_n|=O(\sqrt n)\).
+The same bound on \(\E|S_n|\) implies finite variance by
+Esseen and Janson \cite{EJ}. The central limit argument in the
+introduction now gives
+\(\E|S_n|/\sqrt n\to\sqrt{2\operatorname{Var}(X)/\pi}\),
+which fixes the variance at one.
 
 \begin{theorem}\label{thm:law}
 For every sufficiently large integer \(j\) there are \(\sigma>1\)
@@ -48,62 +54,82 @@ point masses, and whose independent copies \(\widetilde X_i\) satisfy
 \end{corollary}
 \begin{proof}
 Set \(\widetilde X=\sqrt{\pi/2}\,X\) in Theorem~\ref{thm:law}.
-The identity follows from
-\(\sqrt{\pi/2}\,\sqrt{2n/\pi}=\sqrt n\).
-The atom at zero rules out a
-Gaussian of positive variance. Since \(\operatorname{Var}(\widetilde X)
-=\pi/2\), a point mass is also impossible.
+The identity follows from \(\sqrt{\pi/2}\,\sqrt{2n/\pi}=\sqrt n\).
+The atom at zero rules out a Gaussian of positive variance, while
+\(\operatorname{Var}(\widetilde X)=\pi/2\) rules out a point mass.
 \end{proof}
 
 \begin{corollary}\label{cor:sharp}
-An asymmetric law with an atom at zero can satisfy \eqref{eq:question}
-even when its characteristic function \(\varphi\) is real near zero
-and obeys
+There is an asymmetric, non-Gaussian law with an atom at zero
+satisfying \eqref{eq:question} whose characteristic function
+\(\varphi\) is real near zero and satisfies
 \[
- |\varphi(t)|<1\quad(t\ne0),\qquad
- \varphi(2\pi\sigma5^g)\longrightarrow1\quad(g\to\infty)
+                  |\varphi(t)|<1\qquad(t\ne0).
 \]
-for some \(\sigma>1\). In particular,
-\(\limsup_{|t|\to\infty}|\varphi(t)|=1\).
+For some \(\sigma>1\) we have \(\varphi(2\pi\sigma5^g)\to1\)
+as \(g\to\infty\), so \(\limsup_{|t|\to\infty}|\varphi(t)|=1\).
 \end{corollary}
 \begin{proof}
 Take the law in Theorem~\ref{thm:law}. If \(|\varphi(t)|=1\),
-all the phases \(e^{\ii tx/\sigma}\) must agree. The atom at zero
-fixes their common value at one. Taking \(x=5^{-r}\) gives
-\(t/(2\pi\sigma5^r)\in\Z\) for every \(r\), so \(t=0\).
-On the other hand, for each \(x\in\Lambda\) the phase
-\(e^{2\pi\ii5^gx}\) equals one for all sufficiently large \(g\).
-Dominated convergence gives the limit.
+the phases \(e^{\ii tx/\sigma}\) must all agree, and the atom at
+zero fixes their common value at one. Taking \(x=5^{-r}\) yields
+\(t/(2\pi\sigma5^r)\in\Z\) for every \(r\), forcing \(t=0\).
+For each \(x\in\Lambda\) the phase \(e^{2\pi\ii5^gx}\) equals one
+for all sufficiently large \(g\), so dominated convergence proves
+the asserted limit.
 \end{proof}
 
-The Gaussian characterization thus fails without symmetry
-\cite[Theorem~2.1, p.~242]{BMS}. Even when the characteristic
-function is real near zero, pointwise strict inequality cannot
-replace Cram\'er's condition in \cite[Theorem~3]{IC}.
-For other target sequences, distinct symmetric laws can agree at
-every time even under Cram\'er's condition \cite[Examples~1 and~2]{IC}.
+Corollary~\ref{cor:sharp} separates two high-frequency conditions.
+Even when \(\varphi\) is real near zero, pointwise strict inequality
+cannot replace Cram\'er's condition in \cite[Theorem~3]{IC}.
+The returns themselves occur for every purely atomic law.
+Indeed, compactness of the unit circle and a diagonal argument
+give integers \(k_j\) with \(k_{j+1}-k_j\to\infty\) such that
+\(e^{\ii k_jx}\) converges at every atom \(x\). At the differences
+\(k_{j+1}-k_j\) the phases tend to one, so dominated convergence
+gives \(\varphi(k_{j+1}-k_j)\to1\).
 
-The moment order in Theorem~\ref{thm:law} can be arbitrarily high.
-Agreement at every order would force Gaussianity. Indeed,
-monotone convergence in the series for \(\cosh(tX)\) would give
-\(\E\cosh(tX)=e^{t^2/2}\). Since \(e^{|tX|}\le2\cosh(tX)\),
-termwise expectation of \(e^{\ii tX}\) would then give
-\(\varphi(t)=e^{-t^2/2}\). The construction leaves open whether
-a non-Gaussian law satisfying \eqref{eq:question} can have all
-moments finite, or whether one can be absolutely continuous.
+An absolutely continuous component of mass \(a>0\) changes this
+conclusion. Its contribution vanishes at infinity by the
+Riemann--Lebesgue lemma, leaving
+\(\limsup_{|t|\to\infty}|\varphi(t)|\le1-a\).
+By \cite[Theorem~3]{IC}, a counterexample with such a component
+would need nonreal values of \(\varphi\) arbitrarily close to
+zero. Whether an absolutely continuous counterexample exists
+remains open.
 
-For observations in continuous time, Peligrad and Utev \cite[Corollary~2]{PU} proved that a process
-starting at zero with independent increments has Brownian
-finite-dimensional distributions if its mean absolute increments
-agree with those of Brownian motion on every subinterval of \([0,1]\).
+A second question concerns the moments of \(X\). Our construction
+leaves open whether a counterexample can have all moments finite.
+Although Theorem~\ref{thm:law} allows any prescribed finite order
+of agreement, matching the Gaussian moments at every order would
+force Gaussianity. Monotone convergence in the series for \(\cosh(tX)\)
+would then give \(\E\cosh(tX)=e^{t^2/2}\). Since
+\(e^{|tX|}\le2\cosh(tX)\), we could take expectations term by
+term in the exponential series to obtain \(\varphi(t)=e^{-t^2/2}\).
+
+\smallskip
+\noindent\emph{Related characterization results.}
+Neupokoeva \cite{Neu} proved uniqueness among symmetric laws
+whose characteristic functions decrease on \((0,\infty)\)
+\cite[p.~238]{BMS}. For target sequences other than the Gaussian
+one, Il'inskii and Chistyakov \cite[Example~2]{IC} found distinct
+symmetric laws satisfying Cram\'er's condition with identical
+first absolute moments at every time.
+Urbanik \cite{Urb} studied the corresponding problem on
+\([0,\infty)\) with \(\E f(S_n)\) in place of \(\E|S_n|\).
+The set of observation times also matters. Peligrad and Utev
+\cite[Corollary~2]{PU} proved that a process starting at zero with
+independent increments has Brownian finite-dimensional distributions
+if its mean absolute increments agree with those of Brownian
+motion on every subinterval of \([0,1]\).
 
 \subsection{Three estimates for the construction}\label{sec:bounds}
-We construct \(Y=\sigma X\) on \(\Lambda\). Its characteristic
-function will be \(\Psi(t)=\varphi(\sigma t)\). Each possible
-value \(x\) of \(Y\) has a unique representation \(x=u+k\)
-with \(k\in\Z\) and fractional part \(u\in H=\Lambda/\Z\),
-represented in \([0,1)\). We first choose the mass \(\nu(u)\)
-of each class \(u+\Z\). We then divide it among the individual
+We build the law of \(Y=\sigma X\) on \(\Lambda\), with
+characteristic function \(\Psi(t)=\varphi(\sigma t)\).
+Each possible value \(x\) has a unique representation \(x=u+k\)
+with \(k\in\Z\) and fractional part \(u\in H=\Lambda/\Z\)
+represented in \([0,1)\). We first choose the total mass
+\(\nu(u)\) of each class \(u+\Z\), then divide it among the
 points of that class.
 
 \smallskip
@@ -150,11 +176,14 @@ Fix a sufficiently large power of two \(N\), then take
  \alpha=2J+4=4j+5,\qquad L=2+J/2,\qquad
  B=10j+16>\alpha+3+2(L+J).
 \]
+This choice of \(J\) makes \(\alpha\equiv1\pmod4\).
+The sign of the inverse Fourier transform of the cusp then gives
+a positive tail, as shown in Section~\ref{sec:local}.
 The grids in Lemma~\ref{lem:power} depend on \(N,J\). The side
 frequency in Section~\ref{sec:local} depends on \(B\). We fix
-these choices before taking \(\sigma\) large. The three lemmas hold for every sufficiently
-large \(\sigma\) and all integers \(n\ge1\). Constants may depend
-on \(N,J\) and the choices above. All bounds are uniform in
+these choices before taking \(\sigma\) large. The three lemmas hold for all sufficiently
+large \(\sigma\) and all integers \(n\ge1\). The constants may
+depend on \(N,J\) and the choices above, but are uniform in
 \(\sigma,n\), the residue and the spatial variable on the stated ranges.
 
 \begin{center}
@@ -179,14 +208,17 @@ with continuous masses, and write
  \nu=\nu_0,\qquad z_q(v)=\widehat{\nu_v}(q).
 \]
 For a continuous real even \(F\) supported on \([-d,d]\), set
-\(f_u^0(v)=F(v)\nu_v(u)\), extended by zero. The resulting function
-satisfies
+\(f_u^0(v)=F(v)\nu_v(u)\) there and zero elsewhere.
+For \(q\in\Z\) and \(-\pi\le v<\pi\) define
 \[
- \Psi_0(2\pi q+v)=F(v)z_q(v)\quad (|v|\le d).
+ \Psi_0(2\pi q+v)=\sum_{u\in H}e^{2\pi\ii qu}f_u^0(v)
+   =\begin{cases} F(v)z_q(v),&|v|\le d,\\ 0,&|v|>d.\end{cases}
 \]
-In particular \(\Psi_0(v)=F(v)\) there, since \(z_0(v)=1\).
 Suppose \(|F|\le1\) and \(F(v)=e^{-\sigma^2v^2/2}+O_\sigma(|v|^\alpha)\)
-near zero. Splitting \eqref{eq:In} into intervals gives
+near zero. Since \(z_0(v)=1\), subtracting \(F(t)^n\) from
+\(\Psi_0(t)^n\) leaves only the intervals centered at \(2\pi q\)
+with \(q\ne0\). We pair \(F(t)^n\) with the Gaussian on the whole
+line and put \(t=2\pi q+v\) on each remaining interval. Thus
 \begin{equation}\label{eq:split}
 \begin{aligned}
  I_n(\Psi_0)
@@ -215,7 +247,9 @@ For \(|w|\le W\),
  \nu_{w/\sigma}(u)/\nu(u)
        =1+\sigma^{-2}A^L w^2 M_u(w),
 \end{equation}
-where the \(M_u\) are real, even and uniformly bounded in \(C^B\).
+where each \(M_u\) is real and even, and
+\(\|M_u\|_{C^B([-W,W])}\le C_M\) for a constant \(C_M>0\)
+independent of \(u\) and \(\sigma\).
 \end{lemma}
 
 Since \(z_{-q}(v)=\overline{z_q(v)}\), the left side of
@@ -235,23 +269,27 @@ There is a continuous even \(\Phi\colon\R\to[-1,1]\) supported on
  \left|\int_\R\frac{\Phi(w)^n-e^{-nw^2/2}}{w^2}\,dw
        +\kappa n^{-J}\int_\R\Phi(w)^n\,dw\right|\le\sigma^{-25n}.
 \end{equation}
-In the following bounds take \(m=1\) for \(\ell=0\). For \(\ell=2\) take any real \(m\)
-with \(\|m\|_{C^B([-W,W])}\le1\). Then
+The inverse Fourier transform satisfies
 \begin{align}
  \check\Phi(y)&\ge c\big[e^{-y^2/2}+\kappa\av y^{-\alpha-1}\big],
                     \label{eq:lower}\\
  |\mathcal F^{-1}[m(w)w^\ell\Phi(w)](y)|
-       &\le C\big[\av y^{-B}+\kappa\av y^{-\alpha-\ell-1}\big].
+       &\le C\big[\av y^{-B}+\kappa\av y^{-\alpha-\ell-1}\big],
                     \label{eq:upper}
 \end{align}
+where \(m=1\) for \(\ell=0\). For \(\ell=2\) the bound holds
+for every real \(m\) with \(\|m\|_{C^B([-W,W])}\le1\).
 \end{lemma}
 
-The third lemma corrects all residuals on a single interval
-centered at \(\pi/2\). Here the \(z_q\) are fixed complex numbers.
+The third lemma corrects the entire sequence of residuals on one
+interval centered at \(\pi/2\). We will apply it to \(z_q(0)\),
+which may vary with \(\sigma\).
 
 \begin{lemma}[Side interval]\label{lem:side}
-Suppose \(z_0=1\), \(|z_q|\le1\) for
-\(q\in\Z\) and \(|r_n|\le\sigma^{-9n}\) with \(r_n\) real.
+There are \(C_B>0\) and \(\sigma_B>1\) such that for every
+\(\sigma\ge\sigma_B\) the following holds. Let \((z_q)_{q\in\Z}\)
+be any complex sequence with \(z_0=1\) and \(|z_q|\le1\), and let
+\((r_n)_{n\ge1}\) be any real sequence with \(|r_n|\le\sigma^{-9n}\).
 There is a continuous \(G\colon\R\to\C\) supported on \([-1,1]\)
 with \(|\check G(y)|\le C_B\av y^{-B}\) such that
 \begin{equation}\label{eq:side}
@@ -263,10 +301,11 @@ with \(|\check G(y)|\le C_B\av y^{-B}\) such that
 
 \subsection{Proof of Theorem~\ref{thm:law}}\label{sec:proof}
 \begin{proof}
-Choose \(\nu_v\) and \(c_D\) by Lemma~\ref{lem:returns}. Take
-\(\Phi\) from Lemma~\ref{lem:central} for this \(c_D\) and
-set \(F(v)=\Phi(\sigma v)\). Since all three estimates hold for
-every sufficiently large \(\sigma\), we can use one scale throughout.
+We choose the laws \(\nu_v\) and constant \(c_D\) from
+Lemma~\ref{lem:returns}, take the corresponding \(\Phi\) from
+Lemma~\ref{lem:central}, and set \(F(v)=\Phi(\sigma v)\).
+Since all three estimates hold for every sufficiently large
+\(\sigma\), we may work at one common scale throughout.
 
 \smallskip
 \noindent\emph{Cancellation.}
@@ -285,12 +324,13 @@ and \(d=W/\sigma\), we obtain
  r_n=-\frac{\sigma}{2}I_n(\Psi_0),\qquad
  |r_n|\le\sigma^{-9n}.
 \]
-Indeed \(\sigma^{2-25n}+W\sigma^{-125n}=o(\sigma^{-9n})\)
-uniformly in \(n\ge1\). Apply Lemma~\ref{lem:side} with
-\(z_q=z_q(0)\) and these residuals. Put
+The last bound holds because
+\(\sigma^{2-25n}+W\sigma^{-125n}=o(\sigma^{-9n})\) uniformly in
+\(n\ge1\). Lemma~\ref{lem:side} with \(z_q=z_q(0)\) and these
+residuals supplies \(G\). Writing
 \(G_\sigma(v)=\epsilon G(\sigma(v-\pi/2))\), supported in
-\((\pi/4,3\pi/4)\). Substituting \(w=\sigma(v-\pi/2)\)
-in \eqref{eq:side} gives
+\((\pi/4,3\pi/4)\), we substitute \(w=\sigma(v-\pi/2)\) in
+\eqref{eq:side} to obtain
 \[
  \Re{\int_{\pi/4}^{3\pi/4}G_\sigma(v)^n
       \sum_{q\in\Z}\frac{z_q(0)^n}{(2\pi q+v)^2}\,dv}
@@ -300,10 +340,11 @@ The full contribution from the class \(u+\Z\) is therefore
 \[
  f_u(v)=F(v)\nu_v(u)+\nu(u)\big[G_\sigma(v)+\overline{G_\sigma(-v)}\big],
 \]
-with the first term extended by zero. The three supports are
-disjoint. Taking an \(n\)-th power therefore creates no mixed terms.
-The reflected interval gives the same real integral because
-\(z_{-q}(0)=\overline{z_q(0)}\). Consequently,
+with the first term extended by zero. Since the three supports
+are pairwise disjoint, taking the \(n\)-th power produces no mixed
+terms. The symmetry \(z_{-q}(0)=\overline{z_q(0)}\) ensures that
+the reflected interval contributes the same real integral
+\(r_n/\sigma\). Adding the two contributions yields
 \[
                  I_n(\Psi)=I_n(\Psi_0)+2r_n/\sigma=0
                  \qquad(n\ge1).
@@ -312,28 +353,33 @@ The reflected interval gives the same real integral because
 \smallskip
 \noindent\emph{Positive probabilities.}
 Since \(f_u(-v)=\overline{f_u(v)}\), its coefficients \(p_{u+k}\)
-are real. Substitute \(F,G_\sigma\) and \eqref{eq:ratio} in the
-coefficient integral of Section~\ref{sec:bounds}. The central
-interval gives two terms. The side intervals give a conjugate
-pair. For \(x=u+k\), set \(y=x/\sigma\). Then
+are real. In the coefficient integral of Section~\ref{sec:bounds},
+\eqref{eq:ratio} splits the central contribution into two terms,
+while the side intervals give a conjugate pair. For \(x=u+k\)
+and \(y=x/\sigma\), we obtain
 \begin{equation}\label{eq:mass}
  p_x=\frac{\nu(u)}{\sigma}\left[
  \check\Phi(y)+\sigma^{-2}A^L\mathcal F^{-1}[M_u(w)w^2\Phi(w)](y)
        +2\epsilon\Re{e^{-\ii\pi x/2}\check G(y)}\right].
 \end{equation}
-The two corrections inside the brackets have combined absolute value
-at most
+With \(\nu(u)/\sigma\) factored out, we can compare the two
+corrections directly with \(\check\Phi\). We apply \eqref{eq:upper} to
+\(\ell=2\) and \(m=M_u/C_M\), then multiply the bound by \(C_M\).
+Together with the estimate on \(\check G\) in Lemma~\ref{lem:side},
+this bounds the sum of the absolute values of the corrections by
 \[
- C_B\big\{\sigma^{-2}A^L
+ C\big\{\sigma^{-2}A^L
   [\av y^{-B}+\kappa\av y^{-\alpha-3}]
-      +\sigma^{-4}\av y^{-B}\big\}
+      +\sigma^{-4}\av y^{-B}\big\},
 \]
-by \eqref{eq:upper} and Lemma~\ref{lem:side}.
-For \(|y|\le\sqrt{\log\sigma}\) this is \(o(\sigma^{-1/2})\), while
-\(\check\Phi(y)\ge c\sigma^{-1/2}\). For larger \(|y|\), divide
-by the second term of \eqref{eq:lower}. The ratio is at most
+where \(C\) is independent of \(u,\sigma,y\).
+For \(|y|\le\sqrt{\log\sigma}\), the Gaussian term in
+\eqref{eq:lower} is at least \(c\sigma^{-1/2}\) and the corrections
+are \(o(\sigma^{-1/2})\). For larger \(|y|\) we use the power law
+in \eqref{eq:lower}. Dividing by \(c\kappa\av y^{-\alpha-1}\)
+bounds the relative error by
 \[
- C_B\big[A^{L+J}(\log\sigma)^{-(B-\alpha-1)/2}
+ C\big[A^{L+J}(\log\sigma)^{-(B-\alpha-1)/2}
                        +\sigma^{-2} A^L\big]=o(1).
 \]
 Indeed the first term is \(O_{N,J}((\log\sigma)^{-9/4})\), since
@@ -371,7 +417,7 @@ characteristic function of the law
 \(\Pr\{Y=x\}=p_x\).
 
 \smallskip
-\noindent\emph{Verify the conclusions.}
+\noindent\emph{Verification of the conclusions.}
 The upper bound gives finite absolute moments of every nonnegative
 order below \(\alpha\). At order \(\alpha\) the lower bound on the
 class \(u=0\) alone gives a divergent harmonic series.
@@ -380,12 +426,17 @@ For \(X=Y/\sigma\), the characteristic function near zero satisfies
  \varphi(t)=\Psi(t/\sigma)=F(t/\sigma)
           =e^{-t^2/2}+O_\sigma(|t|^\alpha).
 \]
-Thus \(\varphi\) is real near zero and its derivatives through
-order \(\alpha-1\) agree with those of \(e^{-t^2/2}\).
-This gives the moments in \textup{(iii)}. In particular, \(X\) has
-mean zero. Any center of symmetry would equal the mean and make \(\varphi\) real everywhere.
-This contradicts the nonreal value \(\varphi(2\pi\sigma q)=z_q(0)\)
-from Lemma~\ref{lem:returns}. Finally, \eqref{eq:absolute} and \eqref{eq:In} give
+The central profile makes \(\varphi\) real near zero. Moreover,
+\(\E|X|^{\alpha-1}<\infty\) permits differentiation under the
+expectation through order \(\alpha-1\), so
+\(\varphi\in C^{\alpha-1}\). Comparing Taylor coefficients now
+identifies \(\varphi^{(k)}(0)=\ii^k\E X^k\) with the corresponding
+Gaussian derivatives, proving \textup{(iii)}.
+
+In particular, \(X\) has mean zero. Any center of symmetry would
+equal this mean, making \(\varphi\) real everywhere. The nonreal
+value \(\varphi(2\pi\sigma q)=z_q(0)\) from Lemma~\ref{lem:returns}
+therefore proves asymmetry. Finally, \eqref{eq:absolute} and \eqref{eq:In} give
 \[
  \E|S_n|-\sqrt{2n/\pi}=-\frac{I_n(\Psi)}{\pi\sigma}=0
  \qquad(n\ge1).

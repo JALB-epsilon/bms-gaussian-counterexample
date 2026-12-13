@@ -1,12 +1,14 @@
 % !TeX root = paper.tex
 \section{The weights across each interval}\label{sec:continuous}
 
-Keep the measure \(\eta\) from Section~\ref{sec:discrete}.
-Away from the centers the weights \(w_{gm}(z)\) depend on \(g\),
-so the index shift no longer forces periodicity. We subtract
-the solution at \(z=0\). After multiplication by \(t^J\), the
-difference is integrable in \(\log t\). We now vary the rates
-\(Z_g(m,z)\) to cancel its Fourier transform at every real frequency.
+We keep the measure \(\eta\) chosen in Section~\ref{sec:discrete}
+and extend \eqref{eq:power} from the centers to the full
+intervals. For \(z\ne0\) the weights \(w_{gm}(z)\) depend on
+\(g\), so shifting the scale no longer forces periodicity.
+Subtracting the solution at \(z=0\) and multiplying by \(t^J\)
+leaves an integrable function of \(\log t\). We vary the rates
+\(Z_g(m,z)\) to make its Fourier transform vanish at every real
+frequency.
 
 \subsection{The transformed equation}
 Set \(Z_g(m,z)=Z(m)e^{p d_g(m)}\). For \(|z|\le1/4\), expansion
@@ -15,7 +17,8 @@ of the two inverse squares gives
  e_{gm}(z)=m^2w_{gm}(z)-1,\qquad
  |e_{gm}(z)|\le C\one_{\{g\ge0\}} |z|^2 b^{-2g}m^{-2}.
 \]
-For small displacements with \(\sum_g\sup_m|d_g(m)|<\infty\) set
+Suppose \(|d_g(m)|\le1\) and \(\sum_g\sup_m|d_g(m)|<\infty\).
+Define
 \begin{equation}\label{eq:Q}
  \mathcal Q(z,d)(\xi)=
  \frac{e^{-2\pi\ii U\xi}}{s_\xi\mathcal B(\xi)}
@@ -35,28 +38,42 @@ the absolute term by
  C m^{-2}(|e_{gm}(z)|+|d_g(m)|)\,
           e^{ax}(1+e^{px})e^{-c e^{px}} .
 \]
-Here \(\Re{e^{p(h+\theta d_g)}}\ge c>0\) for \(0\le\theta\le1\)
-by the bounds on \(h\) and smallness of \(d\).
-The \(L^1\) norms are summable, so we may transform term by term.
-With kernel \(e^{-2\pi\ii y\xi}\), the gamma integral gives
+Indeed, for \(H=h(m)+\theta d_g(m)\) with \(0\le\theta\le1\),
+the estimate \eqref{eq:other}, the bound outside the classes
+in Section~\ref{sec:other} and \(J\ge N^{200}\) imply
+\(p|H|\ll p(1+|U|+v_\infty)=o(1)\) uniformly in \(g,m\).
+Thus \(\Re{e^{pH}}\ge1/2\) and the principal logarithm of \(e^{pH}\)
+is \(pH\). The \(L^1\) bounds are summable, so we can transform
+term by term. With \(\lambda_\xi=(a-2\pi\ii\xi)/p\), substitution
+of \(e^{px}\) and the gamma integral for rates in the right half-plane give
 \[
- \frac{\Gamma((a-2\pi\ii\xi)/p)}p\,
-            s_\xi\mathcal B(\xi)e^{2\pi\ii U\xi}\mathcal Q(z,d)(\xi).
+ \int_\R e^{(a-2\pi\ii\xi)x}\exp(-e^{px}e^{pH})\,dx
+  =\frac{\Gamma(\lambda_\xi)}p(e^{pH})^{-\lambda_\xi}
+  =\frac{\Gamma(\lambda_\xi)}p e^{s_\xi H}.
 \]
-The power uses the principal logarithm since
-\(p|\Im{h+d_g}|<\pi/2\). Thus \(\mathcal Q=0\) implies
+The transform of the difference with kernel \(e^{-2\pi\ii y\xi}\)
+is therefore
+\[
+ \frac{\Gamma(\lambda_\xi)}p\,
+             s_\xi\mathcal B(\xi)e^{2\pi\ii U\xi}\mathcal Q(z,d)(\xi).
+\]
+Hence \(\mathcal Q=0\) implies
 \eqref{eq:power} for every \(t>0\) by Fourier uniqueness and
 continuity.
 
 \subsection{Sampling on the line}
-Set \(S_\ell=D_\ell+2\). The residue classes
+To assign a single displacement to each unit at a given scale,
+we pass from the nested classes in Section~\ref{sec:prescribe}
+to smaller, disjoint classes. Let \(S_\ell=D_\ell+2\). The residue classes
 \[
  \mathcal U_{\ell r}^\tau=\{y\in E:y\equiv\tau m_{\ell r}
                                 \pmod{b^{S_\ell}}\}
 \]
-are pairwise disjoint. Each child of a level-\(\ell\) site changes digit \(D_\ell+1\).
-All descendants of that child preserve the change. Thus each integer
-in \(\mathcal U_{\ell r}^\tau\) has last class \(\mathcal C_{\ell r}^\tau\).
+are pairwise disjoint. Each child of a level-\(\ell\) site
+differs from its parent modulo \(b^{D_\ell+1}\), and all its
+descendants preserve the new residue. Thus each integer in
+\(\mathcal U_{\ell r}^\tau\) has last class
+\(\mathcal C_{\ell r}^\tau\).
 
 The factor \(s_\xi^{-1}\) in \eqref{eq:Q} already cancels the
 derivative of \(e^{s_\xi d_g(m)}\) at zero. In place of the
@@ -75,8 +92,10 @@ The multiplier estimate after \eqref{eq:kernel} gives, on this class,
  |d_g(m)|\ll\|u\|_{\mathcal X} h_\ell^*\av g^{-2},
  \quad h_0^*=1,\quad h_\ell^*=n_\ell^{-4}\quad(\ell\ge1).
 \end{equation}
-Sum \(K^{-4}\) over the bands meeting \(\theta_\ell\).
-For \(\ell\ge1\) these have \(K\asymp n_\ell\).
+Here we have summed \(K^{-4}\) over the bands meeting
+\(\theta_\ell\), which for \(\ell\ge1\) all have \(K\asymp n_\ell\).
+In particular \(\|u\|_{\mathcal X}\le R\) implies both displacement
+bounds preceding \eqref{eq:Q}.
 
 Let \(\mathcal D u\) be \eqref{eq:Q} with the bracket replaced
 by \(s_\xi d_g(m)\) for \(d=\mathcal L u\). This is the linear
@@ -107,25 +126,28 @@ coefficient \(f^\vee(k/n_\ell)/n_\ell\) at index \(k\).
 The series converges absolutely by \eqref{eq:Lbound}.
 Both signs use the same grid positions.
 
-The zero shifts give the multiplier in \eqref{eq:diagonal}.
-The other shifts vanish for \(|\xi|<3n_\ell/4\). Their sum equals
-the left side of \eqref{eq:sampling} times the smooth cutoff
-used in Section~\ref{sec:discrete}, supported on
-\(|\xi|\ge n_\ell/2\). There \(A_\ell\le N^{-1900}\).
+Summing the zero shifts gives \(\sum_{\ell,\tau}P_{\ell\tau}\theta_\ell\),
+whose difference from one is bounded in \eqref{eq:diagonal}.
+Since \(f\) vanishes outside
+\([-n_\ell/32,n_\ell/32]\), the nonzero shifts vanish for
+\(|\xi|\le n_\ell/2\), all shifts vanish in the transition, and
+the zero shift vanishes for \(|\xi|\ge3n_\ell/4\). Thus the sum
+of the nonzero shifts, including the factor \(P_{\ell\tau}\), equals
+the left side of \eqref{eq:sampling} times \(\chi_\ell^{\rm hi}(\xi)\)
+from Section~\ref{sec:discrete}. On its support \(A_\ell\le N^{-1900}\).
 As in \eqref{eq:diagonal}, \eqref{eq:envder} retains a factor
 \((A_\ell^*)^{1/2}\) after gaining \(N^{-950}\).
-Apply \eqref{eq:grid} and \eqref{eq:Lbound}, using
+To estimate the weighted band norm in \eqref{eq:grid}, we combine \eqref{eq:Lbound} with
 \begin{equation}\label{eq:hstar}
                  K^4h_\ell^*\le N^4(1+X_\ell)^4 .
 \end{equation}
-By \eqref{eq:envsum} the shifted terms cost \(O(N^{-100})\) in
-operator norm.
+Summing by \eqref{eq:envsum} bounds the shifted terms by \(O(N^{-100})\) in operator norm.
 
 For the true symbols, \eqref{eq:site-bounds}, \eqref{eq:other-bounds}
 and \eqref{eq:grid} bound the additional error on band \(K\) by
 \[
  C\|u\|_{\mathcal X}\sum_\ell K^4h_\ell^*(1+X_\ell)
-              (N^{-14}+N^{24}b^{-d_*})R_\ell(K).
+              (N^{-14}+N^{13}b^{-d_*})E_\ell(K).
 \]
 This proves \eqref{eq:linear} by \eqref{eq:hstar} and \eqref{eq:envsum}.
 Here and below we sum within each band before taking the supremum.
@@ -152,20 +174,20 @@ is \(e_{gm}/s_\xi\). In a last class, \(|m|\gg M_\ell\) gives
  [e_{gm}/s]_K\ll |e_{gm}|\ll
      |z|^2\one_{\{g\ge0\}} b^{-2g} M_\ell^{-2}.
 \]
-By \eqref{eq:site-bounds} and \eqref{eq:other-bounds} all symbols
-at one grid point together cost \(O(N^5 R_\ell(K))\).
-Now \(K^4 M_\ell^{-2}\le (1+X_\ell)^4\) by the growth of \(M_\ell\).
-Apply \eqref{eq:grid} and sum by \eqref{eq:envsum}.
+The sum of the symbol bounds at one grid point is
+\(O(N^5 E_\ell(K))\) by \eqref{eq:site-bounds} and \eqref{eq:other-bounds}.
+Since \(K^4 M_\ell^{-2}\le (1+X_\ell)^4\) by the growth of \(M_\ell\),
+\eqref{eq:grid} and \eqref{eq:envsum} bound this part by \(O(N^5|z|^2)\).
 
 Outside all classes \(d_g=0\) and \(|h(m)|\ll1\).
 Here \(\mathcal B(\xi)\ge W_0 e^{2\pi v_0|\xi|}\) and
 \(|\mathcal B^{(i)}|/\mathcal B\le(2\pi v_\infty)^i\).
-Four scaled derivatives cost at most
+Four scaled derivatives introduce a factor of at most
 \(C(1+K)^4(1+|U|+v_\infty+g)^4\) against \(b^{-2g}m^{-4}\)
 for \(g\ge0\). Thus the seminorm of the summed contribution is
 \(O(N|z|^2)\) at \(K=1\) and \(O(N|z|^2(1+K)^4e^{-cKv_0})\)
-otherwise. By \eqref{eq:kernel}, passage to the weighted band
-norm costs at most \(CK^5\). This proves \eqref{eq:error0}.
+otherwise. By \eqref{eq:kernel}, passing to the weighted band
+norm introduces a factor of at most \(CK^5\). This proves \eqref{eq:error0}.
 
 For \eqref{eq:lipschitz}, let \(d,d'\) now denote the individual
 samples of \(\mathcal L u,\mathcal L v\), and \(d_t=d'+t(d-d')\).
@@ -178,23 +200,20 @@ It vanishes off the classes in \eqref{eq:L}. On a class,
 \eqref{eq:Lbound} gives \((1+K)|d_t|\ll NR(1+X_\ell)\).
 For \(\xi\in J_K\) and \(|w-\xi|\le K/64\), we have
 \(|s_w|\ll K\), so \(|s_wd_t|\le1+X_\ell\) for large \(N\).
-Use \(|e^v-1|\le |v|e^{|v|}\) with \(v=s_wd_t\), \(|e_{gm}(z)|\ll |z|^2\)
-and \eqref{eq:Lbound} for \(d-d'\).
-The function \(E_{gm}\) is entire. On the disk just described,
-these bounds give
+Since \(|e^v-1|\le |v|e^{|v|}\) and \(|e_{gm}(z)|\ll |z|^2\),
+the sample bound \eqref{eq:Lbound} for \(d-d'\) yields
 \[
  \sup_{|w-\xi|\le K/64}|E_{gm}(w)|
  \ll \frac{\|u-v\|h_\ell^*}{\av g^2}
  N(2R+|z|^2)(1+X_\ell)e^{X_\ell}.
 \]
-Cauchy's estimate for the \(i\)-th derivative contributes at most
-\(i!(64/K)^i\). Multiplication by \(K^i\) leaves a constant for
-\(0\le i\le4\), so the same bound holds for \([E_{gm}]_K\).
-Multiply by the class bound \(CN^5 R_\ell(K)\).
-The grid estimate \eqref{eq:grid} costs \(C(1+X_\ell)\).
-By \eqref{eq:hstar}, the factor \(K^4 h_\ell^*\) costs at most
-\(N^4(1+X_\ell)^4\). Summing by \eqref{eq:envsum} gives
-\eqref{eq:lipschitz}.
+Since \(E_{gm}\) is entire, Cauchy's estimate introduces at most
+\(i!(64/K)^i\) for the \(i\)-th derivative. The factor \(K^i\)
+in \([E_{gm}]_K\) cancels this dependence on \(K\). The class
+bound supplies \(CN^5 E_\ell(K)\), and \eqref{eq:grid} contributes
+\(C(1+X_\ell)\). Combining these factors with
+\(K^4 h_\ell^*\le N^4(1+X_\ell)^4\) from \eqref{eq:hstar}
+and summing by \eqref{eq:envsum} proves \eqref{eq:lipschitz}.
 \end{proof}
 
 \subsection*{Solving the equation}
@@ -211,15 +230,18 @@ It therefore maps the ball into itself.
 The iterates converge uniformly on this disk to the unique
 solution in the ball, with \(\|u(z)\|\ll N^{10}|z|^2\).
 
-Analyticity follows by induction at each fixed \(\xi\).
-If the current iterate is analytic in \(z\), so is each sample
-in \eqref{eq:L}. Indeed, the integrand has compact frequency
-support and the ball bound gives a uniform integrable majorant.
-On a compact frequency interval \(I\), \eqref{eq:Lbound} bounds
+Each iterate is jointly continuous in \((z,\xi)\) and analytic in
+\(z\) for fixed \(\xi\). This holds at zero. At the induction step,
+the integrand of \eqref{eq:L} is jointly measurable by continuity.
+It has compact frequency support and an integrable majorant from
+the ball bound. Dominated convergence gives continuity of each
+sample, and Fubini's theorem and Morera's theorem give analyticity.
+On compact frequency intervals \(I\), \eqref{eq:Lbound} bounds
 the summands of \eqref{eq:Q} by \(C_{N,J,I}m^{-2}\av g^{-2}\).
-The sum therefore defines an analytic next iterate. Evaluation
-at any fixed frequency and sampling in \eqref{eq:L} are continuous
+The sum converges locally uniformly, proving the induction step.
+Evaluation at a frequency and sampling in \eqref{eq:L} are continuous
 on \(\mathcal X\), so uniform convergence preserves analyticity.
+
 Uniqueness gives evenness in \(z\). For real \(z\) the iteration
 preserves \(u(-\xi)=\overline{u(\xi)}\) by pairing \(m,-m\).
 Thus \(d_g(-m,z)=\overline{d_g(m,z)}\) there.

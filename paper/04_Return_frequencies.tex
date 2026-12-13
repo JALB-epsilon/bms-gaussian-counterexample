@@ -1,15 +1,14 @@
 % !TeX root = paper.tex
 \section{From a power law to the return frequencies}\label{sec:residue}
 
-Throughout Sections~\ref{sec:residue}--\ref{sec:coeff} we write
-\(b=5\). Powers of \(b\) record the depth of a residue, and
-\(1/(b-1)=1/4\) is the size of the last-digit correction
+It remains to construct the distant returns. To prove Lemma~\ref{lem:returns}, we
+build the law modulo one from independent jumps with denominators
+\(b^s\). Throughout Sections~\ref{sec:residue}--\ref{sec:coeff}
+we write \(b=5\). Powers of \(b\) record the depth of a residue,
+and \(1/(b-1)=1/4\) is the size of the last-digit correction
 in Appendix~\ref{sec:adic}.
 
-We construct the law modulo one in Lemma~\ref{lem:returns} by
-summing independent jumps with denominators \(b^s\). A geometric
-choice of jump rates reduces the problem to a sum of exponentials.
-Set
+We choose the jump rates to decrease geometrically with depth. Put
 \[
  a=2\log b,\quad p=a/J,\quad \rho=e^{-p},\quad
  C_\rho=(1-\rho)^{-1}+1/4 .
@@ -28,17 +27,20 @@ For a probability \(\eta\) on \(E\) define
  Z(y)=\sum_{s\ge1}\rho^{s-1}\int_E(1-\chi_s(yu))\,d\eta(u)
                 \qquad(y\in\Z_b).
 \end{equation}
-At depth \(s\), take a Poisson number of jumps of mean
-\(A\rho^{s-1}\), each with law \([U]_{b^s}/b^s\) for \(U\sim\eta\).
-All counts and draws are independent. The total rate is finite.
-The sum of all jumps modulo one has law \(\nu\) with
-\(\widehat\nu(q)=\exp[-A Z(q)]\).
-At frequency \(q=b^gm\), \(g\ge0\), the jumps at depths
-\(s\le g\) contribute phase one. Shifting the remaining depths
-gives \(Z(b^gm)=\rho^gZ(m)\).
-Thus the \(n\)-th power at this frequency is
-\(\exp[-An\rho^gZ(m)]\), while its weight at the interval center
-is \(b^{-2g}m^{-2}=(\rho^g)^Jm^{-2}\).
+At each depth \(s\ge1\) we take a Poisson number of jumps of
+mean \(A\rho^{s-1}\), each distributed as \([U]_{b^s}/b^s\)
+for a fresh draw \(U\sim\eta\). All counts and draws are
+independent. Because the total rate \(A/(1-\rho)\) is finite,
+only finitely many jumps occur almost surely. Their sum modulo
+one has law \(\nu\) with \(\widehat\nu(q)=\exp[-A Z(q)]\)
+by the Poisson generating function.
+
+At frequency \(q=b^gm\), \(g\ge0\), all jumps at depths \(s\le g\)
+contribute phase one. Reindexing the remaining depths yields
+\(Z(b^gm)=\rho^gZ(m)\). Thus the \(n\)-th power at this frequency
+is \(\exp[-An\rho^gZ(m)]\), while the weight at the interval
+center is \(b^{-2g}m^{-2}=(\rho^g)^Jm^{-2}\). The same scale
+\(\rho^g\) now appears in both factors.
 
 On \(E\), the first term of \eqref{eq:Z} gives
 \(\Re{Z}\ge1-\cos(2\pi/b)>1/2\). A prime on a sum over \(m\)
@@ -102,8 +104,9 @@ By \eqref{eq:beta}, for \(g\ge0\) and \(b\nmid m\),
  z_{b^gm}(v)=\widehat\nu(b^gm)\exp[-A\widehat\beta_{v/(2\pi)}(b^gm)]
            =\exp[-A\rho^gZ_g(m,v/(2\pi))].
 \]
-Choose \(m\) with \(\Im{Z(m)}\ne0\) and then \(g\) with
-\(0<A\rho^g|\Im{Z(m)}|<\pi\). This gives the nonreal value.
+For a unit \(m\) with \(\Im{Z(m)}\ne0\), we have
+\(0<A\rho^g|\Im{Z(m)}|<\pi\) for all sufficiently large \(g\).
+Thus \(z_{b^gm}(0)\) is nonreal.
 At \(t=An\) the terms of \eqref{eq:power} with \(g\ge0\) give
 the left side of \eqref{eq:returns}. The others are bounded by
 \[
@@ -112,33 +115,37 @@ the left side of \eqref{eq:returns}. The others are bounded by
 by retaining half the exponential in the sum at \(t=1\).
 
 To prove positivity we compare the change at each residue
-with its own mass. We first show that for \(A\ge1\),
+with its own mass. We first show that, uniformly for \(A\ge1\),
 \begin{equation}\label{eq:poisson}
              c A^{-J/2}P(u)\le\nu(u)\le C A P(u).
 \end{equation}
 Each primitive residue at depth \(s\) has jump probability
-comparable to \(b^{-s}\). For \(\cond=\cond(u)>0\), the largest occupied
-depth must be some \(s\ge \cond\). Its probability is at most
+comparable to \(b^{-s}\) because the continuous density of
+\(\eta\) is bounded above and below. To reach \(u\) with
+\(\cond=\cond(u)>0\), the largest occupied depth must be some
+\(s\ge\cond\). The probability of this event is at most
 \(A\rho^{s-1}\). Given the counts and all jumps except one at
-that depth, the conditional mass is at most \(Cb^{-s}\).
-Summing \(CA\rho^{s-1}b^{-s}\) over \(s\ge \cond\) gives the upper
-bound. For \(\cond=0\) use \(\nu(0)\le1\).
+that depth, the probability of reaching \(u\) is at most \(Cb^{-s}\). Summing
+over \(s\ge\cond\) proves the upper bound. For \(\cond=0\) it
+follows from \(\nu(0)\le1\).
 
-Let \(s_*=1+\lceil p^{-1}\log A\rceil\), so
-\(\rho\le A\rho^{s_*-1}\le1\). For \(\cond>s_*\) require one jump at
-\(\cond\) and none above it. This event has probability at least
-\(c A\rho^{\cond-1}\). For every sum of shallower jumps, the required
-residue is primitive and has probability at least \(cb^{-\cond}\).
-For \(\cond\le s_*\) require two jumps at \(s_*\) and
-none above, an event of probability bounded below for fixed \(J\).
-Every residue has at least \((b-2)b^{s_*-1}\) ordered decompositions
-into two units modulo \(b^{s_*}\). Thus the mass is at least
-\(c b^{-s_*}\asymp A^{-J/2}\). This proves \eqref{eq:poisson}.
+For the lower bound let \(s_*=1+\lceil p^{-1}\log A\rceil\),
+so \(\rho\le A\rho^{s_*-1}\le1\). If \(\cond>s_*\), the event
+of one jump at \(\cond\) and none above has probability at least
+\(c A\rho^{\cond-1}\). Whatever the sum of the shallower jumps,
+the required residue is primitive and has probability at least
+\(cb^{-\cond}\). If \(\cond\le s_*\), two jumps at \(s_*\) and none
+above suffice. This event has probability bounded below for fixed
+\(J\). Every residue has at least \((b-2)b^{s_*-1}\) ordered
+decompositions into two units modulo \(b^{s_*}\), so its mass is at
+least \(c b^{-s_*}\asymp A^{-J/2}\). This proves \eqref{eq:poisson}.
 
-Use the norm \(\|\mu\|_P=\sup_u|\mu(u)|/P(u)\). Convolution is bounded
-in this norm since \(P*P\le2P\sum_uP(u)\). This follows from
-\(\max(\cond(w),\cond(u-w))\ge \cond(u)\). Equations~\eqref{eq:conductor}
-and \eqref{eq:poisson} now give
+The same weight controls convolution. Since
+\(\max(\cond(w),\cond(u-w))\ge \cond(u)\), at least one of
+\(P(w),P(u-w)\) is at most \(P(u)\). Hence
+\(P*P\le2P\sum_u P(u)\), so convolution is bounded in the norm
+\(\|\mu\|_P=\sup_u|\mu(u)|/P(u)\).
+Equations~\eqref{eq:conductor} and \eqref{eq:poisson} now imply
 \[
  \|\nu_v-\nu\|_P\le C A^2|v|^2\qquad(|v|\le c_1 A^{-1/2}).
 \]
@@ -148,7 +155,7 @@ The exponential series converges in this norm. The common bound
 \eqref{eq:poisson} gives \eqref{eq:ratio} with \(M_u\) analytic and
 uniformly bounded on \(|w|\le c_1\sigma A^{-1/2}\). The singularity at
 zero is removable. Cauchy's estimates on disks of radius one give the
-\(C^B\) bound on \([-W,W]\). For real \(w\) there,
+bound \(\|M_u\|_{C^B([-W,W])}\le C_M\) uniformly in \(u,\sigma\). For real \(w\) there,
 \(\sigma^{-2}A^L W^2=o(1)\) gives strict positivity.
 \end{proof}
 The remaining task is Lemma~\ref{lem:power}. We first construct

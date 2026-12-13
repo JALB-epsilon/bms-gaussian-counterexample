@@ -79,7 +79,7 @@ def manifest(path, expected):
     return len(files)
 
 
-MANUSCRIPT_TAG = "manuscript-2026-12-13"
+MANUSCRIPT_TAG = "manuscript-2026-12-13-r2"
 GITHUB = "https://github.com/JALB-epsilon/non-gaussian-walk-lean/"
 
 

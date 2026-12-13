@@ -14,7 +14,7 @@ $$
 
 The summands have mean zero, variance one and positive mass at zero. For every $n$, their sum is supported on a countable group that $N(0,n)$ gives probability zero. We can choose the law to match the standard Gaussian moments through any prescribed finite order. Multiplication by $\sqrt{\pi/2}$ gives the original sequence $\sqrt n$.
 
-The [introduction](paper/01_Introduction.tex) explains how the atom grid produces returns at high frequencies. Page 4 states Theorem 1 and proves both corollaries. Section 2.2 gives the three estimates. The [proof of Theorem 1](paper/02_Step_law.tex) starts on page 6 in Section 2.3. Equation (2.9) on page 7 gives the individual probabilities.
+The [introduction](paper/01_Introduction.tex) explains how residues modulo powers of five control the high frequencies. In the [PDF](paper/paper.pdf), page 4 states Theorem 1 and proves both corollaries. Section 2.2 gives the three estimates. The [proof of Theorem 1](paper/02_Step_law.tex) starts in Section 2.3 on page 7. Equation (2.9) gives the probability of each atom. The proof of positivity and normalization continues on page 8.
 
 ## Contents
 

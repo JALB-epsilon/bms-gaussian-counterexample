@@ -8,7 +8,7 @@
 
 The same module checks four proof terms by direct conversion. The [native audit](native.txt) inspects all constants in the types of the six expanded probability results from [PlainStatement.lean](../PlainStatement.lean) and [WalkCorollaries.lean](../WalkCorollaries.lean). Those types use only `Init` and `Mathlib` constants. The [inspection transcript](statements.txt) prints the numbered statements, reduction, construction and transitive axiom reports. The [proof map](../docs/ProofMap.md) pairs the mathematical steps with their declarations.
 
-The [dependency transcript](dependencies.txt) records 66 checks for Theorem 1 and five across its corollaries. [TraceTheorem.lean](../docs/TraceTheorem.lean) requires each named result to be a theorem in the selected root’s transitive dependencies. The section numbers are editorial annotations. The [inspection manifest](INSPECTION.sha256) covers both query files and their transcripts.
+The [dependency transcript](dependencies.txt) records 74 checks for Theorem 1 and five across its corollaries. [TraceTheorem.lean](../docs/TraceTheorem.lean) requires each named result to be a theorem in the selected root’s transitive dependencies. The section numbers are editorial annotations. The [inspection manifest](INSPECTION.sha256) covers both query files and their transcripts.
 
 ## Kernel and export checks
 
