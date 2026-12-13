@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build and replay two supplementary checks against the pinned proof."""
+"""Build and replay supplementary checks against the pinned proof."""
 import os
 from pathlib import Path
 import shutil
@@ -8,8 +8,8 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-MODULES = ("FinalTarget", "CheckFinal", "FinalPower")
-REQUIRED = ("pathSpaceTransfer", "semanticCrosscheck", "independent_power", "multiplier_even")
+MODULES = ("FinalTarget", "CheckFinal", "FinalPower", "BaseFive")
+REQUIRED = ("pathSpaceTransfer", "semanticCrosscheck", "independent_power", "multiplier_even", "base_five_iff")
 
 
 def main():
@@ -42,7 +42,7 @@ def main():
             if not axioms <= {"propext", "Quot.sound", "Classical.choice"}:
                 raise SystemExit("Unexpected axioms for " + name)
         subprocess.run(["leanchecker", "-v", *MODULES], check=True, env=env, cwd=ROOT)
-    print("Path-space and harmonic checks passed. Supplementary modules replayed against their imports.")
+    print("Path-space, harmonic and base-five checks passed. Supplementary modules replayed against their imports.")
 
 
 if __name__ == "__main__":

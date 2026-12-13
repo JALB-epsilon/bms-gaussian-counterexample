@@ -15,7 +15,7 @@ The [coverage receipt](coverage.json) records all 3,278 requested theorem names 
 
 The [external replay driver](../tools/prepare_replay.py) excluded 10 compiler-generated runtime helpers from its roots. They are named in [the Lean4Lean log](lean4lean.txt). The native inventory includes these helpers. The theorem export follows public roots and all of their dependencies. The [reproduction instructions](../CHECKS.md) explain the count conventions.
 
-[Supplementary checks](../../transparency/formal/README.md) reassemble the power law and compare both normalizations on one probability space. They run separately from the inventory above.
+[Supplementary checks](../../transparency/formal/README.md) reassemble the power law, compare both normalizations on one probability space and verify the numerical bounds selecting base five. They run separately from the inventory above.
 
 The [main proof](../Counterexample.lean) has no analytic hypotheses. The [harmonic construction](../CircleEvidence.lean) provides the existence theorem used in that proof. The public theorem inventory includes both declarations, the five expanded probability statements in [PlainStatement.lean](../PlainStatement.lean) and [WalkCorollaries.lean](../WalkCorollaries.lean), and the three [direct comparisons](../CompareWalk.lean) with statements elaborated using mathlib alone.
 

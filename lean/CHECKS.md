@@ -62,7 +62,7 @@ Run `python3 lean/tools/test_external.py` from the project root for the Python c
 
 ## Supplementary checks
 
-Run `python3 transparency/formal/check.py` after the native build to check a separate path-space statement and the power law with a common radius. The [supplementary guide](../transparency/formal/README.md) specifies the declarations and the boundary of each test. The [benchmark](../transparency/README.md) also contains deterministic exercises that run without Lean.
+Run `python3 transparency/formal/check.py` after the native build to check a separate path-space statement, the power law with a common radius and the numerical criterion selecting base five. The [supplementary guide](../transparency/formal/README.md) specifies the declarations and the boundary of each test. The [benchmark](../transparency/README.md) also contains deterministic exercises that run without Lean.
 
 ## Recorded result
 

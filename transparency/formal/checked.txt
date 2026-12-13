@@ -3,7 +3,9 @@
 Checked the closed path-space theorem with axioms [propext, Quot.sound, Classical.choice]
 'BridgeAudit.independent_power' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BridgeAudit.multiplier_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaseChoice.base_five_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying BaseFive
 replaying FinalPower
 replaying CheckFinal
 replaying FinalTarget
-Path-space and harmonic checks passed. Supplementary modules replayed against their imports.
+Path-space, harmonic and base-five checks passed. Supplementary modules replayed against their imports.

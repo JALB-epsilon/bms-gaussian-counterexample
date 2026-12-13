@@ -50,8 +50,7 @@ Every finite subset of \(\Lambda\) has a common denominator.
 The whole set has none.
 
 \subsection*{The idea of the proof}
-The key is to find two changes to the law that cancel in every
-mean distance. Write \(\varphi(t)=\E e^{\ii tX_1}\). Independence gives
+Write \(\varphi(t)=\E e^{\ii tX_1}\). Independence gives
 \(\E e^{\ii tS_n}=\varphi(t)^n\), so one function describes the
 sums at all sample sizes. Applying \(\pi|x|=\int_\R(1-\cos(tx))\,dt/t^2\) to \(S_n\)
 and taking expectations gives \cite[Eq.~(2.1)]{BMS}
@@ -65,12 +64,10 @@ we must restore the missing area elsewhere, with each contribution
 weighted by \(1/t^2\). We have to do this for every \(n\) using
 a single choice of \(\varphi\).
 
-For large \(n\), the area we remove near zero decreases as
-a power of \(n\). Wherever \(|\varphi(t)|\le r<1\), the height
-of the curve is at most \(r^n\) in absolute value. This exponential decay is too
-fast to replace the missing area. We therefore need peaks whose heights
-approach one. The denominators of the atoms give us just such
-peaks. At frequency \(2\pi\sigma q\), each atom \(x/\sigma\)
+The area we remove decreases as a power of \(n\). Wherever
+\(|\varphi(t)|\le r<1\), the powers decay exponentially, too fast
+to replace that area. We need peaks whose heights approach one.
+The denominators of the atoms give us such peaks. At frequency \(2\pi\sigma q\), each atom \(x/\sigma\)
 contributes a point \(e^{2\pi\ii qx}\) on the unit circle.
 The weighted average of these points is \(\varphi(2\pi\sigma q)\).
 Multiplying \(q\) by five raises each point to its fifth power.
@@ -149,14 +146,21 @@ Section~\ref{sec:residue} constructs the fractional part of
 numerators drawn from a common law on the \(5\)-adic units,
 the elements with nonzero residue modulo \(5\).
 
-For instance, \(7/25\) assigns to \(q\in\Z_5\) the point
-\(e^{2\pi\ii\,7[q]_{25}/25}\), where \([q]_{25}\) denotes
-reduction modulo \(25\). This map takes addition to multiplication
-on the circle. Every continuous \emph{additive character} of
-\(\Z_5\) arises in this way from one element of \(\Lambda\)
-modulo one \cite[p.~190]{EJL}. Appendix~\ref{sec:adic} derives
-the formulas from finite sums. See also Brillinger
-\cite[\S\S2.1--2.2]{Bril} and Taibleson \cite[Ch.~II, \S6]{Tai}.
+The fraction \(7/25\) defines the additive character
+\(q\mapsto e^{2\pi\ii\,7[q]_{25}/25}\), where \([q]_{25}\) is
+the residue of \(q\) modulo \(25\). This function turns addition
+into multiplication on the circle. Every continuous character of
+\(\Z_5\) arises this way from a unique element of \(\Lambda\)
+modulo one \cite[p.~190]{EJL}.
+
+Powers of any prime \(b\) align fractions in \(\Z[1/b]\).
+The link to number theory is a Ramanujan sum \cite[\S2]{Ram}.
+It shows that a character correction acts on classes differing
+only in the last digit with relative magnitude \(1/(b-1)\).
+A larger \(b\) reduces this effect but brings the nearest
+nontrivial \(b\)-th root of unity closer to \(1\). We use five
+because our bounds \(1/(b-1)\le1/4\) and \(1-\cos(2\pi/b)>1/2\)
+hold together precisely for \(5\le b<6\) (Appendix~\ref{sec:adic}).
 
 \newpage
 Write the radius as \(R=e^{-\lambda}\), so that its \(n\)-th

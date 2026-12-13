@@ -43,6 +43,25 @@ $$
 
 Subtract the sum over the 5 multiples of 5 from the sum over all 25 residues. The result is $1$ for $y=25$, $-1/4$ for $y=5$ and $0$ for $y=1$. Section 6 uses exactly these three multipliers.
 
+## The choice of five
+
+Any prime base $b$ produces returns for atoms in a scaled copy of $\mathbb Z[1/b]$. The proof uses two more facts. In the character calculation, a last-digit mismatch changes the intended multiplier $1$ to $-1/(b-1)$. The bound $1/(b-1)\le 1/4$ leaves three quarters of the available margin in Section 6. This requires $b\ge 5$. The first term in the rate has real part at least $1-\cos(2\pi/b)$. Section 9 keeps half that lower bound after the correction and needs the result to exceed $1/4$. Since $\cos(\pi/3)=1/2$, this requires $b<6$. The only choice satisfying both bounds is five.
+
+[Appendix A](11_Appendix_5_adic_integers.tex) derives the bounds. [BaseFive.lean](../transparency/formal/BaseFive.lean) checks their equivalence to $b=5$. The [other-primes note](../transparency/Other_bases.md) explains how to use a different rate bound and frequency window. In that argument powers of 8 or 9 can be used for the dyadic or triadic grids. This is an analytical extension beyond the Lean proof.
+
+## The arithmetic in the Fourier sums
+
+The average over the invertible residues modulo $5^s$ is the classical [Ramanujan sum](https://ramanujan.sirinudi.org/Volumes/published/ram21.pdf#page=2) $c_{5^s}(y)$ divided by $4\cdot5^{s-1}$. Equation (A.1) follows by subtracting the multiples of five from the full cyclic sum.
+
+There is also a direct zeta identity. [Section 5](05_Harmonic_equations.tex) sums inverse-square weights over both signs of the integers left after removing multiples of five. The [defining Dirichlet series](https://dlmf.nist.gov/25.2.E1) and the [value at two](https://dlmf.nist.gov/25.6.E1) give
+
+$$
+W_* = \sum_{\substack{m\in\mathbb Z\\5\nmid m}}\frac{1}{m^2}
+=2(1-5^{-2})\zeta(2)=\frac{8\pi^2}{25}.
+$$
+
+Here $\zeta(2)$ fixes a normalization. The Mellin calculation in (5.1) concerns a periodic function of logarithmic time. Its nonconstant coefficients vanish by the choice of the rates in Section 8. This cancellation involves a weighted exponential sum with deliberately chosen phases. The Riemann hypothesis concerns the [nontrivial zeros](https://dlmf.nist.gov/25.10#i) of $\zeta(s)$. The construction neither assumes nor determines their location.
+
 ## The cancellation
 
 The formula for $\mathbb E|S_n|$ in (1.2) integrates the $n$th power of the characteristic function against an inverse-square weight after subtracting its real part from one. Only frequencies near modulus one can keep contributing appreciably to the powers at large $n$. The Gaussian has one such region, near zero. The atomic law has infinitely many more.

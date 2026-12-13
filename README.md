@@ -39,4 +39,6 @@ python3 transparency/formal/check.py
 
 The first command builds the pinned Lean sources and checks them in a fresh kernel. The second prints the [theorems and transitive axioms](lean/verification/statements.txt). The last two check the research records and supplementary mathematical statements. The [verification guide](lean/CHECKS.md) describes the scope of the checks, including Lean4Lean, Nanoda, con-ron and con-leche.
 
+The [reading notes](paper/Reading_notes.md) explain the choice of five and the Ramanujan sum. A separate [mathematical note](transparency/Other_bases.md) treats other primes. The Lean theorem fixes the atom grid at base five.
+
 The [original question](https://doi.org/10.1137/1140027) concerns arbitrary laws. The example is purely atomic.

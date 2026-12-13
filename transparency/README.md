@@ -13,7 +13,8 @@ Start with [Development](Development.md) for the mathematical decisions and [App
 | [Ledger](archive/ledger.tsv) | All 249 numbered entries and four diagnostic entries of the recorded ledger, grouped by mathematical approach. Each row has an editorial description, source fingerprint and available workstream matches. |
 | [Workstreams](archive/workstreams.tsv) | 1,031 recorded directories. The table includes topic keys, explicit prefix labels, file counts and 1,000 sample fingerprints. |
 | [Provenance](archive/README.md) | Identification rules and limits of attribution. The model credits are the author’s account. Directory labels alone do not establish who solved a problem. |
-| [Supplementary formal checks](formal/README.md) | A separate probability statement on paths and an independent assembly of the power law from proved components. |
+| [Other prime grids](Other_bases.md) | Mathematical extension and [finite checks](check_bases.py). The main Lean proof fixes base five. |
+| [Supplementary formal checks](formal/README.md) | A separate statement on paths, an independent assembly of the power law and the numerical choice of base five. |
 | [Verification results](../lean/verification/RESULTS.md) | Source inventory, assumptions, exported theorem coverage, kernel replays and scope. |
 
 The archive is a retrospective index of the available work. It includes unsuccessful approaches and corrections. It contains mathematical summaries and public evidence. It cannot recover every agent invocation, the exact model for every entry or a controlled performance comparison. The checks below run without access to the underlying private research directories.
@@ -31,6 +32,7 @@ The first command checks the inventory, ledger links, task references, source ma
 
 ```sh
 python3 verify.py --cache --fresh
+python3 transparency/check_bases.py
 python3 transparency/formal/check.py
 ```
 
