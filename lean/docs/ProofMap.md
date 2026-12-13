@@ -127,17 +127,21 @@ The module [MathlibWalkStatement](../MathlibWalkStatement.lean) imports only mat
 
 [ReadTheorem.lean](ReadTheorem.lean) prints the statements, proof terms for the main implications, and transitive axiom reports. Compare the [recorded output](../verification/statements.txt) with the [reproduction instructions](../CHECKS.md).
 
-## Further claims in the introduction
+## Arithmetic in the introduction and Appendix A
 
 | Claim | Supplementary theorem |
 |---|---|
 | The two experiments give mutually singular sum laws at every time, with the same first absolute moment | [`theorem1_sum_laws`](../../transparency/formal/SumLaws.lean) |
 | The characteristic function has a negative leading correction near zero for the same law as Theorem 1 | [`CentralWalk.walk_asymptotics`](../../transparency/formal/CentralWalk.lean) |
 | The central loss has order $n^{-J-1/2}$ at a fixed scale, with the sign and coefficient in Section 3 | [`CentralLimit.central_asymptotics`](../../transparency/formal/CentralLimit.lean) |
+| A pair of nonzero digits covers every target from base three onward. The parent and its two children also need at least three digits | [`BaseChoice.two_jump_digits`, `two_jump_coverage` and `three_continuations`](../../transparency/formal/BaseFive.lean) |
+| Powers of an integer base clear the corresponding denominators. Grouping digits leaves the real fractions unchanged | [`BaseChoice.phase_alignment` and `grouped_fractions`](../../transparency/formal/BaseFive.lean) |
+| A mismatch at the last digit contributes $-1/(b-1)$. Its absolute value is strictly less than one exactly when $b\ge3$ | [`BaseChoice.digit_sum`, `last_digit` and `mismatch_contracts`](../../transparency/formal/BaseFive.lean) |
+| Omitting multiples of $b$ from the signed inverse-square sum gives $2(1-b^{-2})\zeta(2)$, including for a composite block base | [`ZetaWeight.signed_weight`](../../transparency/formal/ZetaWeight.lean) |
 | The two numerical inequalities in Appendix A hold together precisely at base five | [`BaseChoice.base_five_iff`](../../transparency/formal/BaseFive.lean) |
 
 The [supplementary driver](../../transparency/formal/check.py) builds and replays these results against the pinned project.
 
 ## The weight of the first grid
 
-[Section 5](../../paper/05_Harmonic_equations.tex) starts with the signed inverse-square sum over integers prime to five. [SiteWeights.lean](../SiteWeights.lean) defines `SectionFive.Scale.Wstar`. [SiteRatios.lean](../SiteRatios.lean) chooses the grid so that `S.W 0 = Wstar / 2`. The [supplementary evaluation](../../transparency/formal/ZetaWeight.lean) gives $W_*=8\pi^2/25$ and $W_0=4\pi^2/25$. In [Section 3.2](../../paper/03_Central_and_side_intervals.tex), [SideWeights.lean](../SideWeights.lean) uses the same Basel identity to bound the side terms by $4/27$.
+[Section 5](../../paper/05_Harmonic_equations.tex) starts with the signed inverse-square sum over integers prime to five. [SiteWeights.lean](../SiteWeights.lean) defines `SectionFive.Scale.Wstar`. [SiteRatios.lean](../SiteRatios.lean) chooses the grid so that `S.W 0 = Wstar / 2`. The [supplementary evaluation](../../transparency/formal/ZetaWeight.lean) proves `Wstar_eq_zeta_two`, `Wstar_eq_pi_sq` and `W_zero_eq_pi_sq`. These give $W_*=8\pi^2/25$ and $W_0=4\pi^2/25$. In [Section 3.2](../../paper/03_Central_and_side_intervals.tex), [SideWeights.lean](../SideWeights.lean) uses the same Basel identity to bound the side terms by $4/27$.

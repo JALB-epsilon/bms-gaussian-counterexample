@@ -35,3 +35,7 @@ python3 transparency/formal/check.py --fresh
 The first command builds the pinned sources, checks the public types and transitive axioms, and replays the imported environment in a fresh Lean kernel. Omit `--cache` when the dependencies are already available. The second command prints the [statements and axiom reports](verification/statements.txt). The third checks the [dependencies used in the proof](verification/dependencies.txt). The fourth checks the [supplementary proofs](../transparency/formal/README.md), including the two sum laws and the value of the first grid weight.
 
 [CHECKS.md](CHECKS.md) gives the pinned versions and instructions for Lean4Lean, Nanoda, con-ron and con-leche. [THIRD_PARTY.md](THIRD_PARTY.md) records the source and license of the finite-dimensional fixed-point argument.
+
+## Reusing the proof
+
+The original Lean and Python sources are available under [Apache-2.0](../LICENSE). The five adapted Brouwer modules retain [their MIT notices](THIRD_PARTY.md). See the [scope of the software license](../README.md#license).

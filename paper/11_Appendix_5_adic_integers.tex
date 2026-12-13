@@ -38,21 +38,36 @@ Applying \eqref{eq:unit-average} to \(y-7\) gives multiplier
 and zero outside \(2\bmod5\). The five multipliers sum to zero.
 
 \subsection*{The choice of base}
-For any prime \(b\) the same subtraction gives
-\((b\one_{b^s\mid y}-\one_{b^{s-1}\mid y})/(b-1)\).
-When only the last digit fails to match, this is \(-1/(b-1)\).
-In Section~\ref{sec:prescribe} we keep its magnitude at most
-\(1/4\) to retain at least three quarters of the available
-imaginary displacement. This requires \(b\ge5\).
+The phase alignment of Figure~\ref{fig:returns} works in any
+integer base \(b\ge2\), since \(b^g(m/b^r)\in\Z\) for \(m\in\Z\)
+and integers \(g\ge r\ge0\). Two steps require \(b\ge3\).
+Consider two jump numerators, both nonzero modulo \(b\).
+For their sum to be \(a\bmod b\), the first numerator must
+avoid \(0\) and \(a\) modulo \(b\). This leaves \(b-1\)
+choices if \(a=0\) and \(b-2\) otherwise
+(Section~\ref{sec:residue}). In base two the sum is always even.
+Section~\ref{sec:harmonics} also needs three distinct next
+digits, one for the parent and one for each child.
 
-A larger base reduces this effect but brings the nearest
-nontrivial \(b\)-th root of unity closer to \(1\). The first
-term of \eqref{eq:Z} bounds \(\Re{Z(y)}\) below for \(y\in E\) by
-\(1-\cos(2\pi/b)\). In Section~\ref{sec:continuous} we retain
-half that lower bound after correcting the rates and require
-the result to exceed \(1/4\). Since \(\cos(\pi/3)=1/2\),
-this gives \(b<6\). This explains the choice of five for these estimates.
-The alignment of the atoms itself works in every prime base.
+Two estimates select five. For a prime \(b\), the subtraction
+in \eqref{eq:unit-average} gives \(-1/(b-1)\) when only the
+last digit differs. Its magnitude is one in base two and
+\(1/2\) in base three. To retain three quarters of the imaginary
+displacement in Section~\ref{sec:prescribe}, we require
+\(1/(b-1)\le1/4\), hence \(b\ge5\).
+As \(b\) increases, the nearest nontrivial \(b\)-th root of
+unity approaches \(1\). For \(y\in E\) the first term of
+\eqref{eq:Z} gives \(\Re{Z(y)}\ge1-\cos(2\pi/b)\).
+Section~\ref{sec:continuous} requires half this bound to
+exceed \(1/4\), hence \(b<6\).
+
+Grouping digits preserves the fractions. For example,
+\(\Z[1/8]=\Z[1/2]\) and \(\Z[1/9]=\Z[1/3]\).
+A block of three binary digits admits the even numerator
+\(2\) because \(8\nmid2\). A
+\href{https://github.com/JALB-epsilon/bms-gaussian-counterexample/blob/manuscript-2026-12-13-r5/transparency/Other_bases.md}{companion note}
+adapts the rate bound and frequency cutoffs to other primes.
+The Lean construction uses five.
 
 \subsection*{Characters and depth}
 Taibleson \cite[Ch.~II, \S6]{Tai} develops Fourier analysis on

@@ -1,8 +1,8 @@
 # The same absolute sums on other prime grids
 
-This companion note gives a mathematical extension of the [base-five argument](../paper/paper.pdf). The [Lean proof](../lean/Counterexample.lean) uses five. The separate [numerical check](formal/BaseFive.lean) singles out five for two particular inequalities. Here we change one estimate and the frequency cutoffs. The extension has not been formalized.
+This companion note adapts the [base-five argument](../paper/paper.pdf) to a fixed prime $q$. The [formal construction](../lean/Counterexample.lean) uses five. Lean checks the [digit counts, character sums and grouping identity](formal/BaseFive.lean) below and the [inverse-square weight](formal/ZetaWeight.lean) for general bases. The extension of the analytic estimates to other primes is a paper argument.
 
-Run `python3 transparency/check_bases.py` from the repository root for exact finite checks of the diagram, the two-jump count and the character formula in eight bases. The script also checks examples of the modified cutoff bounds.
+Run `python3 transparency/check_bases.py` from the repository root to check the diagram, exact pair counts and finite character sums in bases 2, 3, 5, 7, 8, 9, 11, 13, 17 and 23. The script checks the modified frequency cutoffs in the eight bases at least five.
 
 ## Statement
 
@@ -56,10 +56,20 @@ In [Section 6](../paper/06_Values_on_the_units.tex) two different depths give ze
 The grid and site construction of [Section 5](../paper/05_Harmonic_equations.tex) uses two increments whose multipliers of the parent period are 1 and 2 modulo the base, before any common sign change. Neither needs a multiplicative inverse. The counting of additive relations is over the integers since the sizes exclude wraparound. Distinct signed frequencies stay distinct modulo $b^{H_\ell-1}$ by the same size comparison, also for even $b$. The scale bounds used there follow from
 
 $$
-N^{2000}\le b^{d_*}<b N^{2000},\qquad b^{-e}\le N^{-20}.
+N^{2000}\le b^{d_*}<b N^{2000},\qquad b^{-e_*}\le N^{-20}.
 $$
 
 In particular $L_\ell\ge8000\log N-\log 2$, $L_\ell=O_b(N^{1.02}\log N)$ and $pD_2=o_b(1)$. For $\ell\ge3$, the depth increases by $2d_*$ per level and $2p d_*\le .01\log 2$ for large $N$. Thus $\rho^{1-D_\ell}\ll_b n_\ell^{.01}$. For fixed $b$, separation in the first three grids follows from $|(b^{-x})'|\ge(\log b)/b$ on $[0,1]$.
+
+The normalization in [Section 5](../paper/05_Harmonic_equations.tex) also changes with the base. The signed sum omits the multiples of $b$. Reindexing these multiples by $m=bj$ gives
+
+$$
+W_*=\sum_{m\in\mathbb Z,\ b\nmid m}m^{-2}
+    =2(1-b^{-2})\zeta(2),\qquad
+W_0=W_*/2 .
+$$
+
+Use this $W_0$ to choose $U$ at the first level. The ratio $W_\ell/W_{\ell+1}$ is independent of $U$, and $2W_0\cos(a v_0)=-W_*$ still cancels the constant contribution of the unmodified integers. The formula for $W_*$ holds for composite $b$ as well, since the restriction only removes multiples of the whole block base. See `ZetaWeight.signed_weight` in [the Lean calculation](formal/ZetaWeight.lean).
 
 The lower edge of the frequency window must move. Section 5 gives site magnitudes $M b^{-x}(1+O_b(N^{-300}))$ with $0\le x<1$. They can fall below $M/6$ for $b\ge7$. In Sections 6 and 8 replace every lower or exceptional threshold $M/10$ by $M/(2b)$ at the corresponding level. Keep the upper cutoff and use the difference
 
@@ -71,7 +81,7 @@ $$
 
 At $b=5$ these are the original indices. The multiplier vanishes below $M/(2b)$ and equals one from $5M/(6b)$ to $3M/2$, hence fixes every site for large $N$. The two bounds $(j+i)/(j-i)$ on the kernel norms tend to 7 and 4. Their sum is below 20, uniformly in the level. Averaging translations by $j b^{D-1}$ for $0\le j<b$ projects onto frequencies divisible by $b$ by a finite geometric sum. Subtracting this average keeps exactly the frequencies $b\nmid m$.
 
-In the early products the leading nonzero site digit has size at least $(1-o(1))M/b$ before multiplication by its power of $b$. All lower terms cost $O_b(M b^{-e})$ after division by that power. This gives the new lower cutoff. On the first three levels the separation $\gg_b M/N$ of distinct signed digits dominates the same error. The fourth moment and clipping argument on later levels uses only orthogonality on the full cyclic group. The density obtained by adding the three positive products and the uniformly summable corrections is still at least $1/4$.
+In the early products the leading nonzero site digit has size at least $(1-o(1))M/b$ before multiplication by its power of $b$. All lower terms cost $O_b(M b^{-e_*})$ after division by that power. This gives the new lower cutoff. On the first three levels the separation $\gg_b M/N$ of distinct signed digits dominates the same error. The fourth moment and clipping argument at later levels uses only orthogonality on the full cyclic group. The density obtained by adding the three positive products and the uniformly summable corrections is still at least $1/4$.
 
 For a last class of spacing $P=b^{H_\ell-1}$, the weight of the other representatives is $O(P^{-2})$, since the chosen site has size $o(P)$. The tail from $|m|\ge M_{\ell+1}/(2b)$ is $O_b(1/(P M_{\ell+1}))$ by summing inverse squares in that progression. Thus [Section 7](../paper/07_Fourier_estimates.tex) retains both the ordinary and exceptional bounds, including the exponential absorption. In [Section 8](../paper/08_Integer_harmonics.tex) the unchanged integers have total weight $W_*+O_b(M_0^{-1})$. The changes cost only fixed constants in the discrete fixed point and the sampling and contraction bounds of [Section 9](../paper/09_Interval_weights.tex).
 

@@ -1,38 +1,40 @@
 % !TeX root = paper.tex
 \section*{Formal verification and reproducibility}\label{sec:verification}
-The GitHub repository \href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/tree/manuscript-2026-12-13-r4}{\texttt{JALB-epsilon/non-gaussian-walk-lean}} contains the
-\href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/tree/manuscript-2026-12-13-r4/paper}{\LaTeX{} sources},
-\href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/tree/manuscript-2026-12-13-r4/lean}{Lean proof} and
-\href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/tree/manuscript-2026-12-13-r4/transparency}{research record} at tag
-\href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/tree/manuscript-2026-12-13-r4}{\texttt{manuscript-2026-12-13-r4}}.
-In Lean, \href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/manuscript-2026-12-13-r4/lean/Counterexample.lean}{\texttt{theorem1}} proves Theorem~\ref{thm:law} using
-\href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/manuscript-2026-12-13-r4/lean/CircleEvidence.lean}{\texttt{harmonic\_construction}} for the returns.
-\href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/manuscript-2026-12-13-r4/lean/PlainStatement.lean}{\texttt{corollary1}} proves Corollary~\ref{cor:sqrt} and
-\href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/manuscript-2026-12-13-r4/lean/PlainStatement.lean}{\texttt{corollary2}} proves Corollary~\ref{cor:sharp}.
+The repository \href{https://github.com/JALB-epsilon/bms-gaussian-counterexample/tree/manuscript-2026-12-13-r5}{\texttt{JALB-epsilon/bms-gaussian-counterexample}} contains the
+\href{https://github.com/JALB-epsilon/bms-gaussian-counterexample/tree/manuscript-2026-12-13-r5/paper}{\LaTeX{} sources},
+\href{https://github.com/JALB-epsilon/bms-gaussian-counterexample/tree/manuscript-2026-12-13-r5/lean}{Lean proof} and
+\href{https://github.com/JALB-epsilon/bms-gaussian-counterexample/tree/manuscript-2026-12-13-r5/transparency}{research record} at tag
+\href{https://github.com/JALB-epsilon/bms-gaussian-counterexample/tree/manuscript-2026-12-13-r5}{\texttt{manuscript-2026-12-13-r5}}.
+In Lean, \href{https://github.com/JALB-epsilon/bms-gaussian-counterexample/blob/manuscript-2026-12-13-r5/lean/Counterexample.lean}{\texttt{theorem1}} proves Theorem~\ref{thm:law} using
+\href{https://github.com/JALB-epsilon/bms-gaussian-counterexample/blob/manuscript-2026-12-13-r5/lean/CircleEvidence.lean}{\texttt{harmonic\_construction}} for the returns.
+\href{https://github.com/JALB-epsilon/bms-gaussian-counterexample/blob/manuscript-2026-12-13-r5/lean/PlainStatement.lean}{\texttt{corollary1}} proves Corollary~\ref{cor:sqrt} and
+\href{https://github.com/JALB-epsilon/bms-gaussian-counterexample/blob/manuscript-2026-12-13-r5/lean/PlainStatement.lean}{\texttt{corollary2}} proves Corollary~\ref{cor:sharp}.
 The proof
-\href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/manuscript-2026-12-13-r4/lean/CompareWalk.lean}{\texttt{check\_theorem1\_iff}} identifies the \href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/manuscript-2026-12-13-r4/lean/Theorem1.lean}{compact} and
-\href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/manuscript-2026-12-13-r4/lean/MathlibWalkStatement.lean}{expanded statements} with the same law and scale.
+\href{https://github.com/JALB-epsilon/bms-gaussian-counterexample/blob/manuscript-2026-12-13-r5/lean/CompareWalk.lean}{\texttt{check\_theorem1\_iff}} identifies the \href{https://github.com/JALB-epsilon/bms-gaussian-counterexample/blob/manuscript-2026-12-13-r5/lean/Theorem1.lean}{compact} and
+\href{https://github.com/JALB-epsilon/bms-gaussian-counterexample/blob/manuscript-2026-12-13-r5/lean/MathlibWalkStatement.lean}{expanded statements} with the same law and scale.
 
-In the \href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/manuscript-2026-12-13-r4/transparency/formal/DirectAnswer.lean}{original formulation},
-Lean constructs an infinite sequence of independent copies of
-one asymmetric random variable. It checks integrability and
-the identity in Corollary~\ref{cor:sqrt} for every prefix, then
-derives the negation of the proposed Gaussian characterization.
+In the \href{https://github.com/JALB-epsilon/bms-gaussian-counterexample/blob/manuscript-2026-12-13-r5/transparency/formal/DirectAnswer.lean}{original formulation},
+Lean gives one infinite iid sequence with an asymmetric,
+non-Gaussian law. Its partial sums are integrable and satisfy
+\(\E|S_n|=\sqrt n\) for every \(n\ge1\).
 
-The \href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/manuscript-2026-12-13-r4/lean/docs/ProofMap.md}{proof map}
-pairs Sections~\ref{sec:law}--\ref{sec:coeff} with Lean and notes differences in estimates.
-An \href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/manuscript-2026-12-13-r4/transparency/formal/NumberedLemmas.lean}{index of all eight lemmas}
-lists the corresponding Lean declarations. A
-\href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/manuscript-2026-12-13-r4/lean/docs/TraceTheorem.lean}{dependency check}
-traces key steps in the main proof.
-The \href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/manuscript-2026-12-13-r4/lean/CHECKS.md}{verification guide}
+The \href{https://github.com/JALB-epsilon/bms-gaussian-counterexample/blob/manuscript-2026-12-13-r5/lean/docs/ProofMap.md}{proof map}
+matches Sections~\ref{sec:law}--\ref{sec:coeff} to Lean. An \href{https://github.com/JALB-epsilon/bms-gaussian-counterexample/blob/manuscript-2026-12-13-r5/transparency/formal/NumberedLemmas.lean}{index of all eight lemmas}
+lists their declarations. A
+\href{https://github.com/JALB-epsilon/bms-gaussian-counterexample/blob/manuscript-2026-12-13-r5/lean/docs/TraceTheorem.lean}{dependency check}
+traces the proof.
+The \href{https://github.com/JALB-epsilon/bms-gaussian-counterexample/blob/manuscript-2026-12-13-r5/lean/CHECKS.md}{verification guide}
 gives the replay commands for Lean~4.29.0-rc3 and mathlib \texttt{e8ea1af}.
-The \href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/manuscript-2026-12-13-r4/lean/verification/statements.txt}{axiom reports}
+The \href{https://github.com/JALB-epsilon/bms-gaussian-counterexample/blob/manuscript-2026-12-13-r5/lean/verification/statements.txt}{axiom reports}
 list only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
-\href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/tree/manuscript-2026-12-13-r4/transparency/formal}{Supplementary proofs}
+\href{https://github.com/JALB-epsilon/bms-gaussian-counterexample/tree/manuscript-2026-12-13-r5/transparency/formal}{Supplementary proofs}
 cover the full range of finite moments and mutual singularity.
-The \href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/manuscript-2026-12-13-r4/transparency/formal/checked.txt}{joint replay}
-also checks the uniform expansion in Lemma~\ref{lem:central},
+The \href{https://github.com/JALB-epsilon/bms-gaussian-counterexample/blob/manuscript-2026-12-13-r5/transparency/formal/checked.txt}{joint replay}
+checks the uniform expansion in Lemma~\ref{lem:central},
 the estimate for all \(5\)-adic units in Lemma~\ref{lem:partial}
 and the common choice of sites in Lemmas~\ref{lem:integer},
 \ref{lem:linear} and~\ref{lem:nonlinear}.
+Lean also checks the
+\href{https://github.com/JALB-epsilon/bms-gaussian-counterexample/blob/manuscript-2026-12-13-r5/transparency/formal/BaseFive.lean}{digit calculations}
+and the \href{https://github.com/JALB-epsilon/bms-gaussian-counterexample/blob/manuscript-2026-12-13-r5/transparency/formal/ZetaWeight.lean}{inverse-square sum}
+for general bases.

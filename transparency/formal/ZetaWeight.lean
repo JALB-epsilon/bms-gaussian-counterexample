@@ -5,9 +5,9 @@ import Mathlib.NumberTheory.ZetaValues
 /-!
 # The inverse-square normalization in Section 5
 
-The signed sites omit multiples of five. Pairing opposite integers gives
-a factor of two. Reindexing the omitted terms by m ↦ 5m gives the factor
-5⁻². The resulting sum fixes the weight of the first grid.
+The signed sites omit multiples of the base b. Pairing opposite integers gives
+a factor of two. Reindexing the omitted terms by m ↦ bm gives the factor
+b⁻². The base-five value fixes the weight of the first grid.
 -/
 
 open AtomicMellin (Sites)
@@ -29,33 +29,40 @@ private lemma signed_sum :
   simpa [weight, two_smul, two_mul] using
     tsum_int_eq_zero_add_two_mul_tsum_pnat he summable_weight
 
-private lemma multiples_sum :
-    (∑' m : {m : ℤ // 5 ∣ m}, weight m.val) =
-      (1 / (5 : ℝ)^2) * ∑' m : ℤ, weight m := by
-  let e : ℤ ≃ {m : ℤ // 5 ∣ m} := Equiv.ofBijective
-    (fun k => ⟨5*k, dvd_mul_right _ _⟩) (by
+private lemma multiples_sum {b : ℤ} (hb : b ≠ 0) :
+    (∑' m : {m : ℤ // b ∣ m}, weight m.val) =
+      (1 / (b : ℝ)^2) * ∑' m : ℤ, weight m := by
+  let e : ℤ ≃ {m : ℤ // b ∣ m} := Equiv.ofBijective
+    (fun k => ⟨b*k, dvd_mul_right _ _⟩) (by
       constructor
       · intro k l h
-        exact mul_left_cancel₀ (by norm_num : (5 : ℤ) ≠ 0) (congrArg Subtype.val h)
+        exact mul_left_cancel₀ hb (congrArg Subtype.val h)
       · rintro ⟨m,k,hk⟩
         exact ⟨k,Subtype.ext hk.symm⟩)
   rw [← e.tsum_eq (fun m => weight m.val), ← tsum_mul_left]
   apply tsum_congr
   intro k
-  change weight (5*k) = _
+  change weight (b*k) = _
   simp [weight, mul_pow]
-  exact mul_comm _ _
+  ring
+
+/-- Omit all multiples of the block base, including when the base is composite. -/
+theorem signed_weight {b : ℤ} (hb : b ≠ 0) :
+    (∑' m : Sites b, 1 / (m.val : ℝ)^2) =
+      2 * (1 - 1 / (b : ℝ)^2) * ∑' n : ℕ+, 1 / (n : ℝ)^2 := by
+  have hs := summable_weight.tsum_subtype_add_tsum_subtype_compl {m : ℤ | b ∣ m}
+  change (∑' m : {m : ℤ // b ∣ m}, weight m.val) +
+    (∑' m : Sites b, weight m.val) = ∑' m : ℤ, weight m at hs
+  rw [multiples_sum hb, signed_sum] at hs
+  change (∑' m : Sites b, weight m.val) = _
+  rw [eq_sub_of_add_eq' hs]
+  ring
 
 /-- Removing the multiples of five from both signs of the zeta series. -/
 theorem Wstar_eq_zeta_two :
     Wstar = 2 * (1 - (5 : ℝ)^(-2 : ℤ)) * ∑' n : ℕ+, 1 / (n : ℝ)^2 := by
-  have hs := summable_weight.tsum_subtype_add_tsum_subtype_compl {m : ℤ | 5 ∣ m}
-  change (∑' m : {m : ℤ // 5 ∣ m}, weight m.val) +
-    (∑' m : Sites 5, weight m.val) = ∑' m : ℤ, weight m at hs
-  rw [multiples_sum, signed_sum] at hs
-  change (∑' m : Sites 5, weight m.val) = _
-  norm_num at hs ⊢
-  linarith
+  unfold Wstar
+  simpa [zpow_neg, one_div] using signed_weight (b := 5) (by norm_num)
 
 /-- The project normalization evaluated by the Basel identity. -/
 theorem Wstar_eq_pi_sq : Wstar = 8 * π^2 / 25 := by
@@ -71,6 +78,7 @@ theorem W_zero_eq_pi_sq (S : Scale) : S.W 0 = 4 * π^2 / 25 := by
   rw [S.W_zero, Wstar_eq_pi_sq]
   ring
 
+#print axioms signed_weight
 #print axioms Wstar_eq_zeta_two
 #print axioms Wstar_eq_pi_sq
 #print axioms W_zero_eq_pi_sq

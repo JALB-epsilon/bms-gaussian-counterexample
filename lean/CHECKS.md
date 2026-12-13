@@ -68,7 +68,7 @@ Run `python3 transparency/formal/check.py` after the native build to check the e
 
 The [direct formulation](../transparency/formal/DirectAnswer.lean) excludes all Gaussian laws in the square-root normalization, including point masses. The [common-estimate proof](../transparency/formal/CommonLayout.lean) checks the parameters of the integer and continuous equations together.
 
-For a clean replay of the entire dependency graph, including the [eight numbered lemmas](../transparency/formal/NumberedLemmas.lean), run `python3 transparency/formal/check.py --fresh`. It checks 41 transitive axiom reports and loads the core audit and all supplementary modules into a single replay root. The command `python3 transparency/run.py` checks file hashes, the paper links, and the order and labels of the numbered results against the release records.
+For a clean replay of the entire dependency graph, including the [eight numbered lemmas](../transparency/formal/NumberedLemmas.lean), run `python3 transparency/formal/check.py --fresh`. It checks 50 transitive axiom reports and loads the core audit and all supplementary modules into a single replay root. The command `python3 transparency/run.py` checks file hashes, the paper links, and the order and labels of the numbered results against the release records.
 
 ## Recorded result
 

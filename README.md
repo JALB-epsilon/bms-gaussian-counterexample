@@ -14,7 +14,7 @@ $$
 
 The summands have mean zero, variance one and positive mass at zero. For every $n$, their sum is supported on a countable group that $N(0,n)$ gives probability zero. We can choose the law to match the standard Gaussian moments through any prescribed finite order. Multiplication by $\sqrt{\pi/2}$ gives the original sequence $\sqrt n$.
 
-The [introduction](paper/01_Introduction.tex) explains how residues modulo powers of five control the high frequencies. In the [PDF](paper/paper.pdf), page 4 states Theorem 1 and proves both corollaries. Section 2.2 gives the three estimates. The [proof of Theorem 1](paper/02_Step_law.tex) starts in Section 2.3 on page 7. Equation (2.9) gives the probability of each atom. The proof of positivity and normalization continues on page 8.
+The [introduction](paper/01_Introduction.tex) explains how residues modulo powers of five control the high frequencies. In the [PDF](paper/paper.pdf), page 4 states Theorem 1 and proves both corollaries. Section 2.2 gives the three estimates. The [proof of Theorem 1](paper/02_Step_law.tex) starts in Section 2.3 on page 7. On page 8, equation (2.9) gives the probability of each atom. The rest of the proof verifies positivity and normalization.
 
 ## Contents
 
@@ -46,6 +46,14 @@ python3 transparency/formal/check.py --fresh
 
 The first command builds the pinned Lean sources and checks them in a fresh kernel. The second prints the [theorems and transitive axioms](lean/verification/statements.txt). The third traces selected dependencies of the theorem and its corollaries. The last two check the research records and supplementary mathematical statements. The [verification guide](lean/CHECKS.md) describes the scope of the checks, including Lean4Lean, Nanoda, con-ron and con-leche.
 
-The [reading notes](paper/Reading_notes.md) explain the choice of five and the Ramanujan sum. A separate [mathematical note](transparency/Other_bases.md) treats other primes. The Lean theorem fixes the atom grid at base five.
+The [reading notes](paper/Reading_notes.md) explain how the choice of five enters the proof. [BaseFive.lean](transparency/formal/BaseFive.lean) proves the digit counts, the character formula and the two inequalities that select five. The full Lean counterexample uses base five. A separate [mathematical note](transparency/Other_bases.md) treats other primes.
 
 The [original question](https://doi.org/10.1137/1140027) concerns arbitrary laws. The example is purely atomic.
+
+## License
+
+The original Lean and Python source files in this repository are licensed under the [Apache License, Version 2.0](LICENSE). You may reuse and adapt the proof and the verification tools under those terms.
+
+The five modules adapted from harfe’s Brouwer formalization retain their [MIT license and copyright notice](lean/THIRD_PARTY.md). Each of those files includes the notice.
+
+The software license excludes the paper, its LaTeX sources, the research notes and the archival material.

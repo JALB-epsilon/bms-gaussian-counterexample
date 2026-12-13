@@ -45,9 +45,13 @@ Subtract the sum over the 5 multiples of 5 from the sum over all 25 residues. Th
 
 ## The choice of five
 
-Any prime base $b$ produces returns for atoms in a scaled copy of $\mathbb Z[1/b]$. The proof uses two more facts. In the character calculation, a last-digit mismatch changes the intended multiplier $1$ to $-1/(b-1)$. The bound $1/(b-1)\le 1/4$ leaves three quarters of the available margin in Section 6. This requires $b\ge 5$. The first term in the rate has real part at least $1-\cos(2\pi/b)$. Section 9 keeps half that lower bound after the correction and needs the result to exceed $1/4$. Since $\cos(\pi/3)=1/2$, this requires $b<6$. The only choice satisfying both bounds is five.
+If a fraction is $m/b^r$, multiplication by $b^g$ makes it integral as soon as $g\ge r$. That explains the alignment of the phases. Two further steps use the digits themselves.
 
-[Appendix A](11_Appendix_5_adic_integers.tex) derives the bounds. [BaseFive.lean](../transparency/formal/BaseFive.lean) checks their equivalence to $b=5$. The [other-primes note](../transparency/Other_bases.md) explains how to use a different rate bound and frequency window. In that argument powers of 8 or 9 can be used for the dyadic or triadic grids. This is an analytical extension beyond the Lean proof.
+For a sum of two nonzero residues to equal $a$ modulo $b$, its first summand can be anything except $0$ and $a$. There are $b-1$ choices if $a=0$ and $b-2$ otherwise. In binary the only possible pair is $1+1$, which misses the odd class. In Section 5 the parent and its two children also require three different next digits. Both conditions hold as soon as $b\ge3$.
+
+For a prime base the uniform average at a last-digit mismatch is $-1/(b-1)$. The magnitude is $1$ at two and $1/2$ at three. Keeping it at most $1/4$ leaves three quarters of the imaginary displacement available in Section 6. This requires $b\ge5$. As $b$ grows, the nearest nontrivial root of unity moves closer to $1$. Section 9 requires $(1-\cos(2\pi/b))/2>1/4$, hence $b<6$. Only five meets both bounds.
+
+[Appendix A](11_Appendix_5_adic_integers.tex) gives the calculation. [BaseFive.lean](../transparency/formal/BaseFive.lean) proves the finite character formula, the digit counts and the equivalence of the two bounds to $b=5$. It also proves $\mathbb Z[1/q^k]=\mathbb Z[1/q]$ for $q\ge2$ and $k\ge1$. In a block of three binary digits the allowed nonzero residues are $1,\ldots,7$, including $2$. The [companion note](../transparency/Other_bases.md) develops the changes in the analytic estimates. The full Lean construction uses base five.
 
 ## The arithmetic in the Fourier sums
 

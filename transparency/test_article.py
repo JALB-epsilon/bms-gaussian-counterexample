@@ -2,7 +2,7 @@
 """Regression tests for the article links, headings and exported names."""
 import unittest
 
-from run import (GITHUB, MANUSCRIPT_TAG, ROOT, check_article, check_lemmas,
+from run import (GITHUB, MANUSCRIPT_TAG, ROOT, check_arithmetic, check_article, check_lemmas,
                  check_original_answer, check_project_links)
 
 
@@ -59,6 +59,23 @@ class ArticleTest(unittest.TestCase):
         for src in (r"\setcounter{corollary}{4}", r"\addtocounter{theorem}{1}"):
             with self.assertRaises(ValueError):
                 check_article(self.main, src + self.steps, self.formal, self.names)
+
+    def test_arithmetic_references(self):
+        body = "\n".join((ROOT / "paper" / file).read_text(encoding="utf-8") for file in
+                         ("11_Appendix_5_adic_integers.tex", "12_Formal_verification.tex"))
+        guide = (ROOT / "lean/docs/ProofMap.md").read_text(encoding="utf-8")
+        record = (ROOT / "transparency/formal/checked.txt").read_text(encoding="utf-8")
+        check_arithmetic(body, guide, record)
+        for index, marker in ((0, "Other_bases.md"), (0, "BaseFive.lean"), (0, "ZetaWeight.lean"),
+                              (1, "two_jump_coverage"), (1, "grouped_fractions"),
+                              (2, "BaseChoice.last_digit"), (2, "ZetaWeight.signed_weight")):
+            args = [body, guide, record]
+            args[index] = args[index].replace(marker, "missing")
+            with self.subTest(marker=marker), self.assertRaises(ValueError):
+                check_arithmetic(*args)
+        row = next(s for s in record.splitlines() if s.startswith("'BaseChoice.digit_sum'"))
+        with self.assertRaises(ValueError):
+            check_arithmetic(body, guide, record + "\n" + row + "\n")
 
     def test_original_units_and_replay_record(self):
         log = (ROOT / "transparency/formal/checked.txt").read_text(encoding="utf-8")

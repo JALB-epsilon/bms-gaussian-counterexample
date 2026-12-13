@@ -14,7 +14,16 @@ Checked the closed path-space theorem with axioms [propext, Quot.sound, Classica
 'AbsoluteMoment.Atomic.Decay.real_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CentralWalk.walk_asymptotics' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CentralWalk.theorem1_real_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaseChoice.phase_alignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaseChoice.two_jump_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaseChoice.two_jump_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaseChoice.three_continuations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaseChoice.grouped_fractions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaseChoice.digit_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaseChoice.last_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaseChoice.mismatch_contracts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BaseChoice.base_five_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZetaWeight.signed_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ZetaWeight.Wstar_eq_zeta_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ZetaWeight.Wstar_eq_pi_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ZetaWeight.W_zero_eq_pi_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -241,4 +250,4 @@ replaying CheckFinal
 replaying FinalTarget
 replaying ManuscriptAudit with --fresh
 Fresh replay of the main proof and all supplementary modules passed.
-All 16 supplementary modules and 41 axiom reports passed.
+All 16 supplementary modules and 50 axiom reports passed.

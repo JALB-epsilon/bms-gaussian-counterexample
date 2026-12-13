@@ -79,8 +79,8 @@ def manifest(path, expected):
     return len(files)
 
 
-MANUSCRIPT_TAG = "manuscript-2026-12-13-r4"
-GITHUB = "https://github.com/JALB-epsilon/non-gaussian-walk-lean/"
+MANUSCRIPT_TAG = "manuscript-2026-12-13-r5"
+GITHUB = "https://github.com/JALB-epsilon/bms-gaussian-counterexample/"
 
 
 def check_project_links(article):
@@ -176,6 +176,32 @@ def check_lemmas(driver, body, index, transcript):
     print(f"Lemma index: {len(found)} numbered lemmas, {len(names)} declarations.")
 
 
+ARITHMETIC = {
+    "BaseChoice": ("BaseFive", ("phase_alignment", "two_jump_digits", "two_jump_coverage",
+                                "three_continuations", "grouped_fractions", "digit_sum",
+                                "last_digit", "mismatch_contracts", "base_five_iff")),
+    "ZetaWeight": ("ZetaWeight", ("signed_weight", "Wstar_eq_zeta_two", "Wstar_eq_pi_sq",
+                                  "W_zero_eq_pi_sq")),
+}
+
+
+def check_arithmetic(body, proof_map, transcript):
+    """Match the Appendix A and Section 5 references to the recorded Lean checks."""
+    prefix = GITHUB + "blob/" + MANUSCRIPT_TAG + "/transparency/"
+    check(prefix + "Other_bases.md}" in body, "Missing companion note")
+    reports = transcript.splitlines()
+    for namespace, (module, names) in ARITHMETIC.items():
+        path = "formal/" + module + ".lean"
+        check(prefix + path + "}" in body, "Missing arithmetic source link " + path)
+        for name in names:
+            full = namespace + "." + name
+            check(any(path in line and name in line for line in proof_map.splitlines()),
+                  "Missing proof map entry for " + full)
+            row = "'" + full + "' depends on axioms: [propext, Classical.choice, Quot.sound]"
+            check(reports.count(row) == 1, "Expected one recorded axiom report for " + full)
+    print("Appendix A and Section 5: digit counts, character sums, base choice and grid weights.")
+
+
 def check_original_answer(transcript):
     """Require both statements and the combined native replay in the release log."""
     for theorem in ("example_in_original_units", "not_forced_gaussian"):
@@ -200,6 +226,7 @@ def evidence():
              {"transparency/formal/check.py", "transparency/formal/checked.txt"})
     paper = {p.relative_to(ROOT).as_posix() for p in (ROOT / "paper").glob("*.tex")}
     main = (ROOT / "paper/paper.tex").read_text(encoding="utf-8")
+    check(main.startswith("\\pdfoutput=1\n"), "Select pdfLaTeX output on line one")
     inputs = re.findall(r"\\input\{([^{}]+\.tex)\}", main)
     check(len(inputs) == 15 and inputs == sorted(inputs) and
           all(name.startswith(f"{i:02d}_") for i, name in enumerate(inputs)), "Numbered inputs")
@@ -221,6 +248,7 @@ def evidence():
     body = "\n".join((ROOT / "paper" / f).read_text(encoding="utf-8") for f in inputs)
     transcript = (HERE / "formal/checked.txt").read_text(encoding="utf-8")
     check_original_answer(transcript)
+    check_arithmetic(body, (ROOT / "lean/docs/ProofMap.md").read_text(encoding="utf-8"), transcript)
     check_lemmas(main, body, (HERE / "formal/NumberedLemmas.lean").read_text(encoding="utf-8"),
                  transcript)
     targets = check_project_links(main + body)

@@ -1,9 +1,12 @@
+\pdfoutput=1
 \documentclass[11pt,reqno]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
 \usepackage[letterpaper,hmargin=1in,vmargin=0.96in]{geometry}
 \usepackage{microtype,xcolor,tikz}
 \definecolor{ink}{HTML}{10505B}
+% Tectonic uses the XeTeX driver for hyperlinks.
+\ifdefined\XeTeXversion\PassOptionsToPackage{xetex}{hyperref}\fi
 \usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
 \hypersetup{pdftitle={First absolute moments of partial sums do not characterize the Gaussian law},
  pdfauthor={Jose Antonio Lara Benitez},

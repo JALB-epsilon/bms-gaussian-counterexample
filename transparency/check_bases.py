@@ -28,7 +28,9 @@ def shell(prime, block, depth):
     require(len(members) == (b - 1) * (modulus // b), (b, depth, "size"))
     counts = Counter((u + v) % modulus for u in members for v in members)
     for y in range(modulus):
-        require(counts[y] >= (b - 2) * (modulus // b), (b, depth, y, "pairs"))
+        # The first summand avoids 0 and y modulo b. They coincide when b divides y.
+        first_digits = b - 1 if y % b == 0 else b - 2
+        require(counts[y] == first_digits * (modulus // b), (b, depth, y, "pairs"))
         # Sum X^(yu) at a primitive root of order prime^(block*depth).
         # Subtract the claimed integer value and factor the remaining
         # polynomial into multiples of 1 + X^(m/p) + ... + X^((p-1)m/p).
@@ -55,7 +57,7 @@ def cutoffs(b):
 
 def main():
     figure()
-    tested = 0
+    tested = sum(shell(b, 1, depth) for b in (2, 3) for depth in (1, 2))
     for prime, block in [(2, 3), (3, 2), (5, 1), (7, 1), (11, 1), (13, 1), (17, 1), (23, 1)]:
         cutoffs(prime**block)
         for depth in (1, 2):

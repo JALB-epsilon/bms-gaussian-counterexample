@@ -1,6 +1,6 @@
 # Supplementary Lean checks
 
-Run `python3 transparency/formal/check.py` at the repository root after [building the project](../../lean/CHECKS.md). The runner uses the pinned toolchain, writes temporary object files, checks the axiom reports and calls `leanchecker` against the built dependencies. Add `--fresh` to replay the core and all 16 supplementary modules together from an empty environment. The [recorded log](checked.txt) includes that replay and the 41 transitive axiom reports.
+Run `python3 transparency/formal/check.py` at the repository root after [building the project](../../lean/CHECKS.md). The runner uses the pinned toolchain, writes temporary object files, checks the axiom reports and calls `leanchecker` against the built dependencies. Add `--fresh` to replay the core and all 16 supplementary modules together from an empty environment. The [recorded log](checked.txt) includes that replay and the 50 transitive axiom reports.
 
 ## The question in its original units
 
@@ -71,9 +71,19 @@ The proof uses the same profile $F(v)=\Phi(\sigma v)$ in both formulas. This jus
 
 [CentralWalk.lean](CentralWalk.lean) keeps the chosen profile through the construction of the probability law. In `CentralWalk.walk_asymptotics` the very same witnesses satisfy `PaperLaw`, the local expansion of the characteristic function and the two integral limits above. This extra claim is proved by retaining the witnesses during assembly.
 
-## Numerical choice of the prime
+## Digits and the two bounds in Appendix A
 
-[BaseFive.lean](BaseFive.lean) uses mathlib alone. For an integer $b\ge 2$, `BaseChoice.base_five_iff` proves
+[BaseFive.lean](BaseFive.lean) imports only mathlib. Its declarations in the `BaseChoice` namespace follow the order of [Appendix A](../../paper/11_Appendix_5_adic_integers.tex).
+
+| Step | Lean declarations |
+|---|---|
+| A high power clears the denominator of any fixed fraction. | `phase_alignment` |
+| Count pairs of nonzero digits with a specified sum. Every residue occurs precisely when $b\ge3$. | `two_jump_digits`, `two_jump_coverage` |
+| The parent and its two children admit distinct next digits precisely when $b\ge3$. | `three_continuations` |
+| Sum the characters over the residues indivisible by $b$. A mismatch in the last digit multiplies the increment by $-1/(b-1)$. | `digit_sum`, `last_digit`, `mismatch_contracts` |
+| Grouping $k\ge1$ digits leaves the set of real fractions unchanged. | `grouped_fractions` |
+
+For any integer $b\ge 2$, `base_five_iff` proves
 
 $$
 \left( \frac{1}{b-1}\le\frac14 \quad\text{and}\quad
@@ -81,13 +91,13 @@ $$
 \quad\Longleftrightarrow\quad b=5 .
 $$
 
-The bounds come from the [residue calculation in Appendix A](../../paper/11_Appendix_5_adic_integers.tex) and the [rate estimate in Section 9](../../paper/09_Interval_weights.tex). `UnitHaar.char_mean` and `UnitHaar.increment_character` in [UnitHaar.lean](../../lean/UnitHaar.lean) implement the finite averages at base five. `ContinuousMellin.adjustedRate_lower` in [ContinuousMellin.lean](../../lean/ContinuousMellin.lean) retains half of the initial lower bound on the real part of the rate. The new equivalence checks the choice of constants. It leaves the question of different constants for other primes untouched.
+The bounds come from the [residue calculation in Appendix A](../../paper/11_Appendix_5_adic_integers.tex) and the [rate estimate in Section 9](../../paper/09_Interval_weights.tex). `UnitHaar.char_mean` and `UnitHaar.increment_character` in [UnitHaar.lean](../../lean/UnitHaar.lean) implement the finite averages at base five. `ContinuousMellin.adjustedRate_lower` in [ContinuousMellin.lean](../../lean/ContinuousMellin.lean) retains half of the initial lower bound on the real part of the rate. The [extension to other primes](../Other_bases.md) uses different analytic bounds. The formalized counterexample fixes five.
 
 These extra files are separate from the 192 source modules in the main audit. Their native replay uses the previously built imports. The other four readers were run on the main construction, as described in the [verification record](../../lean/verification/RESULTS.md).
 
 ## Inverse-square weights
 
-[ZetaWeight.lean](ZetaWeight.lean) uses the actual `SectionFive.Scale.Wstar` in [SiteWeights.lean](../../lean/SiteWeights.lean). The signed sum omits the multiples of five. Pairing opposite signs and reindexing the omitted terms gives
+[ZetaWeight.lean](ZetaWeight.lean) uses the actual `SectionFive.Scale.Wstar` in [SiteWeights.lean](../../lean/SiteWeights.lean). The theorem `signed_weight` evaluates the sum with multiples of any nonzero integer base removed. In the paper the signed sum omits the multiples of five. Pairing opposite signs and reindexing the omitted terms gives
 
 $$
 W_*=2(1-5^{-2})\sum_{n\ge1}n^{-2}=\frac{8\pi^2}{25},
