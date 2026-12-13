@@ -1,6 +1,6 @@
 # From the grids to the two harmonic equations
 
-The mathematical target is [Theorem 1](../Theorem11.lean). A different law may be chosen for each sufficiently large $j$. The choice of law precedes both the time index and the moment index.
+The mathematical target is [Theorem 1](../Theorem1.lean). A different law may be chosen for each sufficiently large $j$. The choice of law precedes both the time index and the moment index.
 
 The theorem [`band_inputs`](../CircleEvidence.lean) constructs compatible data for both fixed points. The method first constructs the law on the units at every trial sequence. It bounds both frequency maps uniformly. The discrete solver then chooses one sequence, and the continuous solver works with its measure.
 
@@ -15,7 +15,7 @@ The theorem [`band_inputs`](../CircleEvidence.lean) constructs compatible data f
 | Section 7 | [EnvelopeAbsorption](../EnvelopeAbsorption.lean), [SevenSymbols](../SevenSymbols.lean) | The exceptional factor is absorbed in a fractional power of the dominant weight. [SevenSites](../SevenSites.lean) and [ExteriorEstimate](../ExteriorEstimate.lean) prove the bounds on the selected classes and on their complement. |
 | Integer frequencies in Section 8 | [Bilateral](../Bilateral.lean), [DiscreteEquation](../DiscreteEquation.lean) | [CircleLevel](../CircleLevel.lean) proves a summable bound at every level. [CircleAssembly](../CircleAssembly.lean) proves the error bound on the whole trial set. |
 | Real frequencies in Section 9 | [NineSampling](../NineSampling.lean), [NineLinear](../NineLinear.lean), [NineCorrection](../NineCorrection.lean) | [NineConcrete](../NineConcrete.lean) proves the real-frequency estimates for the same trial laws. The contraction gives the analytic solution at the discrete fixed point. |
-| Section 10 and the probability law | [SectionTen](../SectionTen.lean), [Assembly11](../Assembly11.lean), [Reductions](../Reductions.lean) | Lean derives the return estimate, uniform relative positivity, the moments and the identities at every positive integer time. |
+| Section 10 and the probability law | [SectionTen](../SectionTen.lean), [Assembly1](../Assembly1.lean), [Reductions](../Reductions.lean) | Lean derives the return estimate, uniform relative positivity, the moments and the identities at every positive integer time. |
 
 ## The order of choices
 

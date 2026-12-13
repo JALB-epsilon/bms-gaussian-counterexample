@@ -92,7 +92,7 @@ theorem simultaneous :
         (∀ t : ℝ, t ≠ 0 → ‖charFun μ t‖ < 1) ∧
         Filter.Tendsto (fun g : ℕ => charFun μ (2*π*σ*5^g))
           Filter.atTop (nhds 1) := by
-  obtain ⟨j₀,hj⟩ := AbsoluteMoment.Atomic.theorem11.walks
+  obtain ⟨j₀,hj⟩ := AbsoluteMoment.Atomic.theorem1.walks
   refine ⟨j₀,fun j hge => ?_⟩
   obtain ⟨σ,μ,P,hσ,hμ,hp,hp1,hi,hl,hs⟩ := hj j hge
   refine ⟨σ,μ,P,hσ,inferInstance,hp,hp1,hi,hl,hs,?_,hμ.concentrated,hμ.positive_iff hσ,
@@ -119,7 +119,7 @@ theorem original_units :
         ∀ n : ℕ, 0 < n → ∀ f : Fin n → ℕ, Function.Injective f →
           Integrable (fun ω => |∑ i, X (f i) ω|) P ∧
           (∫ ω, |∑ i, X (f i) ω| ∂P) = √n := by
-  obtain ⟨j₀,hj⟩ := theorem11
+  obtain ⟨j₀,hj⟩ := theorem1
   obtain ⟨σ,hσ,μ,hμ⟩ := hj j₀ le_rfl
   have ho := hμ.original hσ
   refine ⟨_,ho.2.1,ho.2.2,reflected_scale hμ (by positivity),?_⟩

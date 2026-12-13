@@ -38,7 +38,7 @@ def FiniteOrder (d : ℕ) : Prop :=
         (∫ x : Fin n → ℝ, |∑ i : Fin n, x i| ∂Measure.pi (fun _ : Fin n => μ)) =
           Real.sqrt (2*(n : ℝ)/Real.pi)
 
-/-- Theorem 1.1 and its frequency consequences. -/
+/-- Theorem 1 and its frequency consequences. -/
 def Statement : Prop :=
     ∃ j₀ : ℕ, ∀ j : ℕ, j₀ ≤ j → ∃ (σ : ℝ) (μ : Measure ℝ),
       1 < σ ∧ IsProbabilityMeasure μ ∧

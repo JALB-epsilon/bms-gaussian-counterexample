@@ -10,13 +10,17 @@ and the intermediate reductions. All assertions are queries.
 
 open AbsoluteMoment.Atomic
 
--- Main theorem and the original square-root normalization
+-- Theorem 1 and Corollary 1 in the order of the paper
+#check theorem1
+#print axioms theorem1
+#check corollary1
+#print axioms corollary1
+
+-- Expanded statements and simultaneous normalizations
 #check gaussian_displacement_counterexample
 #check any_finite_moments
-#check sqrt_n_walk
 #print axioms gaussian_displacement_counterexample
 #print axioms any_finite_moments
-#print axioms sqrt_n_walk
 #check Walk.simultaneous
 #check Walk.original_units
 #print axioms Walk.simultaneous
@@ -29,13 +33,14 @@ open AbsoluteMoment.Atomic
 #print axioms MathlibWalkAudit.check_statement
 #print axioms MathlibWalkAudit.check_order
 #print axioms MathlibWalkAudit.check_original
+#check MathlibWalkAudit.check_theorem1_iff
+#print axioms MathlibWalkAudit.check_theorem1_iff
 
 -- The paper's statement, its proof and the construction
-#print theorem11
-#print axioms theorem11
+#print theorem1
 #check non_gaussian_walk
 #print axioms non_gaussian_walk
-#print Theorem11
+#print Theorem1
 #print PaperLaw
 #print MomentMatches
 #print AbsoluteMoment.Prefix.absSumMoment
@@ -67,8 +72,8 @@ open AbsoluteMoment.Atomic
 #check IntegerBands.solve_discrete
 #check SectionNine.System.Estimates.outputs
 #check BandInput.harmonics
-#check theorem11_of_band_estimates
-#print axioms theorem11_of_band_estimates
+#check theorem1_of_band_estimates
+#print axioms theorem1_of_band_estimates
 
 #print Construction.CentralLemma
 #print Construction.CentralEstimates
@@ -79,9 +84,9 @@ open AbsoluteMoment.Atomic
 #check Central.central_lemma
 #check Side.side_lemma
 #check HarmonicConstruction.returns
-#check theorem11_of_three_lemmas
-#check theorem11_of_harmonics
-#check Theorem11.finite_moments
+#check theorem1_of_three_lemmas
+#check theorem1_of_harmonics
+#check Theorem1.finite_moments
 #check counterexample_of_harmonics
 #print axioms Central.central_lemma
 #print axioms Side.side_lemma
@@ -89,7 +94,7 @@ open AbsoluteMoment.Atomic
 #print axioms IntegerBands.solve_discrete
 #print axioms SectionNine.System.Estimates.outputs
 #print axioms BandInput.harmonics
-#print axioms theorem11_of_three_lemmas
-#print axioms theorem11_of_harmonics
-#print axioms Theorem11.finite_moments
+#print axioms theorem1_of_three_lemmas
+#print axioms theorem1_of_harmonics
+#print axioms Theorem1.finite_moments
 #print axioms counterexample_of_harmonics

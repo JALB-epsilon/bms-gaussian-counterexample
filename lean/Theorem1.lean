@@ -1,7 +1,7 @@
 import AtomicSupport
 
 /-!
-# Precise statement of Theorem 1.1
+# Precise statement of Theorem 1
 
 Here the law μ is chosen before the observation time n and before the moment
 index k. The first two fields specify the entire set of positive atoms.
@@ -23,7 +23,7 @@ def MomentMatches (μ : ProbabilityMeasure ℝ) (k : ℕ) : Prop :=
   Integrable (fun x : ℝ => x^k) (μ : Measure ℝ) ∧
   (∫ x : ℝ, x^k ∂(μ : Measure ℝ)) = ∫ x : ℝ, x^k ∂gaussianReal 0 1
 
-/-- All claims in the manuscript at fixed j, σ and increment law. -/
+/-- The claims of Theorem 1 at fixed j, σ and increment law. -/
 structure PaperLaw (j : ℕ) (σ : ℝ) (μ : ProbabilityMeasure ℝ) : Prop where
   concentrated : (μ : Measure ℝ) {x | σ*x ∈ baseFive} = 1
   atoms : ∀ y ∈ baseFive, 0 < (μ : Measure ℝ) {x | σ*x = y}
@@ -37,7 +37,7 @@ structure PaperLaw (j : ℕ) (σ : ℝ) (μ : ProbabilityMeasure ℝ) : Prop whe
     (charFun (μ : Measure ℝ) t).im = 0
 
 /-- The exact target. The first quantifier is the uniform threshold for j. -/
-def Theorem11 : Prop :=
+def Theorem1 : Prop :=
   ∃ j₀ : ℕ, ∀ j : ℕ, j₀ ≤ j →
     ∃ σ : ℝ, 1 < σ ∧ ∃ μ : ProbabilityMeasure ℝ, PaperLaw j σ μ
 

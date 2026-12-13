@@ -6,10 +6,10 @@ is periodic in \(\log t\). We correct its integer Fourier modes
 in Section~\ref{sec:discrete}. For \(z\ne0\) the weights depend
 on the scale \(g\), and we correct the change by a Fourier
 transform on the line in Section~\ref{sec:continuous}.
-In both problems we use each grid only at frequencies where
-it has appreciable weight. We need uniform bounds on the sum
-over grids and on the contribution of the other integers in
-each class.
+Each grid has a frequency range where its weight is largest.
+We keep the grid active throughout this range and turn it off
+where its weight is already small. The errors must remain
+summable over all grids on each band.
 
 \subsection{Frequency bands}
 Use a smooth even partition of unity \(\psi_K\) on \(\R\),
@@ -143,19 +143,19 @@ whose last class is \(\mathcal C_{\ell r}^\tau\).
  \sum_{\substack{m\in\mathcal R_{\ell r}^\tau\\m\ne\tau m_{\ell r}}}[T_m]_K
        &\ll N^{24}b^{-d_*}R_\ell(K) . \label{eq:other-bounds}
 \end{align}
-To prove \eqref{eq:other-bounds}, put \(\xi_m=\Re h(m)-U-x_{\ell r}\) and
-\(\zeta_m=-\varepsilon\Im h(m)-v_\ell\) with the sign fixed as above.
+To prove \eqref{eq:other-bounds}, put \(x_m=\Re h(m)-U-x_{\ell r}\) and
+\(y_m=-\varepsilon\Im h(m)-v_\ell\) with the sign fixed as above.
 Then
 \[
  T_m=\frac{M_\ell^2 b^{-2x_{\ell r}}}{m^2}
         e^{\varepsilon\ii a v_\ell}P_{\ell\varepsilon}
-         e^{s_\xi(\xi_m-\varepsilon\ii\zeta_m)} .
+         e^{s_\xi(x_m-\varepsilon\ii y_m)} .
 \]
-By \eqref{eq:other}, \(\xi_m\ge-C\) and \(K|\xi_m|\ll X_\ell\)
+By \eqref{eq:other}, \(x_m\ge-C\) and \(K|x_m|\ll X_\ell\)
 with an extra factor \(N^2\) allowed for \(\ell\le2\).
-For \(\zeta_m\le0\), \(e^{2\pi|\xi|\zeta_m}\) absorbs powers of
-\(K|\zeta_m|\) for \(K\ge2\). At \(K=1\) use
-\(|\zeta_m|\ll N^{.04}\). Positive \(\zeta_m\) cost at most
+For \(y_m\le0\), \(e^{2\pi|\xi|y_m}\) absorbs powers of
+\(K|y_m|\) for \(K\ge2\). At \(K=1\) use
+\(|y_m|\ll N^{.04}\). Positive \(y_m\) cost at most
 \(C(1+X_\ell)^4e^{CX_\ell}\) including derivatives, apart from
 the exceptional increment in \eqref{eq:other}.
 

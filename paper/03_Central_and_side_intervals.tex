@@ -67,6 +67,13 @@ Substituting \(V_*\) in \eqref{eq:volterra} gives an error bounded
 by \(C(1+u^{J+1/2})\) on \(u>0.9T\). Its integral against
 \(2ne^{-nu}\) is \(O(e^{-0.45nT})\), which gives \eqref{eq:central}.
 
+We can now read off the size of the loss at zero. For fixed
+\(\sigma\), \(0\le\Phi(w)\le e^{-w^2/2}\) and
+\(\Phi(x/\sqrt n)^n\to e^{-x^2/2}\). Dominated convergence gives
+\(\sqrt n\int_\R\Phi^n\to\sqrt{2\pi}\). Since \(F(v)=\Phi(\sigma v)\),
+the first integral in \eqref{eq:split} is asymptotic to
+\(-D_\sigma\sqrt{2\pi}\,n^{-J-1/2}/\sigma\).
+
 \smallskip
 \noindent\emph{Positivity of the tail.}
 Taylor expansion in \(\kappa\) yields
@@ -115,9 +122,14 @@ positive minimum and the perturbation is \(O(\kappa)\).
 \subsection{One phase correction for all times}
 \begin{proof}[Proof of Lemma~\ref{lem:side}]
 Write \(B_q=\pi/2+2\pi q\), \(b_q=B_q^{-2}\) and \(p_q=(\sigma B_q)^{-1}\).
-Since \(|B_q|\ge3\pi|q|/2\) for \(q\ne0\),
+The term \(q=0\) dominates all other translates. Indeed,
+\(z_0=1\), \(|z_q|\le1\) and \(|B_q|\ge3\pi|q|/2\) for \(q\ne0\).
+For the Riemann zeta function,
+\(\zeta(2)=\sum_{m\ge1}m^{-2}=\pi^2/6\)
+\cite[Eqs.~(25.2.1), (25.6.1)]{DLMF}. Hence
 \[
- c_n=\Re\sum_q b_qz_q^n\ge4/\pi^2-4/27=:c_*>0.
+ c_n=\Re\sum_q b_qz_q^n\ge\frac4{\pi^2}-\frac{8\zeta(2)}{9\pi^2}
+   =\frac4{\pi^2}-\frac4{27}=:c_*>0.
 \]
 Take a smooth nondecreasing step \(H\) from zero to one on \([-1/16,1/16]\), constant outside, and set
 \[

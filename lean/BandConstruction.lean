@@ -89,11 +89,11 @@ theorem BandInput.harmonics {j : ℕ} (A : BandInput j) : HarmonicConstruction j
 
 /-- An alternative entry point with only a band error, sample estimates
 and the line contraction instead of the exact harmonic equations. -/
-theorem theorem11_of_band_estimates
-    (h : ∀ᶠ j : ℕ in atTop, Nonempty (BandInput j)) : Theorem11 :=
-  theorem11_of_harmonics (h.mono fun _ a => a.elim fun A => A.harmonics)
+theorem theorem1_of_band_estimates
+    (h : ∀ᶠ j : ℕ in atTop, Nonempty (BandInput j)) : Theorem1 :=
+  theorem1_of_harmonics (h.mono fun _ a => a.elim fun A => A.harmonics)
 
 #print axioms BandInput.harmonics
-#print axioms theorem11_of_band_estimates
+#print axioms theorem1_of_band_estimates
 
 end AbsoluteMoment.Atomic

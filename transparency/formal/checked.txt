@@ -1,11 +1,27 @@
 'pathSpaceTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'semanticCrosscheck' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checked the closed path-space theorem with axioms [propext, Quot.sound, Classical.choice]
+'AbsoluteMoment.Atomic.PaperLaw.sum_atom_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteMoment.Atomic.PaperLaw.sum_concentrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteMoment.Atomic.PaperLaw.sum_mutuallySingular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteMoment.Atomic.theorem1_sum_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BridgeAudit.independent_power' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BridgeAudit.multiplier_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralLimit.profile_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralLimit.mass_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralLimit.central_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralLimit.central_asymptotics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralWalk.walk_asymptotics' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BaseChoice.base_five_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZetaWeight.Wstar_eq_zeta_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZetaWeight.Wstar_eq_pi_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZetaWeight.W_zero_eq_pi_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ZetaWeight
 replaying BaseFive
+replaying CentralWalk
+replaying CentralLimit
 replaying FinalPower
+replaying SumLaws
 replaying CheckFinal
 replaying FinalTarget
-Path-space, harmonic and base-five checks passed. Supplementary modules replayed against their imports.
+All supplementary checks passed. Modules replayed against their imports.

@@ -1,4 +1,4 @@
-import Theorem11
+import Theorem1
 
 /-!
 # Strictness and returns of the characteristic function
@@ -123,10 +123,10 @@ theorem strict_charFun (h : PaperLaw j σ μ) (hσ : 1 < σ) {t : ℝ} (ht : t �
 
 end PaperLaw
 
-/-- Frequency corollary to Theorem 1.1. The law realizing all the
+/-- Frequency corollary to Theorem 1. The law realizing all the
 identities has strict inequality at every nonzero frequency and returns
 arbitrarily close to one along the displayed powers of five. -/
-theorem Theorem11.frequency_corollary (h : Theorem11) :
+theorem Theorem1.frequency_corollary (h : Theorem1) :
     ∃ j₀ : ℕ, ∀ j : ℕ, j₀ ≤ j →
       ∃ σ : ℝ, 1 < σ ∧ ∃ μ : ProbabilityMeasure ℝ, PaperLaw j σ μ ∧
         Dense {x : ℝ | 0 < (μ : Measure ℝ) {x}} ∧

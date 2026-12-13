@@ -42,10 +42,18 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(report["exported_roots"], len(self.names))
         self.assertEqual(report["sha256"], hashlib.sha256(self.path.read_bytes()).hexdigest())
 
-    def test_unconditional_root_required_before_export(self):
-        self.names.remove("AbsoluteMoment.Atomic.theorem11")
-        with self.assertRaisesRegex(ValueError, "Missing required public roots.*theorem11"):
-            check_roots(self.names)
+    def test_numbered_results_required_before_export(self):
+        for result in ("theorem1", "corollary1", "theorem1_of_three_lemmas",
+                       "theorem1_of_harmonics", "theorem1_of_band_estimates"):
+            with self.subTest(result=result):
+                roots = [name for name in self.names if name != "AbsoluteMoment.Atomic." + result]
+                with self.assertRaisesRegex(ValueError, "Missing required public roots.*" + result):
+                    check_roots(roots)
+
+    def test_statement_equivalence_required_before_export(self):
+        roots = [name for name in self.names if name != "MathlibWalkAudit.check_theorem1_iff"]
+        with self.assertRaisesRegex(ValueError, "Missing required public roots.*check_theorem1_iff"):
+            check_roots(roots)
 
     def test_complete_line_truncation(self):
         self.records.pop()  # The name is still present, its theorem is gone.

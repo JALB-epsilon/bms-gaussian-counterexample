@@ -21,7 +21,9 @@ Indeed the substitution \(r\mapsto r-pg\) in the term at level \(g\)
 unfolds one period into the line. The integral is absolutely
 convergent by the lower bound on \(\Re Z\). Substitution of \(e^r\)
 then gives the gamma integral. Its formula for positive real rates
-extends to \(\Re Z>0\) by analyticity. It suffices to achieve
+extends to \(\Re Z>0\) by analyticity. The gamma function has
+no zeros \cite[\S5.2(i)]{DLMF}. Hence the periodic factor is a
+positive constant precisely when
 \begin{equation}\label{eq:target}
          F_0=\lambda>0,\qquad F_k=0\quad(k\ne0).
 \end{equation}
@@ -67,9 +69,19 @@ The sites have size comparable to \(M_\ell\). Since
 \(b^{H_\ell}/M_\ell=b^{d_*}\), the other integers in their residue
 classes have much smaller weights.
 
-Set \(W_*=\sum'_m m^{-2}\) and
-\(W_\ell=n_\ell b^{-2U}/M_\ell^2\), choosing \(U\) by
-\(W_0=W_*/2\). Thus \(U<0\) and \(|U|\ll\log N\).
+For the uniform law \(\omega\), the character average
+\eqref{eq:unit-average} gives \(Z=C_\rho\) on \(E\), hence \(h=0\).
+Every \(F_k\) then has the same value
+\[
+ W_*=\sum_m' m^{-2}
+     =2(1-5^{-2})\zeta(2)=\frac{8\pi^2}{25}.
+\]
+The factor two counts both signs and \(1-5^{-2}\) removes
+multiples of five. We place the sites near \(M_\ell b^{-x}\)
+because \((M_\ell b^{-x})^{-2}e^{-a(U+x)}=M_\ell^{-2}b^{-2U}\).
+Each sign of the ideal grid thus has total weight
+\(W_\ell=n_\ell b^{-2U}/M_\ell^2\).
+Choose \(U\) by \(W_0=W_*/2=4\pi^2/25\). Then \(U<0\) and \(|U|\ll\log N\).
 Choose \(v_0\) an odd multiple of \(\pi/a\) within \(2\pi/a\) of
 \((\log N)^2\). Set
 \begin{equation}\label{eq:scales}

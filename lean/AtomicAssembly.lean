@@ -648,7 +648,7 @@ open scoped Real
 local instance : Fact (0 < 2 * Real.pi) := ⟨by positivity⟩
 
 /-- Analytic input after choosing the correction. The functions B, e and d
-are respectively the central density and the two real errors in (4.12).
+are respectively the central density and the two real corrections in (2.9) of Section 2.3.
 The Fourier coefficients are those of the continuous periodic row function.
 The normalization of a mass function and the characteristic-function
 interpretation of the glued function are conclusions of the proof. -/

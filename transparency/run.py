@@ -79,10 +79,32 @@ def manifest(path, expected):
     return len(files)
 
 
+def check_article(driver, steps, formal, names):
+    """Compare the numbered LaTeX results and proof links with the Lean inventory."""
+    for kind, label, name, module in (
+        ("theorem", "thm:law", "theorem1", "Counterexample"),
+        ("corollary", "cor:sqrt", "corollary1", "PlainStatement"),
+    ):
+        heading = r"\newtheorem{" + kind + "}{" + kind.title() + "}"
+        check(heading in {s.strip() for s in driver.splitlines()}, f"Standalone numbering for {name}")
+        check(steps.count(r"\begin{" + kind + "}") == 1 and
+              r"\begin{" + kind + r"}\label{" + label + "}" in steps,
+              f"Article heading for {name}")
+        link = "/lean/" + module + r".lean}{\texttt{" + name + "}}"
+        reference = "proves " + kind.title() + r"~\ref{" + label + "}"
+        check(link + " " + reference in " ".join(formal.split()), f"Verification link for {name}")
+        source = (ROOT / "lean" / (module + ".lean")).read_text(encoding="utf-8")
+        check(re.search(r"^theorem " + name + r"\s*:", source, re.M) and
+              "AbsoluteMoment.Atomic." + name in names, f"Declaration for {name}")
+
+
 def evidence():
     lean = {p.relative_to(ROOT).as_posix() for p in (ROOT / "lean").glob("*.lean")}
     check(len(lean) == 193 and "lean/KernelAudit.lean" in lean, "Lean source count")
     manifest(EVIDENCE / "SOURCES.sha256", lean | {"lean-toolchain", "lakefile.toml", "lake-manifest.json"})
+    supplementary = {p.relative_to(ROOT).as_posix() for p in (HERE / "formal").glob("*.lean")}
+    manifest(EVIDENCE / "SUPPLEMENT.sha256", supplementary |
+             {"transparency/formal/check.py", "transparency/formal/checked.txt"})
     paper = {p.relative_to(ROOT).as_posix() for p in (ROOT / "paper").glob("*.tex")}
     main = (ROOT / "paper/paper.tex").read_text(encoding="utf-8")
     inputs = re.findall(r"\\input\{([^{}]+\.tex)\}", main)
@@ -98,8 +120,11 @@ def evidence():
         check_roots(names)
     finally:
         sys.path.pop(0)
-    check(len(names) == len(set(names)) == report["requested_roots"] == report["exported_roots"] == 3278,
+    check(len(names) == len(set(names)) == report["requested_roots"] == report["exported_roots"] == 3279,
           "Theorem coverage")
+    steps = (ROOT / "paper/02_Step_law.tex").read_text(encoding="utf-8")
+    formal = (ROOT / "paper/12_Formal_verification.tex").read_text(encoding="utf-8")
+    check_article(main, steps, formal, names)
     check(DIGEST.fullmatch(report["sha256"]), "Invalid export digest")
     print(f"Release: {len(lean)} Lean source files, {len(inputs)} LaTeX parts, {len(names)} recorded roots.")
     print("This checks the recorded inventory. Run verify.py for a fresh Lean kernel replay.")

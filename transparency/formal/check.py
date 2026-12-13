@@ -8,16 +8,33 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-MODULES = ("FinalTarget", "CheckFinal", "FinalPower", "BaseFive")
-REQUIRED = ("pathSpaceTransfer", "semanticCrosscheck", "independent_power", "multiplier_even", "base_five_iff")
+MODULES = (
+    "FinalTarget", "CheckFinal", "SumLaws", "FinalPower", "CentralLimit",
+    "CentralWalk", "BaseFive", "ZetaWeight",
+)
+REQUIRED = (
+    "pathSpaceTransfer", "semanticCrosscheck", "independent_power", "multiplier_even",
+    "base_five_iff", "Wstar_eq_zeta_two", "Wstar_eq_pi_sq", "W_zero_eq_pi_sq",
+    "sum_atom_zero", "sum_concentrated", "sum_mutuallySingular", "theorem1_sum_laws",
+    "profile_loss", "mass_limit", "central_limit", "central_asymptotics", "walk_asymptotics",
+)
 
 
 def main():
     os.environ["PATH"] = str(Path.home() / ".elan/bin") + os.pathsep + os.environ["PATH"]
+    sources = {file.stem for file in HERE.glob("*.lean")}
+    if sources != set(MODULES) or len(MODULES) != len(sources):
+        raise SystemExit(f"Check the supplementary source inventory: {sources ^ set(MODULES)}")
     if not shutil.which("lake"):
         raise SystemExit("Install elan and the pinned toolchain first.")
-    subprocess.run(["lake", "build", "CompareWalk", "CircleAssembly", "NineConcrete"],
-                   check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
+    imports = {
+        line.split()[1] for name in MODULES
+        for line in (HERE / (name + ".lean")).read_text(encoding="utf-8").splitlines()
+        if line.startswith("import ") and line.split()[1] not in sources
+        and not line.split()[1].startswith(("Lean.", "Init."))
+    }
+    subprocess.run(["lake", "build", *sorted(imports)], check=True, cwd=ROOT,
+                   stdout=subprocess.DEVNULL)
     deps = subprocess.check_output(["lake", "env", "printenv", "LEAN_PATH"],
                                    text=True, cwd=ROOT).strip()
     with tempfile.TemporaryDirectory() as folder:
@@ -42,7 +59,7 @@ def main():
             if not axioms <= {"propext", "Quot.sound", "Classical.choice"}:
                 raise SystemExit("Unexpected axioms for " + name)
         subprocess.run(["leanchecker", "-v", *MODULES], check=True, env=env, cwd=ROOT)
-    print("Path-space, harmonic and base-five checks passed. Supplementary modules replayed against their imports.")
+    print("All supplementary checks passed. Modules replayed against their imports.")
 
 
 if __name__ == "__main__":

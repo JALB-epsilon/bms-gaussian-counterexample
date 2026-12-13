@@ -6,7 +6,7 @@
 theorem harmonic_construction : ∀ᶠ j : ℕ in atTop, HarmonicConstruction j
 ```
 
-The quantifier means “for every sufficiently large natural number $j$.” One set of witnesses satisfies all the conditions below before the scale $\sigma$ is taken large. [Counterexample.lean](../Counterexample.lean) applies the implication `theorem11_of_harmonics` from [Reductions.lean](../Reductions.lean) to these witnesses.
+The quantifier means “for every sufficiently large natural number $j$.” One set of witnesses satisfies all the conditions below before the scale $\sigma$ is taken large. [Counterexample.lean](../Counterexample.lean) applies the implication `theorem1_of_harmonics` from [Reductions.lean](../Reductions.lean) to these witnesses.
 
 ## A probability on the units
 

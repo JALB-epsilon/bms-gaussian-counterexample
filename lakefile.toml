@@ -46,7 +46,7 @@ name = "MainIntegral"
 name = "PhysicalBounds"
 
 [[lean_lib]]
-name = "Theorem11"
+name = "Theorem1"
 
 [[lean_lib]]
 name = "ReturnBridge"
@@ -94,7 +94,7 @@ name = "ScalarEstimates"
 name = "ProfileDecay"
 
 [[lean_lib]]
-name = "Assembly11"
+name = "Assembly1"
 
 [[lean_lib]]
 name = "CentralSeries"

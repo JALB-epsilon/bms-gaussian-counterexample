@@ -1,16 +1,16 @@
 # From a Lean proof to a random walk
 
-The theorem `AbsoluteMoment.Atomic.theorem11` in [Counterexample.lean](../Counterexample.lean) has no hypotheses. Start with [PlainStatement.lean](../PlainStatement.lean) to read its conclusions in the notation of mathlib. The three public statements concern the same mathematical problem.
+The theorem `AbsoluteMoment.Atomic.theorem1` in [Counterexample.lean](../Counterexample.lean) has no hypotheses. Start with [PlainStatement.lean](../PlainStatement.lean) to read its conclusions in the notation of mathlib. The three public statements concern the same mathematical problem. [CompareWalk.lean](../CompareWalk.lean) proves the equivalence of the compact and expanded statements of Theorem 1.
 
 | Theorem | Result |
 |---|---|
 | `gaussian_displacement_counterexample` | Theorem 1, the normalized mean and variance, the full set of atoms and the characteristic function assertions |
 | `any_finite_moments d` | A law chosen after any prescribed finite moment order $d$, with all positive-integer readings |
-| `sqrt_n_walk` | One infinite iid walk with a non-Gaussian increment law and $\mathbb E|S_n|=\sqrt n$ |
+| `corollary1` | One infinite iid walk with a non-Gaussian increment law and $\mathbb E|S_n|=\sqrt n$ |
 
 ## Order of the choices
 
-[Theorem11.lean](../Theorem11.lean) defines the proposition
+[Theorem1.lean](../Theorem1.lean) defines the proposition
 $$
  \exists j_0\in\mathbb N\quad
  \forall j\in\mathbb N,\ j\ge j_0\quad
@@ -44,7 +44,7 @@ A real-valued Bochner integral in Lean is assigned zero when integrability fails
 
 For any iid family $X_i$ with law $\mu$, `iid_prefix_integral` identifies the joint law of $(X_0,\dots,X_{n-1})$ with `Measure.pi (fun _ : Fin n => μ)`. It applies the map formula for integration to the absolute coordinate sum. The theorem `PaperLaw.walk_on` then gives the same reading on every probability space realizing such a family.
 
-The theorem `iid_coordinates` provides the family itself on $\mathbb R^{\mathbb N}$ with the infinite product measure `Measure.infinitePi`. Independence is mathlib's `iIndepFun` and each marginal assertion is `HasLaw`. The theorem `Theorem11.walks` retains all the quantifiers over $j$ and realizes every time $n$ on the same space. The indices start at zero, so `Finset.range n` has exactly $n$ terms.
+The theorem `iid_coordinates` provides the family itself on $\mathbb R^{\mathbb N}$ with the infinite product measure `Measure.infinitePi`. Independence is mathlib's `iIndepFun` and each marginal assertion is `HasLaw`. The theorem `Theorem1.walks` retains all the quantifiers over $j$ and realizes every time $n$ on the same space. The indices start at zero, so `Finset.range n` has exactly $n$ terms.
 
 ## Normalization and non-Gaussianity
 
@@ -52,7 +52,7 @@ The theorem `iid_coordinates` provides the family itself on $\mathbb R^{\mathbb 
 $$
  \sqrt{\pi/2}\sqrt{2n/\pi}=\sqrt n .
 $$
-The atom at zero persists under this scaling. A Gaussian of positive variance assigns mass zero to a singleton. A Gaussian of zero variance with an atom at the origin is the point mass at zero, whose time-one reading is zero. Thus `Counterexample` excludes every real Gaussian including the degenerate case. Theorem `sqrt_n_walk` expresses this conclusion with ordinary measures on $\mathbb R$ and $\mathbb R^{\mathbb N}$.
+The atom at zero persists under this scaling. A Gaussian of positive variance assigns mass zero to a singleton. A Gaussian of zero variance with an atom at the origin is the point mass at zero, whose time-one reading is zero. Thus `Counterexample` excludes every real Gaussian including the degenerate case. Theorem `corollary1` expresses this conclusion with ordinary measures on $\mathbb R$ and $\mathbb R^{\mathbb N}$.
 
 ## Construction and assumptions
 

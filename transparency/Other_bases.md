@@ -40,9 +40,16 @@ $$
 \frac{b\mathbf 1_{b^s\mid y}-\mathbf 1_{b^{s-1}\mid y}}{b-1}.
 $$
 
-For prime $b$ this is the normalized [Ramanujan sum](https://ramanujan.sirinudi.org/Volumes/published/ram21.pdf#page=2). For a proper prime power the displayed subtraction still holds because the omitted residues are the multiples of $b$. It is important here to use additive counting. We never permute $E_b$ by multiplying by a possibly noninvertible element.
+For prime $b$ this is the normalized [Ramanujan sum](https://ramanujan.sirinudi.org/Volumes/published/ram21.pdf#page=2). For $b=q^k$, group the allowed residues $u\bmod q^{ks}$ by $v_q(u)=0,\ldots,k-1$. For integer $y$ the unnormalized character sum is
 
-In [Section 6](../paper/06_Values_on_the_units.tex) two different depths give zero because their difference, over the higher denominator, has numerator not divisible by $b$. At equal depths the multipliers are $1,-1/(b-1),0$. Thus the exact off-center value $-1/4$ becomes $-1/(b-1)$, whose magnitude is at most $1/4$. The bounds on $c$, the factor $1-c$ counting depths without an exact match, and the margin $3t_\ell/4$ survive.
+$$
+\sum_{d=k(s-1)+1}^{ks}c_{q^d}(y)
+=b^s\mathbf 1_{b^s\mid y}-b^{s-1}\mathbf 1_{b^{s-1}\mid y}.
+$$
+
+The prime-power formulas telescope. Additive counting includes the residues divisible by $q$ but indivisible by $q^k$. It requires no inversion of these residues.
+
+In [Section 6](../paper/06_Values_on_the_units.tex) two different depths give zero because their difference, over the higher denominator, has numerator not divisible by $b$. At equal depths the multipliers are $1,-1/(b-1),0$. Thus the exact off-center value $-1/4$ becomes $-1/(b-1)$, whose magnitude is at most $1/4$. The bounds on $c$, the bound $O(q_\ell(1-c))$ on the number of depths without an exact match, and the margin $3t_\ell/4$ survive.
 
 ## Site selection and frequency cutoffs
 
@@ -62,7 +69,7 @@ K_{\lceil3M/2\rceil,\lfloor2M\rfloor}
 K_{\lceil M/(2b)\rceil,\lfloor5M/(6b)\rfloor}.
 $$
 
-At $b=5$ these are the original indices. The multiplier vanishes below $M/(2b)$ and equals one from $5M/(6b)$ to $3M/2$, hence fixes every site for large $N$. The two bounds $(j+i)/(j-i)$ on the kernel norms tend to 7 and 4. Their sum is below 20, uniformly in the level. Averaging translations by $j b^{D-1}$ for $0\le j<b$ projects onto frequencies divisible by $b$ by a finite geometric sum.
+At $b=5$ these are the original indices. The multiplier vanishes below $M/(2b)$ and equals one from $5M/(6b)$ to $3M/2$, hence fixes every site for large $N$. The two bounds $(j+i)/(j-i)$ on the kernel norms tend to 7 and 4. Their sum is below 20, uniformly in the level. Averaging translations by $j b^{D-1}$ for $0\le j<b$ projects onto frequencies divisible by $b$ by a finite geometric sum. Subtracting this average keeps exactly the frequencies $b\nmid m$.
 
 In the early products the leading nonzero site digit has size at least $(1-o(1))M/b$ before multiplication by its power of $b$. All lower terms cost $O_b(M b^{-e})$ after division by that power. This gives the new lower cutoff. On the first three levels the separation $\gg_b M/N$ of distinct signed digits dominates the same error. The fourth moment and clipping argument on later levels uses only orthogonality on the full cyclic group. The density obtained by adding the three positive products and the uniformly summable corrections is still at least $1/4$.
 

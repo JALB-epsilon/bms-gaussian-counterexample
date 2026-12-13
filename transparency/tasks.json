@@ -159,8 +159,8 @@
     "mode": "repository",
     "prompt": "Does this release still assume the harmonic construction? Locate the proof term of the main theorem, the proof of its input, and the statement in mathlib probability notation. List the transitive axioms and a reproduction command.",
     "criteria": [
-      "Distinguishes theorem11_of_harmonics from the closed theorem11 using harmonic_construction.",
-      "Follows the proof through CircleEvidence and locates the expanded probability statements, including sqrt_n_walk.",
+      "Distinguishes theorem1_of_harmonics from the closed theorem1 using harmonic_construction.",
+      "Follows the proof through CircleEvidence and locates the expanded probability statements, including corollary1.",
       "Replays or inspects the relevant report identifying only propext, Classical.choice and Quot.sound and gives the reproducible command."
     ],
     "reference": "lean/Counterexample.lean"

@@ -1,7 +1,7 @@
 import ProfileDecay
 
 /-!
-# Theorem 1.1 from the three Fourier lemmas
+# Theorem 1 from the three Fourier lemmas
 
 This is the logical endpoint of Section 2. The assumptions below are
 existence statements for profiles, on common scales. The residual is
@@ -85,24 +85,24 @@ open scoped Real
 
 /-- The precise quantified statement follows from Lemmas 2.1, 2.2 and 2.3,
 each stated in the form used by the main construction. -/
-theorem theorem11_of_three_lemmas
+theorem theorem1_of_three_lemmas
     (returns : ∀ᶠ j : ℕ in atTop, ReturnsLemma j)
     (central : ∀ᶠ j : ℕ in atTop, CentralLemma j)
     (side : ∀ᶠ j : ℕ in atTop, SideLemma (smooth j)) :
-    Theorem11 := by
+    Theorem1 := by
   obtain ⟨j₀, hj₀⟩ := eventually_atTop.1 (returns.and (central.and side))
   refine ⟨j₀, fun j hj => ?_⟩
   obtain ⟨hr,hc,hs⟩ := hj₀ j hj
   exact (eventual_paperLaw hr hc hs).exists
 
 /-- The rescaled statement has the normalization of the original question. -/
-theorem Theorem11.original (h : Theorem11) :
+theorem Theorem1.original (h : Theorem1) :
     ∃ P : ProbabilityMeasure ℝ, Counterexample P := by
   obtain ⟨j₀,hj⟩ := h
   obtain ⟨σ,hσ,μ,hμ⟩ := hj j₀ le_rfl
   exact ⟨_, hμ.original hσ⟩
 
-#print axioms theorem11_of_three_lemmas
-#print axioms Theorem11.original
+#print axioms theorem1_of_three_lemmas
+#print axioms Theorem1.original
 
 end AbsoluteMoment.Atomic

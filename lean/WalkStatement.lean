@@ -1,4 +1,4 @@
-import Theorem11
+import Theorem1
 import Mathlib.Probability.Independence.InfinitePi
 
 /-!
@@ -89,7 +89,7 @@ theorem PaperLaw.walk_on {j : ℕ} {σ : ℝ} {μ : ProbabilityMeasure ℝ}
 
 /-- For every sufficiently large j there is a single infinite iid walk.
 The same probability measure on paths realizes all prefix lengths. -/
-theorem Theorem11.walks (h : Theorem11) :
+theorem Theorem1.walks (h : Theorem1) :
     ∃ j₀ : ℕ, ∀ j : ℕ, j₀ ≤ j →
       ∃ (σ : ℝ) (μ : ProbabilityMeasure ℝ) (P : Measure (ℕ → ℝ)),
         1 < σ ∧ PaperLaw j σ μ ∧
@@ -109,7 +109,7 @@ theorem Theorem11.walks (h : Theorem11) :
 
 /-- The original units. One probability law, distinct from every real
 Gaussian, yields an actual iid sequence with mean absolute sums √n. -/
-theorem Theorem11.original_walk (h : Theorem11) :
+theorem Theorem1.original_walk (h : Theorem1) :
     ∃ (μ : Measure ℝ) (P : Measure (ℕ → ℝ)),
       IsProbabilityMeasure μ ∧ 0 < μ {0} ∧
       (∀ (m : ℝ) (v : ℝ≥0), μ ≠ gaussianReal m v) ∧
@@ -130,7 +130,7 @@ theorem Theorem11.original_walk (h : Theorem11) :
   have ht := (iid_prefix_integral hi hl n).trans (he.1 n hn)
   exact ⟨sum_integrable_of_positive (by positivity) ht, ht⟩
 
-#print axioms Theorem11.walks
-#print axioms Theorem11.original_walk
+#print axioms Theorem1.walks
+#print axioms Theorem1.original_walk
 
 end AbsoluteMoment.Atomic

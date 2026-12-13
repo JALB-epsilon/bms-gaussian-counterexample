@@ -275,7 +275,7 @@ lemma fourier_logProfile_mellin (w Z : ι → ℂ) (J : ℝ) (hp : 0 < p) (ξ : 
     show -(-p * x) = p * x by ring, Complex.real_smul,
     show -2 * π * (-p * x) * (-ξ / p) = -2 * π * x * ξ by field_simp]
 
-/-- The displacement term in equation (F) with `a = J p`. -/
+/-- The displacement term in the definition of F_k in Section 5 with `a = J p`. -/
 def phase (J p C ξ : ℝ) (z : ℂ) :=
   cexp ((-((J * p : ℝ) : ℂ) + ((2 * π * ξ : ℝ) : ℂ) * I) *
     (Complex.log (z / C) / p))
@@ -314,7 +314,7 @@ theorem summable_harmonic (hw : Summable fun i => ‖w i‖) (hd : 0 < d)
   rw [parameter_factorization hp hC ξ (hd.trans_le (hZ i))]
   ring
 
-/-- The Fourier transform at arbitrary frequency, with the normalization of Appendix C. -/
+/-- The Fourier transform at arbitrary frequency, with the normalization of Section 5. -/
 theorem fourier_logProfile [Countable ι] (hw : Summable fun i => ‖w i‖) (hd : 0 < d)
     (hZ : ∀ i, d ≤ (Z i).re) (hJ : 0 < J) (hp : 0 < p) (hC : 0 < C) (ξ : ℝ) :
     𝓕 (logProfile w Z J p) ξ = Complex.Gamma (parameter J p ξ) / p *
@@ -436,7 +436,7 @@ theorem summable_siteWeight (b : ℤ) : Summable fun m : Sites b => ‖siteWeigh
   rw [siteWeight, Complex.norm_of_nonneg (by positivity)]
   rfl
 
-/-- The logarithmic period in Appendix C. -/
+/-- The logarithmic period in Section 5. -/
 def step (b : ℤ) (J : ℝ) := 2 * Real.log (b : ℝ) / J
 
 /-- The decay ratio between successive scales. -/
@@ -525,7 +525,7 @@ private lemma F_eq_harmonic (Z : Sites b → ℂ) (hJ : 0 < J) (k : ℤ) :
 def coefficient (b : ℤ) (J lam : ℝ) : ℝ :=
   Real.Gamma J / step b J * uniformValue b J ^ (-J) * lam
 
-/-- Discrete Mellin implication from Appendix C. The constant mode fixes the coefficient. -/
+/-- Discrete Mellin implication from Section 5. The constant mode fixes the coefficient. -/
 theorem D_power_law (hb : 1 < b) (hJ : 0 < J) (hd : 0 < d) (hZ : ∀ m, d ≤ (Z₀ m).re)
     {lam : ℝ} (hzero : F Z₀ J 0 = lam)
     (hF : ∀ k : ℤ, k ≠ 0 → F Z₀ J k = 0) (ht : 0 < t) :
@@ -547,7 +547,7 @@ theorem coefficient_pos (hb : 1 < b) (hJ : 0 < J) {lam : ℝ} (hLam : 0 < lam) :
   mul_pos (mul_pos (div_pos (Real.Gamma_pos_of_pos hJ) (step_pos hb hJ))
     (Real.rpow_pos_of_pos (uniformValue_pos hb hJ) _)) hLam
 
-/-- The vanishing-profile case in the main theorem of Appendix C. -/
+/-- The special case of the Section 5 identity with a zero constant mode. -/
 theorem D_zero (hb : 1 < b) (hJ : 0 < J) (hd : 0 < d) (hZ : ∀ m, d ≤ (Z₀ m).re)
     (hF : ∀ k : ℤ, F Z₀ J k = 0) (ht : 0 < t) : D Z₀ J t = 0 := by
   simpa [coefficient] using D_power_law hb hJ hd hZ (lam := 0) (by simp [hF])
@@ -661,7 +661,7 @@ variable {X : Type*} [MeasurableSpace X] (μ : Measure X) [IsProbabilityMeasure 
 def rateLevel (J : ℝ) (m : Sites 5) (n : ℕ) : ℂ :=
   (↑(rho 5 J ^ n) : ℂ) * ∫ x, 1 - character n m (u n x) ∂μ
 
-/-- The rates `Z(m)` from equation (Z) for base five. -/
+/-- The rates `Z(m)` from equation (4.1) for base five. -/
 def rate (J : ℝ) (m : Sites 5) : ℂ := ∑' n, rateLevel μ u J m n
 
 omit [MeasurableSpace X] in
@@ -884,7 +884,7 @@ lemma character_eq_chi (n : ℕ) (m : Sites 5) (u : Units₅) :
   rw [← he, Nat.cast_pow, Nat.cast_ofNat, Int.cast_natCast] at h
   exact h
 
-/-- The rate in Appendix C, computed with least nonnegative residues on the unit group. -/
+/-- The rate in Section 4, computed with least nonnegative residues on the unit group. -/
 def padicZ (η : Measure Units₅) (J : ℝ) (m : Sites 5) : ℂ :=
   ∑' n : ℕ, (↑(rho 5 J ^ n) : ℂ) *
     ∫ u, 1 - chi (n + 1) ((m.val : ℤ_[5]) * u.val) ∂η

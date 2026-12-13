@@ -1,0 +1,78 @@
+import SiteWeights
+import SiteRatios
+import Mathlib.NumberTheory.ZetaValues
+
+/-!
+# The inverse-square normalization in Section 5
+
+The signed sites omit multiples of five. Pairing opposite integers gives
+a factor of two. Reindexing the omitted terms by m ↦ 5m gives the factor
+5⁻². The resulting sum fixes the weight of the first grid.
+-/
+
+open AtomicMellin (Sites)
+open SectionFive (Scale)
+open SectionFive.Scale (Wstar)
+open scoped Real PNat
+
+noncomputable section
+namespace ZetaWeight
+
+private def weight (m : ℤ) : ℝ := 1 / (m : ℝ)^2
+
+private lemma summable_weight : Summable weight :=
+  Real.summable_one_div_int_pow.mpr (by norm_num : 1 < (2 : ℕ))
+
+private lemma signed_sum :
+    (∑' m : ℤ, weight m) = 2 * ∑' n : ℕ+, 1 / (n : ℝ)^2 := by
+  have he : Function.Even weight := fun m => by simp [weight]
+  simpa [weight, two_smul, two_mul] using
+    tsum_int_eq_zero_add_two_mul_tsum_pnat he summable_weight
+
+private lemma multiples_sum :
+    (∑' m : {m : ℤ // 5 ∣ m}, weight m.val) =
+      (1 / (5 : ℝ)^2) * ∑' m : ℤ, weight m := by
+  let e : ℤ ≃ {m : ℤ // 5 ∣ m} := Equiv.ofBijective
+    (fun k => ⟨5*k, dvd_mul_right _ _⟩) (by
+      constructor
+      · intro k l h
+        exact mul_left_cancel₀ (by norm_num : (5 : ℤ) ≠ 0) (congrArg Subtype.val h)
+      · rintro ⟨m,k,hk⟩
+        exact ⟨k,Subtype.ext hk.symm⟩)
+  rw [← e.tsum_eq (fun m => weight m.val), ← tsum_mul_left]
+  apply tsum_congr
+  intro k
+  change weight (5*k) = _
+  simp [weight, mul_pow]
+  exact mul_comm _ _
+
+/-- Removing the multiples of five from both signs of the zeta series. -/
+theorem Wstar_eq_zeta_two :
+    Wstar = 2 * (1 - (5 : ℝ)^(-2 : ℤ)) * ∑' n : ℕ+, 1 / (n : ℝ)^2 := by
+  have hs := summable_weight.tsum_subtype_add_tsum_subtype_compl {m : ℤ | 5 ∣ m}
+  change (∑' m : {m : ℤ // 5 ∣ m}, weight m.val) +
+    (∑' m : Sites 5, weight m.val) = ∑' m : ℤ, weight m at hs
+  rw [multiples_sum, signed_sum] at hs
+  change (∑' m : Sites 5, weight m.val) = _
+  norm_num at hs ⊢
+  linarith
+
+/-- The project normalization evaluated by the Basel identity. -/
+theorem Wstar_eq_pi_sq : Wstar = 8 * π^2 / 25 := by
+  have hz : (∑' n : ℕ+, 1 / (n : ℝ)^2) = π^2 / 6 := by
+    rw [tsum_pnat_eq_tsum_succ (f := fun n : ℕ => 1 / (n : ℝ)^2)]
+    simpa using hasSum_zeta_two.summable.tsum_eq_zero_add.symm.trans hasSum_zeta_two.tsum_eq
+  rw [Wstar_eq_zeta_two, hz]
+  norm_num
+  ring
+
+/-- The first grid has half of the full signed-site weight. -/
+theorem W_zero_eq_pi_sq (S : Scale) : S.W 0 = 4 * π^2 / 25 := by
+  rw [S.W_zero, Wstar_eq_pi_sq]
+  ring
+
+#print axioms Wstar_eq_zeta_two
+#print axioms Wstar_eq_pi_sq
+#print axioms W_zero_eq_pi_sq
+
+end ZetaWeight

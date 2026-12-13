@@ -15,13 +15,14 @@ such that the law
 \[
             \Pr\{X=x/\sigma\}=p_x\qquad(x\in\Lambda)
 \]
-is asymmetric and satisfies
+has no center of symmetry. Its characteristic function is real
+near zero, and its independent copies satisfy
 \[
               \E|S_n|=\sqrt{2n/\pi}\qquad(n\ge1).
 \]
 If \(Z\) is standard Gaussian, then
 \[
- \E X^k=\E Z^k\quad(1\le k\le 4j+4),\qquad
+ \E X^k=\E Z^k\quad(0\le k\le 4j+4),\qquad
  \E|X|^{4j+5}=\infty .
 \]
 \end{theorem}
@@ -33,16 +34,15 @@ sums have mutually singular laws for every \(n\ge1\), even though
 their first absolute moments agree.
 
 \begin{corollary}\label{cor:sqrt}
-There are independent, identically distributed non-Gaussian variables
-\(\widetilde X_i\) with
-\(\E|\widetilde X_1+\cdots+\widetilde X_n|=\sqrt n\) for all \(n\ge1\).
+There are independent copies of a non-Gaussian random variable satisfying
+\[
+ \E|\widetilde X_1+\cdots+\widetilde X_n|=\sqrt n\qquad(n\ge1).
+\]
 \end{corollary}
 \begin{proof}
-Fix one law from Theorem~\ref{thm:law} and put
-\(\widetilde X_i=\sqrt{\pi/2}\,X_i\). Multiplication by
-\(\sqrt{\pi/2}\) gives the identity for every \(n\).
-Each \(\widetilde X_i\) has variance \(\pi/2\) and an atom at
-zero. No Gaussian law has both properties.
+Set \(\widetilde X_i=\sqrt{\pi/2}\,X_i\) in Theorem~\ref{thm:law}.
+The identity follows by scaling. Each \(\widetilde X_i\) has variance
+\(\pi/2\) and an atom at zero. No Gaussian law has both properties.
 \end{proof}
 
 \subsection{Proof of Theorem~\ref{thm:law}}\label{sec:proof}
@@ -117,14 +117,14 @@ keeping the Gaussian integral with the central term. This gives
 \end{aligned}
 \end{equation}
 The first integrand is \(O_{\sigma,n}(|v|^{\alpha-2})\) at zero.
-The sum converges absolutely by comparison with \(\sum_{q\ne0}q^{-2}\). The crucial point is that we can choose
-the residue laws so that
+The sum converges absolutely by comparison with \(\sum_{q\ne0}q^{-2}\).
+Lemma~\ref{lem:returns} gives residue laws for which
 \[
  R_n(v)=D_\sigma n^{-J}+O(\sigma^{-12n})
               \qquad(|v|\le d,\ n\ge1)
 \]
-for some \(D_\sigma>0\) independent of \(v,n\)
-(Lemma~\ref{lem:returns}). Every \(\nu_v(u)\) is positive and
+for a constant \(D_\sigma>0\) independent of \(v,n\).
+Every \(\nu_v(u)\) is positive and
 continuous in \(v\), and some \(z_q(0)\) is nonreal.
 
 \smallskip
@@ -152,7 +152,7 @@ supported in \((\pi/4,3\pi/4)\), such that
       \sum_{q\in\Z}\frac{z_q(0)^n}{(2\pi q+v)^2}\,dv
       =r_n/\sigma\qquad(n\ge1).
 \]
-We now complete the definition of the functions \(f_u\) by setting
+The full contribution from the class \(u+\Z\) is therefore
 \[
  f_u(v)=F(v)\nu_v(u)+\nu(u)\big[G_\sigma(v)+\overline{G_\sigma(-v)}\big],
 \]
@@ -186,9 +186,10 @@ near the endpoints. Absolute convergence and Fourier uniqueness
 \[
  \sum_k p_{u+k}e^{\ii v(u+k)}=f_u(v).
 \]
-At zero this yields \(\sum_kp_{u+k}=\nu(u)\). Summing over \(u\)
-proves normalization. Translating by \(2\pi q\) and summing proves
-that \(\phi\) is the characteristic function of the law
+At \(v=0\) this gives \(\sum_kp_{u+k}=\nu(u)\), so the total
+mass is one. Multiplying by \(e^{2\pi\ii qu}\) and summing over
+\(u\) recovers \(\phi(2\pi q+v)\). Thus \(\phi\) is the
+characteristic function of the law
 \(\Pr\{Y=x\}=p_x\).
 
 \smallskip
@@ -201,8 +202,8 @@ For \(X=Y/\sigma\), the characteristic function near zero satisfies
  \varphi(t)=\phi(t/\sigma)=F(t/\sigma)
           =e^{-t^2/2}+O_\sigma(|t|^\alpha).
 \]
-The derivatives through order \(\alpha-1\) therefore give the
-Gaussian moments. In particular, \(X\) has mean zero. Any center
+Thus \(\varphi\) is real near zero and its derivatives through
+order \(\alpha-1\) give the Gaussian moments. In particular, \(X\) has mean zero. Any center
 of symmetry would equal the mean and make \(\varphi\) real everywhere.
 This contradicts the nonreal value \(\varphi(2\pi\sigma q)=z_q(0)\)
 found above. Finally, \eqref{eq:absolute} and \eqref{eq:In} give
@@ -230,9 +231,9 @@ In Sections~\ref{sec:law}--\ref{sec:residue}, constants may depend
 on \(N,J\). The estimates are uniform in time, residue and space
 throughout their stated ranges.
 
-The first estimate controls the sum \(R_n\) in \eqref{eq:split}.
-The second part of the estimate controls the change in each class
-relative to its own mass. We need both parts to recover the law.
+Lemma~\ref{lem:returns} controls both the sum \(R_n\) in
+\eqref{eq:split} and the change in each residue probability
+relative to its initial value.
 
 \begin{lemma}[Returns]\label{lem:returns}
 There exist a constant \(c_D>0\) independent of \(\sigma\) and a family

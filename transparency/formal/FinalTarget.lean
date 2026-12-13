@@ -3,7 +3,7 @@ import Mathlib.Probability.Independence.InfinitePi
 import Mathlib.MeasureTheory.Measure.FiniteMeasurePi
 
 /-!
-# Theorem 1.1 on a single probability space
+# Theorem 1 on a single probability space
 
 Only mathlib imports occur here. The random variable is the first coordinate,
 indexed by zero. The coordinates give independent repetitions on one path space in

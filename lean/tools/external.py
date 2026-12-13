@@ -14,18 +14,20 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[2]
 LEAN_COMMIT = "5d86aa4032284a5242470e95fbe25f1ff506763d"
 REQUIRED_ROOTS = {
-    "AbsoluteMoment.Atomic.theorem11",
+    "AbsoluteMoment.Atomic.theorem1",
     "AbsoluteMoment.Atomic.harmonic_construction",
-    "AbsoluteMoment.Atomic.theorem11_of_harmonics",
-    "AbsoluteMoment.Atomic.theorem11_of_band_estimates",
+    "AbsoluteMoment.Atomic.theorem1_of_three_lemmas",
+    "AbsoluteMoment.Atomic.theorem1_of_harmonics",
+    "AbsoluteMoment.Atomic.theorem1_of_band_estimates",
     "AbsoluteMoment.Atomic.gaussian_displacement_counterexample",
     "AbsoluteMoment.Atomic.any_finite_moments",
-    "AbsoluteMoment.Atomic.sqrt_n_walk",
+    "AbsoluteMoment.Atomic.corollary1",
     "AbsoluteMoment.Atomic.Walk.simultaneous",
     "AbsoluteMoment.Atomic.Walk.original_units",
     "MathlibWalkAudit.check_order",
     "MathlibWalkAudit.check_original",
     "MathlibWalkAudit.check_statement",
+    "MathlibWalkAudit.check_theorem1_iff",
 }
 
 

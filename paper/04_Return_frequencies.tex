@@ -47,13 +47,13 @@ restricts it to signed integers prime to \(b\). For \(g\in\Z\) let
 \]
 Write each nonzero integer uniquely as \(q=b^gm\), with \(g\ge0\) and
 \(b\nmid m\). Its weight in \eqref{eq:returns} is \(b^{-2g}w_{gm}(z)\).
-We replace \(An\) by a continuous variable \(t>0\) and add the
-scales \(g<0\). At \(z=0\), multiplying \(t\) by \(e^p\) now
-shifts the sum by one scale and multiplies its value by
-\(b^{-2}=e^{-pJ}\). This leaves a periodic factor multiplying
-\(t^{-J}\). We choose \(\eta\) to make that factor constant.
-Only the scales \(g\ge0\) represent integer frequencies. The added
-scales contribute an exponentially small error at \(t=An\).
+Replace \(An\) by a continuous variable \(t>0\). At \(z=0\),
+multiplication by \(t^J\) turns each term into
+\(m^{-2}(t\rho^g)^J e^{-t\rho^g Z(m)}\). Replacing \(t\) by
+\(t/\rho\) changes \(g\) to \(g-1\). Adding the scales \(g<0\)
+makes this shift a bijection. We choose \(\eta\) to cancel the
+resulting oscillations in \(\log t\). At \(t=An\) we can then
+discard the added scales at exponentially small cost.
 
 \begin{lemma}[Power law]\label{lem:power}
 For every sufficiently large \(J\) one can choose \(\eta\) with

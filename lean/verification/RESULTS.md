@@ -1,22 +1,40 @@
 # Verification record
 
-The source inventory for these results is [SOURCES.sha256](SOURCES.sha256). It contains the Lean files directly inside the lean directory, pinned toolchain, Lake configuration and dependency manifest. The project has 192 audited modules and a separate audit driver. From the repository root, run `shasum -a 256 -c lean/verification/SOURCES.sha256` or `sha256sum -c lean/verification/SOURCES.sha256`.
+[Theorem 1](../../paper/02_Step_law.tex) has the Lean proof [`AbsoluteMoment.Atomic.theorem1`](../Counterexample.lean). It applies `theorem1_of_harmonics` to the proved [`harmonic_construction`](../CircleEvidence.lean). No analytic premise remains. The scaled result is [`AbsoluteMoment.Atomic.corollary1`](../PlainStatement.lean).
 
-| Check | Result on this inventory |
+## Statement check
+
+[`MathlibWalkAudit.check_theorem1_iff`](../CompareWalk.lean) proves an equivalence between the [compact statement](../Theorem1.lean) and an [expanded proposition](../MathlibWalkStatement.lean) written with only mathlib imports. The proof passes the same threshold, scale and law through both implications. The quantifier over the law comes before the observation time. A single law supplies every required sum and moment.
+
+The same module checks three proof terms by direct conversion. The [native audit](native.txt) inspects all constants in the types of the five expanded probability results from [PlainStatement.lean](../PlainStatement.lean) and [WalkCorollaries.lean](../WalkCorollaries.lean). Those types use only `Init` and `Mathlib` constants. The [inspection transcript](statements.txt) prints the numbered statements, reduction, construction and transitive axiom reports. The [proof map](../docs/ProofMap.md) pairs the mathematical steps with their declarations.
+
+## Kernel and export checks
+
+The [source inventory](SOURCES.sha256) contains 192 proof modules, an audit driver, the toolchain pin, the Lake configuration and the dependency manifest. The [guide](../CHECKS.md) gives commands and versions.
+
+| Check | Recorded result |
 |---|---|
-| [Lean build and fresh native replay](native.txt) | 6,333 project declarations scanned. Only `propext`, `Classical.choice` and `Quot.sound` occurred. The full native replay passed. |
-| [Lean4Lean](lean4lean.txt) | 6,323 project declarations replayed. 66,113 checks including dependencies, counting inductive blocks once. |
-| [Public theorem roots](public-theorems.txt) | 3,278 unique theorem names were passed to lean4export. |
-| [Nanoda](nanoda_bin.txt) | 67,290 declarations checked without errors. |
-| [con-ron](con-ron.txt) | 64,047 checks completed in verified mode. |
-| [con-leche](con-leche.txt) | 64,047 checks completed in verified mode. |
+| [Native Lean](native.txt) | The audit scanned 6,334 project declarations and found only `propext`, `Classical.choice` and `Quot.sound`. Fresh kernel replay passed. |
+| [Lean4Lean](lean4lean.txt) | 6,324 safe project declarations replayed from an empty environment. The checker performed 66,114 checks including dependencies, counting inductive blocks once. |
+| [Public theorem list](public-theorems.txt) | lean4export received 3,279 unique names. The [coverage receipt](coverage.json) confirms a theorem record with type and proof for every name. |
+| [Nanoda](nanoda_bin.txt) | 67,291 declarations checked without errors. |
+| [con-ron](con-ron.txt) | 64,048 checks completed and 65,089 declarations accepted in verified mode. |
+| [con-leche](con-leche.txt) | 64,048 checks completed and 65,089 declarations accepted in verified mode. |
 
-The [coverage receipt](coverage.json) records all 3,278 requested theorem names in proof-bearing theorem records before the three export readers ran. An independent parse found 5,514 project declarations in the export across all 192 modules. The public theorem roots determine this subset. The native audit examines the larger source inventory. Both the native replayer and Lean4Lean skip the ten partial runtime helpers when replaying terms.
+The native inventory includes ten compiler-generated runtime helpers. The [Lean4Lean driver](../tools/prepare_replay.py) skips them as roots and records their names. The export readers follow the public theorem roots and their dependencies. Each checker counts inductive blocks, built-in declarations and generated terms according to its own format. The two comparison programs share a design.
 
-The [external replay driver](../tools/prepare_replay.py) excluded 10 compiler-generated runtime helpers from its roots. They are named in [the Lean4Lean log](lean4lean.txt). The native inventory includes these helpers. The theorem export follows public roots and all of their dependencies. The [reproduction instructions](../CHECKS.md) explain the count conventions.
+## Additional claims
 
-[Supplementary checks](../../transparency/formal/README.md) reassemble the power law, compare both normalizations on one probability space and verify the numerical bounds selecting base five. They run separately from the inventory above.
+The [supplementary proofs](../../transparency/formal/README.md) have a separate [source manifest](SUPPLEMENT.sha256) and [kernel log](../../transparency/formal/checked.txt). The runner checks 17 axiom reports and replays eight modules against their imports. The modules cover both normalizations on one path space, mutual singularity of the two sum laws, the central asymptotics for the same law, the power law, the two numerical inequalities selecting five and the value of the initial weight. The extension to [other bases](../../transparency/Other_bases.md) is a separate mathematical argument.
 
-The [main proof](../Counterexample.lean) has no analytic hypotheses. The [harmonic construction](../CircleEvidence.lean) provides the existence theorem used in that proof. The public theorem inventory includes both declarations, the five expanded probability statements in [PlainStatement.lean](../PlainStatement.lean) and [WalkCorollaries.lean](../WalkCorollaries.lean), and the three [direct comparisons](../CompareWalk.lean) with statements elaborated using mathlib alone.
+## File integrity
 
-The type inspection found only `Init` and `Mathlib` constants in the five probability statements. Read the [statement and axiom transcript](statements.txt) and [proof map](../docs/ProofMap.md) to compare the formal claims with Theorem 1.
+From the repository root run
+
+```sh
+shasum -a 256 -c lean/verification/SOURCES.sha256
+shasum -a 256 -c lean/verification/SUPPLEMENT.sha256
+shasum -a 256 -c lean/verification/PAPER.sha256
+```
+
+On Linux, `sha256sum -c` reads the same manifests. These commands check file identity. Run `python3 verify.py --fresh` and `python3 transparency/formal/check.py` to check the proofs.

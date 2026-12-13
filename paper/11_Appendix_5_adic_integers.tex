@@ -20,7 +20,7 @@ gives mass \(5^{-s}\) to each residue class at depth \(s\). The units
 \(E=\Z_5^\times\) have nonzero first residue. Conditioning on
 \(E\) gives \(\omega\), uniform on the \(4\cdot5^{s-1}\) unit
 classes at depth \(s\). With \(\chi_s(y)=e^{2\pi\ii [y]_{5^s}/5^s}\), the character
-average is the classical Ramanujan sum \(c_{5^s}(y)\) divided by
+average is the Ramanujan sum \(c_{5^s}([y]_{5^s})\) divided by
 \(4\cdot5^{s-1}\) \cite[Eq.~(2.5)]{Ram}. For \(s\ge1\),
 \begin{equation}\label{eq:unit-average}
  \int_E\chi_s(yu)\,d\omega(u)
@@ -30,12 +30,11 @@ Indeed, the sum over all residues is \(5^s\one_{5^s\mid y}\).
 Subtract \(5^{s-1}\one_{5^{s-1}\mid y}\) for the multiples of
 \(5\), then divide by \(4\cdot5^{s-1}\).
 
-For \(s=2\), the average is \(1\) if \(25\mid y\), \(-1/4\) if
-\(5\mid y\) but \(25\nmid y\), and zero otherwise.
-This is the source of the three multipliers in
-\eqref{eq:character}. A change at depth \(s\) can affect a whole
-class at depth \(s-1\). Its effect on the other four classes
-with the same parent has the opposite sign and one quarter the size.
+Take \(s=2\) and center the correction in \eqref{eq:character}
+at \(f=7\), the numerator of \(7/25\) in Figure~\ref{fig:returns}.
+Apply \eqref{eq:unit-average} to \(y-7\). The multiplier is \(1\)
+on \(7\bmod25\), \(-1/4\) on \(2,12,17,22\bmod25\), and zero
+outside \(2\bmod5\). These five multipliers sum to zero.
 
 \subsection*{The choice of base}
 For any prime \(b\) the same subtraction gives
@@ -88,3 +87,5 @@ Substitution gives
 \end{equation}
 These two formulas account for the powers of \(5\) in
 Section~\ref{sec:coeff}.
+
+\clearpage

@@ -29,9 +29,9 @@ theorem PaperLaw.not_gaussian {j : ℕ} {σ : ℝ} {μ : ProbabilityMeasure ℝ}
       gaussianReal_absolutelyContinuous m hv (measure_singleton (0:ℝ))
     exact (h.atom_zero hσ).ne' (by rw [he,hz])
 
-/-- The full statement of Theorem 1.1 and the characteristic function
-claims in the introduction. Both the grid and its scale are fixed before
-the time or the moment order is chosen. -/
+/-- Theorem 1 in probability notation, with the atom at zero, density of the
+atoms, strict modulus bound and returns at 2πσ5ᵍ. For each sufficiently
+large j, the same law and scale work for all n and all required k. -/
 theorem gaussian_displacement_counterexample :
     ∃ j₀ : ℕ, ∀ j : ℕ, j₀ ≤ j → ∃ (σ : ℝ) (μ : Measure ℝ),
       1 < σ ∧ IsProbabilityMeasure μ ∧
@@ -53,7 +53,7 @@ theorem gaussian_displacement_counterexample :
       (∀ t : ℝ, t ≠ 0 → ‖charFun μ t‖ < 1) ∧
       Tendsto (fun g : ℕ => 2*π*σ*5^g) atTop atTop ∧
       Tendsto (fun g : ℕ => charFun μ (2*π*σ*5^g)) atTop (𝓝 1) := by
-  obtain ⟨j₀,hj⟩ := theorem11
+  obtain ⟨j₀,hj⟩ := theorem1
   refine ⟨j₀,fun j hj₀ => ?_⟩
   obtain ⟨σ,hσ,μ,h⟩ := hj j hj₀
   refine ⟨σ,μ,hσ,inferInstance,h.concentrated,h.positive_iff hσ,
@@ -75,13 +75,13 @@ theorem any_finite_moments (d : ℕ) :
       ∀ n : ℕ, 0 < n →
         Integrable (fun x : Fin n → ℝ => |∑ i, x i|) (Measure.pi fun _ : Fin n => μ) ∧
         (∫ x : Fin n → ℝ, |∑ i, x i| ∂Measure.pi (fun _ : Fin n => μ)) = √(2*n/π) := by
-  obtain ⟨_,_,μ,hσ,h,h0,hm⟩ := theorem11.finite_moments d
+  obtain ⟨_,_,μ,hσ,h,h0,hm⟩ := theorem1.finite_moments d
   refine ⟨μ,inferInstance,h0,h.asymmetric,h.not_gaussian hσ,hm,?_⟩
   intro n hn
   exact ⟨sum_integrable_of_positive (by positivity) (h.readings n hn),h.readings n hn⟩
 
-/-- One iid process in the normalization E|Sₙ| = √n. -/
-theorem sqrt_n_walk :
+/-- Corollary 1. One iid process in the original normalization E|Sₙ| = √n. -/
+theorem corollary1 :
     ∃ (μ : Measure ℝ) (P : Measure (ℕ → ℝ)),
       IsProbabilityMeasure μ ∧ 0 < μ {0} ∧
       (∀ (m : ℝ) (v : ℝ≥0), μ ≠ gaussianReal m v) ∧
@@ -91,9 +91,9 @@ theorem sqrt_n_walk :
       ∀ n : ℕ, 0 < n →
         Integrable (fun ω => |∑ i ∈ Finset.range n, ω i|) P ∧
         (∫ ω, |∑ i ∈ Finset.range n, ω i| ∂P) = √n :=
-  theorem11.original_walk
+  theorem1.original_walk
 
 #print axioms gaussian_displacement_counterexample
 #print axioms any_finite_moments
-#print axioms sqrt_n_walk
+#print axioms corollary1
 end AbsoluteMoment.Atomic

@@ -19,7 +19,7 @@ theorem band_inputs : ∀ᶠ j : ℕ in atTop, Nonempty (BandInput j) :=
     displacement_cont ⟨0,fun S _ _ hu => displacement_small S hu⟩
     integer_band_estimates (SectionNine.eventually_concrete deltaConstant deltaConstant_pos.le)
 
-/-- The existence statement used in theorem11_of_harmonics. -/
+/-- The existence statement used in theorem1_of_harmonics. -/
 theorem harmonic_construction : ∀ᶠ j : ℕ in atTop, HarmonicConstruction j :=
   band_inputs.mono fun _ a => a.elim fun A => A.harmonics
 

@@ -1,13 +1,12 @@
 % !TeX root = paper.tex
 \section{The weights across each interval}\label{sec:continuous}
 
-Keep the measure \(\eta\) just constructed. Away from the interval
-centers, the weights \(w_{gm}(z)\) vary with \(g\), so shifting
-the scale no longer gives a periodic function of \(\log t\).
-We subtract the known solution at \(z=0\).
-After multiplication by \(t^J\) the difference will be integrable in
-\(\log t\). We vary the rates \(Z_g(m,z)\) to make its Fourier
-transform vanish.
+Keep the measure \(\eta\) from Section~\ref{sec:discrete}.
+Away from the centers the weights \(w_{gm}(z)\) depend on \(g\),
+so the index shift no longer forces periodicity. We subtract
+the solution at \(z=0\). After multiplication by \(t^J\), the
+difference is integrable in \(\log t\). We now vary the rates
+\(Z_g(m,z)\) to cancel its Fourier transform at every real frequency.
 
 \subsection{The transformed equation}
 Set \(Z_g(m,z)=Z(m)e^{p d_g(m)}\). For \(|z|\le1/4\), expansion
@@ -165,7 +164,7 @@ It vanishes off the classes in \eqref{eq:L}. On a class,
 \eqref{eq:Lbound} gives \((1+K)|d_t|\ll NR(1+X_\ell)\).
 For \(\xi\in J_K\) and \(|w-\xi|\le K/64\), we have
 \(|s_w|\ll K\), so \(|s_wd_t|\le1+X_\ell\) for large \(N\).
-Use \(|e^\zeta-1|\le |\zeta|e^{|\zeta|}\), \(|e_{gm}(z)|\ll |z|^2\)
+Use \(|e^v-1|\le |v|e^{|v|}\) with \(v=s_wd_t\), \(|e_{gm}(z)|\ll |z|^2\)
 and \eqref{eq:Lbound} for \(d-d'\).
 The integral is entire in \(w\). Cauchy's estimates give
 \[
@@ -198,3 +197,4 @@ By \eqref{eq:Lbound} the samples tend to zero uniformly as
 \(\Re Z(m)\ge1-\cos(2\pi/b)\), on a common smaller disk
 \(\Re Z_g\ge(1-\cos(2\pi/b))/2>1/4\).
 This completes the proof of \eqref{eq:power}.
+\clearpage

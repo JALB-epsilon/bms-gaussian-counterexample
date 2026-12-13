@@ -36,14 +36,14 @@ At the interval centers the denominator is an inverse square. Away from the cent
 
 The central profile solves an inverse-level integral equation. Its cusp has order $\alpha=4j+5$. The cusp's sign yields a positive tail proportional to $|x|^{-\alpha-1}$ after inversion. It also cancels the power law to exponentially small error. A single [phase correction](../lean/docs/SideGuide.md) sets all remaining errors to zero. Disjoint supports prevent mixed powers.
 
-Fourier inversion within each coset gives positive masses with the prescribed total. A single integer coset forces divergence of the absolute moment of order $\alpha$. The local expansion determines the lower moments. The proof selects the law after the prescribed moment order and before time varies. See [Theorem 1](../lean/Theorem11.lean), [its proof](../lean/Counterexample.lean) and [the path-space test](formal/FinalTarget.lean).
+Fourier inversion within each coset gives positive masses with the prescribed total. A single integer coset forces divergence of the absolute moment of order $\alpha$. The local expansion determines the lower moments. The proof selects the law after the prescribed moment order and before time varies. See [Theorem 1](../lean/Theorem1.lean), [its proof](../lean/Counterexample.lean) and [the path-space test](formal/FinalTarget.lean).
 
 ## 6. Audit the proof and the export
 
 | Checkpoint | Consequence |
 |---|---|
-| Earlier formal reduction | `theorem11_of_harmonics` required a witness. A clean axiom report for that implication alone could not prove existence. |
-| [CircleEvidence](../lean/CircleEvidence.lean) | `band_inputs` and `harmonic_construction` provide the witness. `theorem11` now has no analytic premise. |
+| Earlier formal reduction | The reduction now named `theorem1_of_harmonics` requires a witness. A clean axiom report for that implication alone could not prove existence. |
+| [CircleEvidence](../lean/CircleEvidence.lean) | `band_inputs` and `harmonic_construction` provide the witness. `theorem1` now has no analytic premise. |
 | [Separate statement check](formal/README.md) | A target written with only mathlib imports also requires the literal independent event probabilities and both normalizations on the same paths. |
 | [Independent assembly of the power law](formal/FinalPower.lean) | The common radius, positivity, absolute convergence and coefficient conditions hold for the same measure. |
 | [Export coverage](../lean/tools/external.py) | A checker can accept a valid prefix of a proof stream. The driver now verifies every requested theorem name and proof record before starting the readers. A truncated export fails this test. |

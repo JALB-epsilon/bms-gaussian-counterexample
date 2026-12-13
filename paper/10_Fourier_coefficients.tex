@@ -1,14 +1,13 @@
 % !TeX root = paper.tex
 \section{Fourier coefficients of the correction}\label{sec:coeff}
 
-The corrected rates satisfy the power law. To use them in
-Lemma~\ref{lem:returns}, we must still check that the change of rates
-preserves positive masses on \(H\). Those masses can be arbitrarily small.
-We therefore bound the Fourier coefficients of the rate change
-by a multiple of \(|z|^2P(u)\), with the same \(P(u)\) as in
-the lower bound \eqref{eq:poisson}.
-It remains to prove \eqref{eq:beta} and \eqref{eq:conductor}.
-On \(\Z_b\) consider the function
+For fixed real \(z\), the changes of rate at all integer frequencies
+must be the Fourier transform of one signed measure. We extend the
+changes to a function \(B_z\) on \(\Z_b\). Its Fourier coefficients
+\(\beta_z(u)\) must satisfy \eqref{eq:beta} and \eqref{eq:conductor}.
+These bounds let us compare each change in probability with the
+original mass in Section~\ref{sec:residue}. For complex \(z\)
+in the common disk define
 \[
  B_z(0)=0,\qquad B_z(b^g m)=\rho^g Z(m)(e^{p d_g(m,z)}-1)
               \quad(g\ge0,\ m\in E).
@@ -32,8 +31,13 @@ is bounded by
  (\rho/b)^\cond,&\cond>S_\ell.
  \end{cases}
 \]
-The first bound follows by integration. In the second case,
-convolution with the indicator's coefficients preserves conductor.
+The first bound follows from boundedness of \(Z\) and the
+Haar mass \(b^{-S_\ell}\) of the class. For the second, each
+nonzero coefficient of \(\one_{\mathcal U}\) has index \(v\) of
+conductor at most \(S_\ell\). If \(\cond(u)>S_\ell\), then
+\(\cond(u-v)=\cond(u)\). Convolution therefore uses only
+coefficients of \(Z\) of conductor \(\cond(u)\), with weights
+of absolute sum one.
 Rescaling a class by \(b^g\) gives the factor \(b^{-g}\) and
 replaces \(\cond\) by \((\cond-g)_+\) by \eqref{eq:adic-lift}.
 
@@ -49,7 +53,16 @@ The estimates sum over all sites, both signs and all \(g\ge0\) since
  \sum_\ell n_\ell h_\ell^*\rho^{-S_\ell}<\infty,
  \qquad \sum_{g\ge0}\av g^{-2}<\infty .
 \]
-Indeed \(\rho^{-S_\ell}\ll_{N,J}n_\ell^{.01}\) for \(\ell\ge3\).
+To see the first convergence, recall that \(q_\ell=1\) for
+\(\ell\ge3\). Hence \(S_\ell=S_2+2d_*(\ell-2)\). Since
+\(p=2\log b/J\), \(d_*=\lceil2000\log_b N\rceil\) and
+\(J\ge N^{200}\), we have \(2pd_*\le .01\log2\) for large \(N\).
+It follows that
+\[
+ n_\ell h_\ell^*\rho^{-S_\ell}
+ =n_\ell^{-3}e^{pS_\ell}\ll_{N,J}n_\ell^{-2.99}
+ \qquad(\ell\ge3).
+\]
 
 The resulting coefficients \(\beta_z(u)\) satisfy \eqref{eq:conductor}.
 They are even in \(z\) and analytic by local uniform convergence.
@@ -59,6 +72,15 @@ first recovers \(B_z\) pointwise.
 Its values at integers give \eqref{eq:beta}. At zero all classes
 vanish, so \(\sum_u\beta_z(u)=0\).
 For real \(z\), \(B_z(-q)=\overline{B_z(q)}\), so the coefficients
-are real. This proves Lemma~\ref{lem:power}. Section~\ref{sec:residue}
-then gives Lemma~\ref{lem:returns}, the last estimate needed in
-the proof of Theorem~\ref{thm:law}.\hfill\(\square\)
+are real. This proves Lemma~\ref{lem:power}.
+
+The same factor \(P(u)\) now appears in the bound on
+\(\beta_z(u)\) in \eqref{eq:conductor} and in the lower bound on
+\(\nu(u)\) in \eqref{eq:poisson}. Thus the comparison in
+Section~\ref{sec:residue} is uniform even for residues of arbitrarily
+small mass. It gives Lemma~\ref{lem:returns}, the last estimate
+in the proof of Theorem~\ref{thm:law}. In particular the probabilities
+in \eqref{eq:mass} are positive and give \eqref{eq:question} at
+every positive integer time.\hfill\(\square\)
+
+\clearpage

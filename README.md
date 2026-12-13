@@ -26,7 +26,9 @@ The [introduction](paper/01_Introduction.tex) explains the two experiments and t
 
 ## Verification
 
-The [Lean conclusion](lean/Counterexample.lean) has no analytic hypotheses. The [harmonic construction](lean/CircleEvidence.lean) proves the premise of the earlier conditional reduction. The stable Lean identifiers `theorem11` and `sqrt_n_walk` correspond to Theorem 1 and Corollary 1.
+[Theorem 1](lean/Theorem1.lean) is proved by [`theorem1`](lean/Counterexample.lean). It applies the reduction to the [proved harmonic construction](lean/CircleEvidence.lean). [Corollary 1](lean/PlainStatement.lean) is `corollary1`. Both proofs are unconditional.
+
+[CompareWalk.lean](lean/CompareWalk.lean) proves that the compact theorem and its [expanded probability statement](lean/MathlibWalkStatement.lean) imply each other. The proof keeps the same law and scale in both directions. [Supplementary checks](transparency/formal/README.md) cover the two normalizations on one path space, the singularity of the sum laws, the central asymptotics, the power law, the choice of base and the inverse-square sum in Section 5.
 
 From the repository root, with [elan](https://github.com/leanprover/elan), Git and Python 3 installed, run
 

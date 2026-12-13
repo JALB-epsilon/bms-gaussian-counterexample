@@ -86,8 +86,11 @@ unchanged. The constant terms from the sites give
 \]
 This proves \eqref{eq:discrete-error} since \(\mathcal B(0)\asymp1\).
 
-Consequently \(T(u)=u-\mathcal F(u)+(R/4)\one_{\{k=0\}}\)
-maps the ball into itself for large \(N\).
+The first grid has cancelled the leading term at zero. To
+retain a smaller positive constant, set
+\(T(u)=u-\mathcal F(u)+(R/4)\one_{\{k=0\}}\).
+The error in \eqref{eq:discrete-error} is \(o(R)\), so \(T\) maps
+the ball into itself for large \(N\).
 The ball is compact for coordinatewise convergence.
 Each coordinate is bounded by \(3R\), and each band condition is
 closed and uses finitely many coordinates. The map is continuous
@@ -100,6 +103,7 @@ band \cite[Ch.~2, \S5.2]{SS}. Brouwer's theorem gives a fixed point of \(P_{H'} 
 finite-dimensional section supported in \(|k|<H'\).
 Pass to a coordinatewise convergent subsequence as \(H'\to\infty\).
 Each multiplier tends to one, so the limit is a fixed point of \(T\).
-The resulting measure \(\eta\) satisfies all of \eqref{eq:target}.
+The resulting measure \(\eta\) satisfies \eqref{eq:target}
+with \(F_0=R\mathcal B(0)/4>0\).
 Equation~\eqref{eq:mellin} gives \eqref{eq:power} at \(z=0\).
 We keep this measure fixed.

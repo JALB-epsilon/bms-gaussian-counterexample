@@ -1,10 +1,10 @@
-import Assembly11
+import Assembly1
 import SideLemma
 import CentralConclusion
 import SectionTen
 
 /-!
-# Theorem 1.1 from the harmonic construction
+# Theorem 1 from the harmonic construction
 
 Lemmas 2.2 and 2.3 hold by the central and side proofs. Section 10
 and Section 4 reduce Lemma 2.1 to data on the 5-adic units. The existence
@@ -37,16 +37,16 @@ theorem HarmonicConstruction.returns {j : ℕ} (h : HarmonicConstruction j) : Re
 
 /-- Main implication. The input must hold for all sufficiently large j.
 In particular its witnesses must work for the full sequence of harmonics. -/
-theorem theorem11_of_harmonics
-    (hH : ∀ᶠ j : ℕ in atTop, HarmonicConstruction j) : Theorem11 := by
-  exact theorem11_of_three_lemmas (hH.mono fun _ h => h.returns)
+theorem theorem1_of_harmonics
+    (hH : ∀ᶠ j : ℕ in atTop, HarmonicConstruction j) : Theorem1 := by
+  exact theorem1_of_three_lemmas (hH.mono fun _ h => h.returns)
     ((eventually_ge_atTop (1:ℕ)).mono fun _ hj => Central.central_lemma hj)
     (Eventually.of_forall fun j => Side.side_lemma (smooth j))
 
 /-- Select a single law after prescribing the finite moment order d.
 The same law has all positive-integer readings and an atom at the origin.
 The bound d may be zero. -/
-theorem Theorem11.finite_moments (h : Theorem11) (d : ℕ) :
+theorem Theorem1.finite_moments (h : Theorem1) (d : ℕ) :
     ∃ (j : ℕ) (σ : ℝ) (μ : ProbabilityMeasure ℝ), 1 < σ ∧ PaperLaw j σ μ ∧
       0 < (μ : Measure ℝ) {0} ∧ ∀ k : ℕ, k ≤ d → MomentMatches μ k := by
   obtain ⟨j₀,hj⟩ := h
@@ -58,10 +58,10 @@ proof that the rescaled law differs from every Gaussian law. -/
 theorem counterexample_of_harmonics
     (hH : ∀ᶠ j : ℕ in atTop, HarmonicConstruction j) :
     ∃ P : ProbabilityMeasure ℝ, Counterexample P :=
-  (theorem11_of_harmonics hH).original
+  (theorem1_of_harmonics hH).original
 
-#print axioms theorem11_of_harmonics
-#print axioms Theorem11.finite_moments
+#print axioms theorem1_of_harmonics
+#print axioms Theorem1.finite_moments
 #print axioms counterexample_of_harmonics
 
 end AbsoluteMoment.Atomic

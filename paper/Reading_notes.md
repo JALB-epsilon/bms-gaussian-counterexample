@@ -51,7 +51,7 @@ Any prime base $b$ produces returns for atoms in a scaled copy of $\mathbb Z[1/b
 
 ## The arithmetic in the Fourier sums
 
-The average over the invertible residues modulo $5^s$ is the classical [Ramanujan sum](https://ramanujan.sirinudi.org/Volumes/published/ram21.pdf#page=2) $c_{5^s}(y)$ divided by $4\cdot5^{s-1}$. Equation (A.1) follows by subtracting the multiples of five from the full cyclic sum.
+The average over the invertible residues modulo $5^s$ is the classical [Ramanujan sum](https://ramanujan.sirinudi.org/Volumes/published/ram21.pdf#page=2) $c_{5^s}([y]_{5^s})$ divided by $4\cdot5^{s-1}$. Equation (A.1) follows by subtracting the multiples of five from the full cyclic sum.
 
 There is also a direct zeta identity. [Section 5](05_Harmonic_equations.tex) sums inverse-square weights over both signs of the integers left after removing multiples of five. The [defining Dirichlet series](https://dlmf.nist.gov/25.2.E1) and the [value at two](https://dlmf.nist.gov/25.6.E1) give
 
@@ -60,7 +60,17 @@ W_* = \sum_{\substack{m\in\mathbb Z\\5\nmid m}}\frac{1}{m^2}
 =2(1-5^{-2})\zeta(2)=\frac{8\pi^2}{25}.
 $$
 
-Here $\zeta(2)$ fixes a normalization. The Mellin calculation in (5.1) concerns a periodic function of logarithmic time. Its nonconstant coefficients vanish by the choice of the rates in Section 8. This cancellation involves a weighted exponential sum with deliberately chosen phases. The Riemann hypothesis concerns the [nontrivial zeros](https://dlmf.nist.gov/25.10#i) of $\zeta(s)$. The construction neither assumes nor determines their location.
+More generally, for $\Re s>1$,
+$
+\sum_{\substack{m\in\mathbb Z\\5\nmid m}} |m|^{-s}
+=2\left(\sum_{k\ge1} k^{-s} - \sum_{k\ge1}(5k)^{-s}\right)
+=2(1-5^{-s})\zeta(s).
+$
+In [Euler's product](https://dlmf.nist.gov/25.2.E11), the factor $1-5^{-s}$ removes the prime five. All three series converge absolutely in this half-plane.
+
+At $s=2$ this fixes the initial weight $W_0=W_*/2=4\pi^2/25$ of the first grid. [ZetaWeight.lean](../transparency/formal/ZetaWeight.lean) proves these identities for the actual sum in [SiteWeights.lean](../lean/SiteWeights.lean). The same series bounds the terms away from $q=0$ in Section 3.2 by $8\zeta(2)/(9\pi^2)=4/27$, which keeps the diagonal coefficient positive. [SideWeights.lean](../lean/SideWeights.lean) proves that bound.
+
+In (5.1) the gamma function controls the Fourier coefficients. Its values at $J-2\pi i k/p$ are [nonzero](https://dlmf.nist.gov/5.2#i). Thus the only way to remove the nonconstant Fourier modes in logarithmic time is to force $F_k=0$ for each $k\ne0$. Section 8 chooses the phases in those exponential sums. The Riemann hypothesis concerns the [nontrivial zeros](https://dlmf.nist.gov/25.10#i) of $\zeta(s)$. The construction neither assumes nor determines their location.
 
 ## The cancellation
 
