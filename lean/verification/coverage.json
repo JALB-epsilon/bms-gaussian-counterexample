@@ -1,7 +1,7 @@
 {
-  "requested_roots": 3279,
-  "exported_roots": 3279,
-  "sha256": "dc45c58905063de1b600e18c95a148ea3d05cf46ed6a941dc4926d209da07921",
+  "requested_roots": 3282,
+  "exported_roots": 3282,
+  "sha256": "48196df0174e4260cd9591faa146dc1dad0b9a912904c1c4297a0169f2b74aa7",
   "meta": {
     "exporter": {
       "name": "lean4export",

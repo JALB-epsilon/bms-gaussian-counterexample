@@ -17,8 +17,7 @@ Use a smooth even partition of unity \(\psi_K\) on \(\R\),
 \(J_K=\{K/2\le|\xi|\le2K\}\) for \(K>1\).
 Take \(\psi_1\) nonincreasing on the positive axis, one through 1,
 and \(\psi_K(\xi)=\psi_1(\xi/K)-\psi_1(2\xi/K)\) for \(K>1\).
-For a function \(f\) use \(f^\vee(y)=\int_\R f(\xi)e^{2\pi\ii y\xi}\,d\xi\).
-For sequences on \(\Z\) replace the integral by a sum. Set
+With the Fourier conventions in Section~\ref{sec:bounds}, set
 \begin{equation}\label{eq:bands}
  \|u\|_{\mathcal Y}=\sup_{K,y}|(\psi_K u)^\vee(y)|\quad(\Z),
  \qquad
@@ -82,7 +81,10 @@ equal to one for \(3k_{\ell-1}/4\le|\xi|\le3k_\ell/2\), supported
 in \(k_{\ell-1}/2\le|\xi|\le2k_\ell=n_\ell/32\), by rescaling
 fixed cutoffs. Then \([\theta_\ell]_K\ll1\), and wherever
 \(1-\theta_\ell\) or its derivatives are nonzero,
-\(A_\ell(|\xi|)\le N^{-1900}\).
+\(A_\ell(|\xi|)\le N^{-1900}\). Indeed, below the plateau the
+preceding level dominates by at least \(e^{L_{\ell-1}/4}\)
+when \(\ell>0\). Above it the next level dominates by at least
+\(e^{L_\ell/2}\). Both bounds suffice since \(L_\ell\ge7900\log N\).
 
 Set \(X_\ell=K/n_\ell\) and \(A_\ell^*=\sup_{\xi\in J_K}A_\ell(|\xi|)\).
 For each fixed \(C_1\ge0\) and all sufficiently large \(N\),
@@ -107,9 +109,20 @@ slope has magnitude
 \(2\pi K(v_\infty-v_\ell)=K\sum_{i\ge\ell}L_i/k_i\ll N^{1.1}X_\ell\).
 For the other sign, \(e^{-4\pi v_\ell|\xi|}\) absorbs powers of
 \(Kv_\ell\) for \(K\ge2\). For \(K=1\) use \(v_\ell\le N^{.04}\).
-By \eqref{eq:envsum} the \(i\)-th scaled derivative of the denominator
-divided by the denominator is \(O(N^{1.1i})\).
-The quotient rule proves \eqref{eq:envder}.
+Write \(P_{\ell\tau}=V/\mathcal B_*\) after the cancellation.
+The two slope estimates give
+\[
+ \frac{K^i|V^{(i)}|}{\mathcal B_*}
+ \ll N^{1.1i}(1+X_\ell)^i A_\ell(|\xi|),\qquad 0\le i\le4 .
+\]
+Summing over the signs and levels and applying \eqref{eq:envsum}
+gives \(K^i|\mathcal B_*^{(i)}|/\mathcal B_*\ll N^{1.1i}\).
+Differentiate \(\mathcal B_*P_{\ell\tau}=V\) and divide by \(\mathcal B_*\).
+Each term with \(j\ge1\) derivatives on \(\mathcal B_*\) costs
+\(O(N^{1.1j})\) times the scaled derivative of order \(i-j\)
+of \(P_{\ell\tau}\). Induction therefore gives the same bound
+as for the numerator above. Since \(1.1i\le4.4<5\), this proves
+\eqref{eq:envder}.
 
 \subsection{Weights within a class}
 From now on take \(R=N^{-20}\) and
@@ -143,8 +156,8 @@ whose last class is \(\mathcal C_{\ell r}^\tau\).
  \sum_{\substack{m\in\mathcal R_{\ell r}^\tau\\m\ne\tau m_{\ell r}}}[T_m]_K
        &\ll N^{24}b^{-d_*}R_\ell(K) . \label{eq:other-bounds}
 \end{align}
-To prove \eqref{eq:other-bounds}, put \(x_m=\Re h(m)-U-x_{\ell r}\) and
-\(y_m=-\varepsilon\Im h(m)-v_\ell\) with the sign fixed as above.
+To prove \eqref{eq:other-bounds}, put \(x_m=\Re{h(m)}-U-x_{\ell r}\) and
+\(y_m=-\varepsilon\Im{h(m)}-v_\ell\) with the sign fixed as above.
 Then
 \[
  T_m=\frac{M_\ell^2 b^{-2x_{\ell r}}}{m^2}

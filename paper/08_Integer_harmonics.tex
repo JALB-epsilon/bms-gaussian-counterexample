@@ -25,12 +25,22 @@ This gives \eqref{eq:small} and permits the construction of
 Section~\ref{sec:prescribe}.
 
 
-Pairing \(m,-m\) gives the required conjugate symmetry. We claim
+\begin{lemma}[Error on the integer frequencies]\label{lem:integer}
+Let \(u_{-k}=\overline{u_k}\) and \(\|u\|_{\mathcal Y}\le R=N^{-20}\).
+For the displacements \eqref{eq:delta}, the normalized sums
+\(\mathcal F(u)\) have the same conjugate symmetry and satisfy
 \begin{equation}\label{eq:discrete-error}
  \|\mathcal F(u)-u\|_{\mathcal Y}\ll N^{-100}+N^{10}R^2 .
 \end{equation}
-Each last class contributes
-\(n_\ell^{-1} e^{2\pi\ii k x_{\ell r}}\sum_m T_m(k)\).
+\end{lemma}
+\begin{proof}
+The terms at \(m\) and \(-m\) give conjugate symmetry.
+We group the terms by last class. The contribution from
+\(\mathcal R_{\ell r}^\tau\) is
+\[
+ \frac{e^{2\pi\ii kx_{\ell r}}}{n_\ell}
+     \sum_{m\in\mathcal R_{\ell r}^\tau} T_m(k).
+\]
 We sum within each band before taking the supremum.
 By \eqref{eq:grid}, \eqref{eq:envsum} and \eqref{eq:other-bounds},
 the representatives other than the sites in these classes
@@ -85,24 +95,37 @@ unchanged. The constant terms from the sites give
                      =-2W_0+O(W_1)=-W_*+O(W_1).
 \]
 This proves \eqref{eq:discrete-error} since \(\mathcal B(0)\asymp1\).
+\end{proof}
 
-The first grid has cancelled the leading term at zero. To
-retain a smaller positive constant, set
-\(T(u)=u-\mathcal F(u)+(R/4)\one_{\{k=0\}}\).
-The error in \eqref{eq:discrete-error} is \(o(R)\), so \(T\) maps
-the ball into itself for large \(N\).
-The ball is compact for coordinatewise convergence.
-Each coordinate is bounded by \(3R\), and each band condition is
-closed and uses finitely many coordinates. The map is continuous
-in this topology. Each \(h(m)\) uses finitely many coordinates,
-and \(C_{N,J,k}m^{-2}\) dominates the terms of \(F_k\).
+\subsection*{A single solution for all integer frequencies}
+The first grid cancels the leading term at zero. To retain a
+smaller positive constant, set
+\[
+ \mathcal P(u)=u-\mathcal F(u)+(R/4)\one_{\{k=0\}}.
+\]
+The error in Lemma~\ref{lem:integer} is \(o(R)\), so \(\mathcal P\)
+maps the closed ball of conjugate-symmetric sequences into itself.
+This ball is compact for coordinatewise convergence. Indeed,
+each frequency lies in at most three bands, and the Fourier
+coefficients of each band have modulus at most \(R\).
+Hence \(|u_k|\le3R\). The band conditions are closed since each
+uses finitely many coordinates. The ball is therefore a closed
+subset of a countable product of compact disks.
 
-For an integer \(H'\ge1\), let \(P_{H'}\) multiply coordinate \(k\)
-by \((1-|k|/H')_+\). Convolution by the Fej\'er kernel contracts each
-band \cite[Ch.~2, \S5.2]{SS}. Brouwer's theorem gives a fixed point of \(P_{H'} T\) on the
-finite-dimensional section supported in \(|k|<H'\).
-Pass to a coordinatewise convergent subsequence as \(H'\to\infty\).
-Each multiplier tends to one, so the limit is a fixed point of \(T\).
+For fixed \(m\), only finitely many levels change \(h(m)\), and
+each displacement in \eqref{eq:delta} is a finite sum.
+The continuity established in Section~\ref{sec:prescribe} and
+the majorant \(C_{N,J,k}m^{-2}\) for each fixed \(k\) give
+coordinatewise continuity of \(\mathcal P\) by dominated convergence.
+Let \(P_M\) multiply coordinate \(k\) by \((1-|k|/M)_+\) for
+\(M\ge1\). Convolution by the Fej\'er kernel contracts each band
+\cite[Ch.~2, \S5.2]{SS}. Thus \(P_M\mathcal P\) maps the compact
+convex section supported in \(|k|<M\) into itself. Brouwer's
+theorem gives a fixed point \(u^{(M)}\) in this section.
+Take a coordinatewise convergent subsequence as \(M\to\infty\).
+For each \(k\), the multiplier tends to one. Passing to the limit
+in \(u^{(M)}_k=(1-|k|/M)_+\mathcal P(u^{(M)})_k\) gives a fixed
+point of \(\mathcal P\).
 The resulting measure \(\eta\) satisfies \eqref{eq:target}
 with \(F_0=R\mathcal B(0)/4>0\).
 Equation~\eqref{eq:mellin} gives \eqref{eq:power} at \(z=0\).

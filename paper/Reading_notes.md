@@ -7,12 +7,12 @@ Lawrence Berkeley National Laboratory · Department of Statistics, University of
 
 ## The two normalizations
 
-The first page of *Absolute Moment Problem* asks whether a sequence of independent, identically distributed real variables with $\mathbb E|Y_1+\cdots+Y_n|=\sqrt n$ for every positive integer $n$ must be Gaussian. The historical formulation on the same page uses a comparison walk with standard Gaussian steps. Neither formulation assumes a density.
+Professor Philip Ernst brought the question to the author’s attention in the form given on page 1 of *Absolute Moment Problem*. Section 1 asks whether a sequence of independent, identically distributed real variables with $\mathbb E|\widetilde X_1+\cdots+\widetilde X_n|=\sqrt n$ for every positive integer $n$ must be Gaussian. Section 2 compares the sums with those of standard Gaussian steps. Corollary 1 answers Section 1 directly, and Theorem 1 uses the normalization of Section 2. Both questions allow arbitrary laws.
 
-For standard Gaussian steps the sum has the law of $\sqrt n\,G$, where $G$ is standard Gaussian. Its mean absolute value is $\sqrt{2n/\pi}$. Here is the calculation linking the two questions. Choose **one** law from Theorem 1 and put $Y_i=\sqrt{\pi/2}\,X_i$. For every positive integer $n$,
+For standard Gaussian steps the sum has the law of $\sqrt n\,G$, where $G$ is standard Gaussian. Its mean absolute value is $\sqrt{2n/\pi}$. Here is the calculation linking the two questions. Choose **one** law from Theorem 1 and put $\widetilde X_i=\sqrt{\pi/2}\,X_i$. For every positive integer $n$,
 
 $$
-\mathbb E|Y_1+\cdots+Y_n|
+\mathbb E|\widetilde X_1+\cdots+\widetilde X_n|
 =\sqrt{\pi/2}\,\mathbb E|X_1+\cdots+X_n|
 =\sqrt{\pi/2}\sqrt{2n/\pi}=\sqrt n.
 $$
@@ -72,6 +72,19 @@ At $s=2$ this fixes the initial weight $W_0=W_*/2=4\pi^2/25$ of the first grid. 
 
 In (5.1) the gamma function controls the Fourier coefficients. Its values at $J-2\pi i k/p$ are [nonzero](https://dlmf.nist.gov/5.2#i). Thus the only way to remove the nonconstant Fourier modes in logarithmic time is to force $F_k=0$ for each $k\ne0$. Section 8 chooses the phases in those exponential sums. The Riemann hypothesis concerns the [nontrivial zeros](https://dlmf.nist.gov/25.10#i) of $\zeta(s)$. The construction neither assumes nor determines their location.
 
+## Notation in Sections 2–10
+
+| Symbol | Meaning |
+|---|---|
+| $X$, $S_n$, $\varphi$ | The variance-one step, its sum at time $n$ and the characteristic function of the step |
+| $Y=\sigma X$, $\Psi$ | The unscaled variable on $\Lambda$ and its characteristic function $\Psi(t)=\varphi(\sigma t)$ |
+| $x=u+k$, $\nu(u)$ | A value of $Y$, with fractional part $u$ and integer part $k$. The mass of the whole class is $\nu(u)$. |
+| $F(v)=\Phi(\sigma v)$, $G_\sigma(v)$ | The central profile and the correction near $\pi/2$ |
+| $J$, $\alpha$, $B$ | The power-law exponent, the first divergent absolute moment order and the number of derivatives used in the estimates |
+| $q=b^g m$, $b=5$ | A nonzero frequency index with $g\ge0$ and $m$ prime to five. Negative $g$ are auxiliary scales in the Mellin sum. |
+| $Z(m)$, $Z_g(m,z)$ | The rate at an interval center and its perturbation at offset $z=v/(2\pi)$ |
+| $\ell$, $n_\ell$, $D_\ell$ | Grid level, site count and last character depth. The sample size stays $n$. |
+
 ## The cancellation
 
 The formula for $\mathbb E|S_n|$ in (1.2) integrates the $n$th power of the characteristic function against an inverse-square weight after subtracting its real part from one. Only frequencies near modulus one can keep contributing appreciably to the powers at large $n$. The Gaussian has one such region, near zero. The atomic law has infinitely many more.
@@ -80,7 +93,7 @@ The obstacle is a small periodic variation in the logarithm of time. At interval
 
 Section 5 explains the role of asymmetry. If all rates were real, the required vanishing Fourier coefficients would make a positive atomic measure on the circle equal to a positive multiple of uniform measure. This is impossible. The proof chooses complex conjugate rates. Sections 6–8 realize them with positive probabilities, and Sections 9–10 control the inverse-square weight between the centers.
 
-The proof of Theorem 1 is in **Section 2.2**. Lemma 2.1 evaluates the contribution of the returns. Lemma 2.2 cancels its main term near zero. For the residual sequence $I_n(\phi_0)$, set $r_n=-\sigma I_n(\phi_0)/2$. Lemma 2.3 constructs one function whose reflected pair contributes $2r_n/\sigma$ at each $n$. The supports are disjoint, so taking powers introduces no mixed terms. The sum is exactly zero for every $n$.
+The proof of Theorem 1 is in **Section 2.3**. Lemma 2.1 evaluates the contribution of the returns. Lemma 2.2 cancels its main term near zero. For the residual sequence $I_n(\Psi_0)$, set $r_n=-\sigma I_n(\Psi_0)/2$. Lemma 2.3 constructs one function whose reflected pair contributes $2r_n/\sigma$ at each $n$. The supports are disjoint, so taking powers introduces no mixed terms. The sum is exactly zero for every $n$.
 
 Equation (2.9) gives the probabilities. It factors out the mass of each residue class before comparing the correction with the positive central term. This works even on classes of arbitrarily small mass. Fourier inversion recovers the intended characteristic function and total mass one.
 

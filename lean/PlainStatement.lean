@@ -5,10 +5,10 @@ import PaperFrequencies
 /-!
 # The counterexample in standard probability notation
 
-The types of the last three theorems in this file contain no definitions
-from this project. The finite products are mathlib's Measure.pi. The
-second form allows any prescribed finite number of moments. The last
-form is a single iid process in the units of the original question.
+The last four statements use only Lean and mathlib definitions. The
+finite products use Measure.pi. Corollary 1 gives the iid process in the
+original units. Corollary 2 compares the strict pointwise bound with
+the limsup at infinity for a single law.
 -/
 
 noncomputable section
@@ -93,7 +93,28 @@ theorem corollary1 :
         (∫ ω, |∑ i ∈ Finset.range n, ω i| ∂P) = √n :=
   theorem1.original_walk
 
+/-- Corollary 2. Strict modulus away from zero can coexist with the Gaussian
+absolute moments and limsup one, even with a real characteristic function near zero. -/
+theorem corollary2 :
+    ∃ (σ : ℝ) (μ : Measure ℝ), 1 < σ ∧ IsProbabilityMeasure μ ∧
+      0 < μ {0} ∧ (∀ c : ℝ, μ.map (fun x : ℝ => 2*c-x) ≠ μ) ∧
+      (∀ (m : ℝ) (v : ℝ≥0), μ ≠ gaussianReal m v) ∧
+      (∀ n : ℕ, 0 < n →
+        Integrable (fun x : Fin n → ℝ => |∑ i, x i|) (Measure.pi fun _ : Fin n => μ) ∧
+        (∫ x : Fin n → ℝ, |∑ i, x i| ∂Measure.pi (fun _ : Fin n => μ)) = √(2*n/π)) ∧
+      (∃ ε : ℝ, 0 < ε ∧ ∀ t : ℝ, |t| < ε → (charFun μ t).im = 0) ∧
+      (∀ t : ℝ, t ≠ 0 → ‖charFun μ t‖ < 1) ∧
+      Tendsto (fun g : ℕ => charFun μ (2*π*σ*(5:ℝ)^g)) atTop (𝓝 1) ∧
+      limsup (fun t : ℝ => ‖charFun μ t‖) (comap (fun t : ℝ => |t|) atTop) = 1 := by
+  obtain ⟨j₀,hj⟩ := theorem1
+  obtain ⟨σ,hσ,μ,h⟩ := hj j₀ le_rfl
+  refine ⟨σ,μ,hσ,inferInstance,h.atom_zero hσ,h.asymmetric,h.not_gaussian hσ,?_,
+    h.real_near_zero,fun _ => h.strict_charFun hσ,(h.returns hσ).limit,h.limsup_charFun hσ⟩
+  intro n hn
+  exact ⟨sum_integrable_of_positive (by positivity) (h.readings n hn),h.readings n hn⟩
+
 #print axioms gaussian_displacement_counterexample
 #print axioms any_finite_moments
 #print axioms corollary1
+#print axioms corollary2
 end AbsoluteMoment.Atomic

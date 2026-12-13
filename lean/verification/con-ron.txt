@@ -1,12 +1,12 @@
 con-ron --verified --jobs=3 --progress=40000 theorems.ndjson
 con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
-con-ron: parse done: 65119 fold records — 65111 declarations after the 8 built-in prelude records (8 stream copies of prelude records dropped) t=1.020s (parse 1.020s)
-con-ron: install 0/65119 basis t=1.020s
-con-ron: install 40000/65119 thm Ideal.Quotient.field._proof_6 t=4.851s
-con-ron: install done: 65119/65119 declarations installed, 64048 checks pending t=8.328s (install 7.308s)
-con-ron: check 40000/64048 theorem _private.Mathlib.MeasureTheory.MeasurableSpace.Constructions.0.measurable_uniqueElim._simp_1_2 t=15.815s
-con-ron: check done: 64048/64048 t=28.979s (check 20.651s)
-con-ron: done: parse 1.020s, install 7.308s, check 20.651s, 3 workers t=28.979s
-con-ron: accepted 65089 declarations (--verified)
-con-ron: environment: 68327 constants from 65119 fold records (8 built-in prelude records, 8 stream copies of them dropped)
+con-ron: parse done: 65127 fold records — 65119 declarations after the 8 built-in prelude records (8 stream copies of prelude records dropped) t=0.958s (parse 0.958s)
+con-ron: install 0/65127 basis t=0.958s
+con-ron: install 40000/65127 thm Ideal.Quotient.field._proof_6 t=4.667s
+con-ron: install done: 65127/65127 declarations installed, 64056 checks pending t=7.980s (install 7.022s)
+con-ron: check 40000/64056 theorem _private.Mathlib.MeasureTheory.MeasurableSpace.Constructions.0.measurable_uniqueElim._simp_1_2 t=15.152s
+con-ron: check done: 64056/64056 t=28.015s (check 20.035s)
+con-ron: done: parse 0.958s, install 7.022s, check 20.035s, 3 workers t=28.015s
+con-ron: accepted 65097 declarations (--verified)
+con-ron: environment: 68335 constants from 65127 fold records (8 built-in prelude records, 8 stream copies of them dropped)
 Exit code 0

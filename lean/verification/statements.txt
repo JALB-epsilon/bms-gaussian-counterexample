@@ -13,6 +13,27 @@ AbsoluteMoment.Atomic.corollary1 :
                     MeasureTheory.Integrable (fun ω => |∑ i ∈ Finset.range n, ω i|) P ∧
                       ∫ (ω : ℕ → ℝ), |∑ i ∈ Finset.range n, ω i| ∂P = √↑n
 'AbsoluteMoment.Atomic.corollary1' depends on axioms: [propext, Classical.choice, Quot.sound]
+AbsoluteMoment.Atomic.corollary2 :
+  ∃ σ μ,
+    1 < σ ∧
+      MeasureTheory.IsProbabilityMeasure μ ∧
+        0 < μ {0} ∧
+          (∀ (c : ℝ), MeasureTheory.Measure.map (fun x => 2 * c - x) μ ≠ μ) ∧
+            (∀ (m : ℝ) (v : NNReal), μ ≠ ProbabilityTheory.gaussianReal m v) ∧
+              (∀ (n : ℕ),
+                  0 < n →
+                    MeasureTheory.Integrable (fun x => |∑ i, x i|) (MeasureTheory.Measure.pi fun x => μ) ∧
+                      (∫ (x : Fin n → ℝ), |∑ i, x i| ∂MeasureTheory.Measure.pi fun x => μ) = √(2 * ↑n / Real.pi)) ∧
+                (∃ ε, 0 < ε ∧ ∀ (t : ℝ), |t| < ε → (MeasureTheory.charFun μ t).im = 0) ∧
+                  (∀ (t : ℝ), t ≠ 0 → ‖MeasureTheory.charFun μ t‖ < 1) ∧
+                    Filter.Tendsto (fun g => MeasureTheory.charFun μ (2 * Real.pi * σ * 5 ^ g)) Filter.atTop (nhds 1) ∧
+                      Filter.limsup (fun t => ‖MeasureTheory.charFun μ t‖) (Filter.comap (fun t => |t|) Filter.atTop) =
+                        1
+'AbsoluteMoment.Atomic.corollary2' depends on axioms: [propext, Classical.choice, Quot.sound]
+AbsoluteMoment.Atomic.PaperLaw.limsup_charFun {μ : MeasureTheory.ProbabilityMeasure ℝ} {σ : ℝ} {j : ℕ}
+  (h : PaperLaw j σ μ) (hσ : 1 < σ) :
+  Filter.limsup (fun t => ‖MeasureTheory.charFun (↑μ) t‖) (Filter.comap (fun t => |t|) Filter.atTop) = 1
+'AbsoluteMoment.Atomic.PaperLaw.limsup_charFun' depends on axioms: [propext, Classical.choice, Quot.sound]
 AbsoluteMoment.Atomic.gaussian_displacement_counterexample :
   ∃ j₀,
     ∀ (j : ℕ),
@@ -111,9 +132,12 @@ theorem MathlibWalkAudit.check_order : ∀ (d : ℕ), MathlibWalkAudit.FiniteOrd
 fun d => any_finite_moments d
 theorem MathlibWalkAudit.check_original : MathlibWalkAudit.Original :=
 corollary1
+theorem MathlibWalkAudit.check_sharpness : MathlibWalkAudit.Sharpness :=
+corollary2
 'MathlibWalkAudit.check_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathlibWalkAudit.check_order' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathlibWalkAudit.check_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathlibWalkAudit.check_sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
 MathlibWalkAudit.check_theorem1_iff : Theorem1 ↔ MathlibWalkAudit.Statement
 'MathlibWalkAudit.check_theorem1_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 theorem AbsoluteMoment.Atomic.theorem1 : Theorem1 :=

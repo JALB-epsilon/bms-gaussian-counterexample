@@ -193,7 +193,7 @@ import Lean.Util.CollectAxioms
 
 open Lean Elab Command
 
--- The three direct comparisons and the equivalence of the two formulations.
+-- The four direct comparisons and the equivalence of the two formulations.
 #print axioms MathlibWalkAudit.check_original
 #print axioms MathlibWalkAudit.check_order
 #print axioms MathlibWalkAudit.check_statement
@@ -206,6 +206,9 @@ open Lean Elab Command
 #print axioms AbsoluteMoment.Atomic.any_finite_moments
 #check AbsoluteMoment.Atomic.corollary1
 #print axioms AbsoluteMoment.Atomic.corollary1
+#check AbsoluteMoment.Atomic.corollary2
+#print axioms AbsoluteMoment.Atomic.corollary2
+#print axioms MathlibWalkAudit.check_sharpness
 #print axioms AbsoluteMoment.Atomic.harmonic_construction
 #print axioms AbsoluteMoment.Atomic.band_inputs
 #print axioms AbsoluteMoment.Atomic.returns_lemma
@@ -259,6 +262,7 @@ run_cmd do
   -- Their proof terms use the entire construction.
   let plain := #[`AbsoluteMoment.Atomic.gaussian_displacement_counterexample,
     `AbsoluteMoment.Atomic.any_finite_moments, `AbsoluteMoment.Atomic.corollary1,
+    `AbsoluteMoment.Atomic.corollary2,
     `AbsoluteMoment.Atomic.Walk.simultaneous, `AbsoluteMoment.Atomic.Walk.original_units]
   for thm in plain do
     let ci ← getConstInfo thm

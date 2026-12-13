@@ -1,12 +1,15 @@
 # From a Lean proof to a random walk
 
-The theorem `AbsoluteMoment.Atomic.theorem1` in [Counterexample.lean](../Counterexample.lean) has no hypotheses. Start with [PlainStatement.lean](../PlainStatement.lean) to read its conclusions in the notation of mathlib. The three public statements concern the same mathematical problem. [CompareWalk.lean](../CompareWalk.lean) proves the equivalence of the compact and expanded statements of Theorem 1.
+The theorem `AbsoluteMoment.Atomic.theorem1` in [Counterexample.lean](../Counterexample.lean) has no hypotheses. Start with [PlainStatement.lean](../PlainStatement.lean) to read its conclusions in the notation of mathlib. The four public statements concern the same mathematical problem. [CompareWalk.lean](../CompareWalk.lean) proves the equivalence of the compact and expanded statements of Theorem 1.
 
 | Theorem | Result |
 |---|---|
 | `gaussian_displacement_counterexample` | Theorem 1, the normalized mean and variance, the full set of atoms and the characteristic function assertions |
 | `any_finite_moments d` | A law chosen after any prescribed finite moment order $d$, with all positive-integer readings |
 | `corollary1` | One infinite iid walk with a non-Gaussian increment law and $\mathbb E|S_n|=\sqrt n$ |
+| `corollary2` | One asymmetric law with all the observations, local reality, strict modulus below one away from zero, and limsup one at infinity |
+
+[Corollary 2](../PaperFrequencies.lean) uses the filter `comap (fun t : ℝ => |t|) atTop`. This is the two-sided limit $|t|\to\infty$. The sequence $2\pi\sigma 5^g$ tends to infinity and yields a lower bound of one on the limsup. The characteristic function bound supplies the reverse inequality. The frequencies and the observations refer to one probability measure.
 
 ## Order of the choices
 
@@ -64,6 +67,6 @@ The atom at zero persists under this scaling. A Gaussian of positive variance as
 
 ## Reading the proof checks
 
-The three public theorem statements also pass a separate type comparison. They were elaborated in [a module importing only mathlib](../MathlibWalkStatement.lean), before importing any project definitions, notation or instances. The proof terms from [PlainStatement.lean](../PlainStatement.lean) inhabit the three independently elaborated propositions directly in [CompareWalk.lean](../CompareWalk.lean). This checks that the probability statements have their ordinary mathlib meaning.
+The four public theorem statements also pass a separate type comparison. They were elaborated in [a module importing only mathlib](../MathlibWalkStatement.lean), before importing any project definitions, notation or instances. The proof terms from [PlainStatement.lean](../PlainStatement.lean) inhabit the four independently elaborated propositions directly in [CompareWalk.lean](../CompareWalk.lean). This checks that the probability statements have their ordinary mathlib meaning.
 
 The transitive axiom reports for these proofs contain `propext`, `Classical.choice` and `Quot.sound`. The project uses classical existence arguments. The proof establishes existence without supplying a numerical list of the masses. The kernel checks the formal statements and proofs. The correspondence of those statements to the paper is the subject of this guide.

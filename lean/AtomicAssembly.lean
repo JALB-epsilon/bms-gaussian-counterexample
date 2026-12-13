@@ -606,7 +606,7 @@ theorem expansion_of_cosets (a : ι → ℝ) (p : ι × ℤ → ℝ)
 end Cosets
 
 
-/-- The displayed residual estimate in Section 2.2 works for every positive n
+/-- The displayed residual estimate in Section 2.3 works for every positive n
 once σ dominates both the fixed constant and the square-root logarithm. -/
 theorem residual_bound {σ C W I : ℝ} {n : ℕ} (hn : 0 < n)
     (hσ : 1 ≤ σ) (hC0 : 0 ≤ C) (hC : C ≤ σ) (hW : W ≤ σ)
@@ -718,7 +718,7 @@ theorem counterexample_of_analytic_inputs {ι : Type*} (a : ι → ℝ) (ha : �
     (expansion_of_cosets a p hp hs D.F D.row _ D.coeff D.twist D.synthesis)
     r (fun n hn => ⟨(hmain n hn).1, rfl⟩) D.correction
 
-/-- The main and return equations of Section 2.2. The return coefficient D is
+/-- The main and return bounds in the proof in Section 2.3. The return coefficient D is
 c_D (An)^(-J). The integral of Φ^n is Q, the central difference is U
 and the integrated return error is E. -/
 theorem join_estimates {σ C W I D Q U E : ℝ} {n : ℕ}

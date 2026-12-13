@@ -22,10 +22,13 @@ REQUIRED_ROOTS = {
     "AbsoluteMoment.Atomic.gaussian_displacement_counterexample",
     "AbsoluteMoment.Atomic.any_finite_moments",
     "AbsoluteMoment.Atomic.corollary1",
+    "AbsoluteMoment.Atomic.corollary2",
+    "AbsoluteMoment.Atomic.PaperLaw.limsup_charFun",
     "AbsoluteMoment.Atomic.Walk.simultaneous",
     "AbsoluteMoment.Atomic.Walk.original_units",
     "MathlibWalkAudit.check_order",
     "MathlibWalkAudit.check_original",
+    "MathlibWalkAudit.check_sharpness",
     "MathlibWalkAudit.check_statement",
     "MathlibWalkAudit.check_theorem1_iff",
 }

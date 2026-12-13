@@ -1,6 +1,11 @@
 % !TeX root = paper.tex
 \section{From a power law to the return frequencies}\label{sec:residue}
 
+Throughout Sections~\ref{sec:residue}--\ref{sec:coeff} we write
+\(b=5\). Powers of \(b\) record the depth of a residue, and
+\(1/(b-1)=1/4\) is the size of the last-digit correction
+in Appendix~\ref{sec:adic}.
+
 We construct the law modulo one in Lemma~\ref{lem:returns} by
 summing independent jumps with denominators \(b^s\). A geometric
 choice of jump rates reduces the problem to a sum of exponentials.
@@ -36,7 +41,7 @@ Thus the \(n\)-th power at this frequency is
 is \(b^{-2g}m^{-2}=(\rho^g)^Jm^{-2}\).
 
 On \(E\), the first term of \eqref{eq:Z} gives
-\(\Re Z\ge1-\cos(2\pi/b)>1/2\). A prime on a sum over \(m\)
+\(\Re{Z}\ge1-\cos(2\pi/b)>1/2\). A prime on a sum over \(m\)
 restricts it to signed integers prime to \(b\). For \(g\in\Z\) let
 \[
  w_{gm}(z)=
@@ -65,16 +70,15 @@ integer unit \(m\) and
         \exp[-t\rho^g Z_g(m,z)]=c_Dt^{-J}\qquad(t>0,\ |z|<r_*).
 \end{equation}
 On this disk the functions \(Z_g(m,z)\) are even and analytic,
-\(Z_g(m,0)=Z(m)\), and \(\Re Z_g\ge1/4\).
+\(Z_g(m,0)=Z(m)\), and \(\Re{Z_g}\ge1/4\).
 There are even analytic masses \(\beta_z(u)\) on \(H\), real for
 real \(z\), of total mass zero, with
 \begin{align}
  \widehat\beta_z(b^gm)&=\rho^g[Z_g(m,z)-Z(m)]\quad(g\ge0),\label{eq:beta}\\
  |\beta_z(u)|&\le C|z|^2 P(u),\qquad
- P(u)=(\rho/b)^{\cond(u)},\quad \cond(u)=\min\{\cond\ge0:b^\cond u=0\text{ in }H\}.
+ P(u)=(\rho/b)^{\cond(u)},\quad \cond(u)=\min\{s\in\Z_{\ge0}:b^s u=0\text{ in }H\}.
  \label{eq:conductor}
 \end{align}
-The transform on \(H\) has the sign in Lemma~\ref{lem:returns}.
 \end{lemma}
 
 \begin{proof}[Proof of Lemma~\ref{lem:returns} from Lemma~\ref{lem:power}]
@@ -98,8 +102,8 @@ By \eqref{eq:beta}, for \(g\ge0\) and \(b\nmid m\),
  z_{b^gm}(v)=\widehat\nu(b^gm)\exp[-A\widehat\beta_{v/(2\pi)}(b^gm)]
            =\exp[-A\rho^gZ_g(m,v/(2\pi))].
 \]
-Choose \(m\) with \(\Im Z(m)\ne0\) and then \(g\) with
-\(0<A\rho^g|\Im Z(m)|<\pi\). This gives the nonreal value.
+Choose \(m\) with \(\Im{Z(m)}\ne0\) and then \(g\) with
+\(0<A\rho^g|\Im{Z(m)}|<\pi\). This gives the nonreal value.
 At \(t=An\) the terms of \eqref{eq:power} with \(g\ge0\) give
 the left side of \eqref{eq:returns}. The others are bounded by
 \[

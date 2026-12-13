@@ -43,7 +43,8 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(report["sha256"], hashlib.sha256(self.path.read_bytes()).hexdigest())
 
     def test_numbered_results_required_before_export(self):
-        for result in ("theorem1", "corollary1", "theorem1_of_three_lemmas",
+        for result in ("theorem1", "corollary1", "corollary2", "PaperLaw.limsup_charFun",
+                       "theorem1_of_three_lemmas",
                        "theorem1_of_harmonics", "theorem1_of_band_estimates"):
             with self.subTest(result=result):
                 roots = [name for name in self.names if name != "AbsoluteMoment.Atomic." + result]

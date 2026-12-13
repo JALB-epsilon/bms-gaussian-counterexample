@@ -16,6 +16,10 @@ Checked the closed path-space theorem with axioms [propext, Quot.sound, Classica
 'ZetaWeight.Wstar_eq_zeta_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ZetaWeight.Wstar_eq_pi_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ZetaWeight.W_zero_eq_pi_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteMoment.Atomic.standard_moment_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteMoment.Atomic.PaperLaw.explicit_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteMoment.Atomic.theorem1_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying GaussianMoments
 replaying ZetaWeight
 replaying BaseFive
 replaying CentralWalk

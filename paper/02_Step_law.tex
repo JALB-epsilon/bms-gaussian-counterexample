@@ -1,30 +1,35 @@
 % !TeX root = paper.tex
 \section{The counterexample and its proof}\label{sec:law}
 
-\subsection{The step law}
+\subsection{The step law}\label{sec:steps}
 Let \(X_1,X_2,\ldots\) be independent copies of a real random
-variable \(X\), and write \(S_n=X_1+\cdots+X_n\).
-The step law is determined by a scale \(\sigma\) and a positive
-mass \(p_x\) for each \(x\in\Lambda\). We can require any finite
-number of Gaussian moments in addition to \eqref{eq:question}.
+variable \(X\), and write \(S_n=X_1+\cdots+X_n\). We choose the
+scale \(\sigma\) and the masses \(p_x\) together.
 
 \begin{theorem}\label{thm:law}
-For every sufficiently large integer \(j\), there exist
-\(\sigma>1\) and numbers \(p_x>0\), \(x\in\Lambda\), summing to one
+For every sufficiently large integer \(j\) there are \(\sigma>1\)
+and strictly positive masses \((p_x)_{x\in\Lambda}\) summing to one
 such that the law
 \[
-            \Pr\{X=x/\sigma\}=p_x\qquad(x\in\Lambda)
+             \Pr\{X=x/\sigma\}=p_x \qquad(x\in\Lambda)
 \]
-has no center of symmetry. Its characteristic function is real
-near zero, and its independent copies satisfy
+has the following properties.
+\begin{enumerate}
+\item[\textup{(i)}] It has no center of symmetry. Its characteristic
+function \(\varphi\) is real in a neighborhood of zero.
+\item[\textup{(ii)}] For every integer \(n\ge1\),
+\(\displaystyle \E|S_n|=\sqrt{2n/\pi}\).
+\item[\textup{(iii)}] Its moments through order \(4j+4\) are Gaussian.
+For \(0\le k\le4j+4\),
 \[
-              \E|S_n|=\sqrt{2n/\pi}\qquad(n\ge1).
+ \E X^k=\begin{cases}
+  0 &\text{if \(k\) is odd},\\
+  (k-1)!! &\text{if \(k\) is even},
+ \end{cases}
+ \qquad\text{and}\qquad \E|X|^{4j+5}=\infty .
 \]
-If \(Z\) is standard Gaussian, then
-\[
- \E X^k=\E Z^k\quad(0\le k\le 4j+4),\qquad
- \E|X|^{4j+5}=\infty .
-\]
+Here \((-1)!!=1\).
+\end{enumerate}
 \end{theorem}
 
 Since \(\Lambda\) is closed under addition, \(S_n\) belongs to
@@ -34,122 +39,261 @@ sums have mutually singular laws for every \(n\ge1\), even though
 their first absolute moments agree.
 
 \begin{corollary}\label{cor:sqrt}
-There are independent copies of a non-Gaussian random variable satisfying
+There is a real random variable \(\widetilde X\) with an atom
+at zero whose law differs from every Gaussian law, including
+point masses, and whose independent copies \(\widetilde X_i\) satisfy
 \[
  \E|\widetilde X_1+\cdots+\widetilde X_n|=\sqrt n\qquad(n\ge1).
 \]
 \end{corollary}
 \begin{proof}
-Set \(\widetilde X_i=\sqrt{\pi/2}\,X_i\) in Theorem~\ref{thm:law}.
-The identity follows by scaling. Each \(\widetilde X_i\) has variance
-\(\pi/2\) and an atom at zero. No Gaussian law has both properties.
+Set \(\widetilde X=\sqrt{\pi/2}\,X\) in Theorem~\ref{thm:law}.
+The identity follows from
+\(\sqrt{\pi/2}\,\sqrt{2n/\pi}=\sqrt n\).
+The atom at zero rules out a
+Gaussian of positive variance. Since \(\operatorname{Var}(\widetilde X)
+=\pi/2\), a point mass is also impossible.
 \end{proof}
 
-\subsection{Proof of Theorem~\ref{thm:law}}\label{sec:proof}
-We construct the step probabilities in two stages. First we
-choose the distribution of the fractional part of \(\sigma X\).
-Then we assign the mass of each fractional part to its integer
-translates. Section~\ref{sec:bounds} verifies the estimates used in
-both stages.
-
+\begin{corollary}\label{cor:sharp}
+An asymmetric law with an atom at zero can satisfy \eqref{eq:question}
+even when its characteristic function \(\varphi\) is real near zero
+and obeys
+\[
+ |\varphi(t)|<1\quad(t\ne0),\qquad
+ \varphi(2\pi\sigma5^g)\longrightarrow1\quad(g\to\infty)
+\]
+for some \(\sigma>1\). In particular,
+\(\limsup_{|t|\to\infty}|\varphi(t)|=1\).
+\end{corollary}
 \begin{proof}
-Fix a sufficiently large integer \(j\) and put
-\(J=2j+\tfrac12\), \(\alpha=2J+4=4j+5\). We construct
-\(Y=\sigma X\) on \(\Lambda\), with \(\sigma\) sufficiently large.
-Write each possible value as \(u+k\), where \(u\) is the fractional
-part and \(k\in\Z\). Thus \(u\) ranges over \(H=\Lambda/\Z\),
-represented in \([0,1)\).
+Take the law in Theorem~\ref{thm:law}. If \(|\varphi(t)|=1\),
+all the phases \(e^{\ii tx/\sigma}\) must agree. The atom at zero
+fixes their common value at one. Taking \(x=5^{-r}\) gives
+\(t/(2\pi\sigma5^r)\in\Z\) for every \(r\), so \(t=0\).
+On the other hand, for each \(x\in\Lambda\) the phase
+\(e^{2\pi\ii5^gx}\) equals one for all sufficiently large \(g\).
+Dominated convergence gives the limit.
+\end{proof}
+
+The Gaussian characterization thus fails without symmetry
+\cite[Theorem~2.1, p.~242]{BMS}. Even when the characteristic
+function is real near zero, pointwise strict inequality cannot
+replace Cram\'er's condition in \cite[Theorem~3]{IC}.
+For other target sequences, distinct symmetric laws can agree at
+every time even under Cram\'er's condition \cite[Examples~1 and~2]{IC}.
+
+The moment order in Theorem~\ref{thm:law} can be arbitrarily high.
+Agreement at every order would force Gaussianity. Indeed,
+monotone convergence in the series for \(\cosh(tX)\) would give
+\(\E\cosh(tX)=e^{t^2/2}\). Since \(e^{|tX|}\le2\cosh(tX)\),
+termwise expectation of \(e^{\ii tX}\) would then give
+\(\varphi(t)=e^{-t^2/2}\). The construction leaves open whether
+a non-Gaussian law satisfying \eqref{eq:question} can have all
+moments finite, or whether one can be absolutely continuous.
+
+For observations in continuous time, Peligrad and Utev \cite[Corollary~2]{PU} proved that a process
+starting at zero with independent increments has Brownian
+finite-dimensional distributions if its mean absolute increments
+agree with those of Brownian motion on every subinterval of \([0,1]\).
+
+\subsection{Three estimates for the construction}\label{sec:bounds}
+We construct \(Y=\sigma X\) on \(\Lambda\). Its characteristic
+function will be \(\Psi(t)=\varphi(\sigma t)\). Each possible
+value \(x\) of \(Y\) has a unique representation \(x=u+k\)
+with \(k\in\Z\) and fractional part \(u\in H=\Lambda/\Z\),
+represented in \([0,1)\). We first choose the mass \(\nu(u)\)
+of each class \(u+\Z\). We then divide it among the individual
+points of that class.
 
 \smallskip
-\noindent\emph{The probabilities.}
-We assign a function \(f_u\) on \([-\pi,\pi]\) to each fractional
-part \(u\). It will be the contribution from that class to the
-characteristic function of \(Y\). Define the masses by
+\noindent\emph{Fourier conventions.}
+We use \(e^{\ii tx}\) for characteristic functions and
+\(\widehat\nu(q)=\sum_{u\in H}e^{2\pi\ii qu}\nu(u)\) for the
+corresponding transform on \(H\). For the estimates on frequency
+bands in Section~\ref{sec:bands} we measure frequency in cycles.
+The inverse transforms are
 \[
- p_{u+k}=\frac1{2\pi}\int_{-\pi}^{\pi}f_u(v)e^{-\ii(u+k)v}\,dv .
+ \check f(y)=\mathcal F^{-1}f(y)
+    =\frac1{2\pi}\int_\R f(w)e^{-\ii wy}\,dw,\qquad
+ f^\vee(y)=\int_\R f(\xi)e^{2\pi\ii y\xi}\,d\xi .
 \]
-The reason for grouping the steps this way is that all members
-of \(u+\Z\) acquire the same factor \(e^{2\pi\ii qu}\) when the
-frequency increases by \(2\pi q\). It therefore suffices to specify
-the \(f_u\) on one interval. The candidate characteristic function is
+For a sequence, \(f^\vee\) uses the corresponding sum.
+To recover a coefficient on \(\Z_5\) we integrate against the
+conjugate character (Appendix~\ref{sec:adic}). Write
+\(\av y=1+|y|\).
+
+\smallskip
+\noindent\emph{The equation to solve.}
+Increasing the frequency by \(2\pi q\), \(q\in\Z\), multiplies
+the phase of every point of \(u+\Z\) by \(e^{2\pi\ii qu}\).
+If \(f_u\) is the contribution of this class to \(\Psi\) on
+\([-\pi,\pi]\), then
 \[
- \phi(2\pi q+v)=\sum_{u\in H} e^{2\pi\ii qu}f_u(v),
- \qquad q\in\Z,\quad -\pi\le v<\pi .
+ \Psi(2\pi q+v)=\sum_{u\in H}e^{2\pi\ii qu} f_u(v),
+ \qquad
+ p_{u+k}=\frac1{2\pi}\int_{-\pi}^{\pi} f_u(v)e^{-\ii(u+k)v}\,dv .
 \]
-By \eqref{eq:absolute}, the task is to make
+We prescribe the \(f_u\) on \([-\pi,\pi]\) and prove that all
+these coefficients are positive. By \eqref{eq:absolute}, the required equations are
 \begin{equation}\label{eq:In}
- I_n(\phi):=\int_\R
-   \frac{\Re(\phi(t)^n)-e^{-n\sigma^2t^2/2}}{t^2}\,dt=0
+ I_n(\Psi):=\int_\R
+   \frac{\Re{\Psi(t)^n}-e^{-n\sigma^2t^2/2}}{t^2}\,dt=0
        \qquad(n\ge1).
 \end{equation}
-We will first achieve these equations and then show that the
-coefficients really are probabilities.
 
 \smallskip
-\noindent\emph{Choose the returns.}
-Set \(d=16\sqrt{\log\sigma}/\sigma\), so \(0<d<\pi/4\)
-for large \(\sigma\).
-For each \(|v|\le d\) let \(\nu_v\) be a probability law on \(H\)
-and write
+\noindent\emph{Scales.}
+Fix a sufficiently large power of two \(N\), then take
+\(j\) with \(J=2j+\tfrac12\ge N^{200}\). Put
 \[
- \nu=\nu_0,\qquad z_q(v)=\sum_{u\in H}e^{2\pi\ii qu}\nu_v(u).
+ \alpha=2J+4=4j+5,\qquad L=2+J/2,\qquad
+ B=10j+16>\alpha+3+2(L+J).
 \]
-Use a continuous real even \(F\) supported on \([-d,d]\), with
-\(|F|\le1\) and \(F(v)=e^{-\sigma^2v^2/2}+O_\sigma(|v|^\alpha)\)
-near zero. We will choose \(F\) below. Start with
-\(f_u^0(v)=F(v)\nu_v(u)\), extended by zero. The corresponding
-function \(\phi_0\) satisfies
-\[
- \phi_0(v)=F(v),\qquad \phi_0(2\pi q+v)=F(v)z_q(v)
-           \quad(|v|\le d).
-\]
-The first equality uses \(z_0(v)=1\). Thus \(F\) sets the shape
-near zero and the residue laws determine how it repeats.
+The grids in Lemma~\ref{lem:power} depend on \(N,J\). The side
+frequency in Section~\ref{sec:local} depends on \(B\). We fix
+these choices before taking \(\sigma\) large. The three lemmas hold for every sufficiently
+large \(\sigma\) and all integers \(n\ge1\). Constants may depend
+on \(N,J\) and the choices above. All bounds are uniform in
+\(\sigma,n\), the residue and the spatial variable on the stated ranges.
 
-Split \eqref{eq:In} into the central interval and its translates,
-keeping the Gaussian integral with the central term. This gives
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}ll@{}}
+\hline
+Parameter & Role in the estimates\\
+\hline
+\(A=1000\log\sigma\) & The discarded returns cost \(e^{-An/8}=\sigma^{-125n}\).\\
+\(T_\sigma=64\log\sigma\) & Cutting off the central profile costs \(e^{-0.45nT_\sigma}\le\sigma^{-25n}\).\\
+\(W=2\sqrt{T_\sigma}\), \(d=W/\sigma\) & The profile has \(|w|\le W\) in \(w=\sigma v\), hence \(|v|\le d<\pi/4\).\\
+\(\epsilon=\sigma^{-4}\) & The side correction has size \(\epsilon\), with \(\epsilon^{-n}\sigma^{-9n}=\sigma^{-5n}\).\\
+\hline
+\end{tabular}
+\end{center}
+
+\noindent\emph{The central interval and its translates.}
+Let \(\nu_v=\nu_{-v}\) be probability laws on \(H\) for \(|v|\le d\)
+with continuous masses, and write
+\[
+ \nu=\nu_0,\qquad z_q(v)=\widehat{\nu_v}(q).
+\]
+For a continuous real even \(F\) supported on \([-d,d]\), set
+\(f_u^0(v)=F(v)\nu_v(u)\), extended by zero. The resulting function
+satisfies
+\[
+ \Psi_0(2\pi q+v)=F(v)z_q(v)\quad (|v|\le d).
+\]
+In particular \(\Psi_0(v)=F(v)\) there, since \(z_0(v)=1\).
+Suppose \(|F|\le1\) and \(F(v)=e^{-\sigma^2v^2/2}+O_\sigma(|v|^\alpha)\)
+near zero. Splitting \eqref{eq:In} into intervals gives
 \begin{equation}\label{eq:split}
 \begin{aligned}
- I_n(\phi_0)
+ I_n(\Psi_0)
  &=\int_\R\frac{F(v)^n-e^{-n\sigma^2v^2/2}}{v^2}\,dv
      +\int_{-d}^{d} F(v)^n R_n(v)\,dv,\\
- R_n(v)&=\sum_{q\ne0}\frac{\Re(z_q(v)^n)}{(2\pi q+v)^2}.
+ R_n(v)&=\sum_{q\ne0}\frac{\Re{z_q(v)^n}}{(2\pi q+v)^2}.
 \end{aligned}
 \end{equation}
 The first integrand is \(O_{\sigma,n}(|v|^{\alpha-2})\) at zero.
 The sum converges absolutely by comparison with \(\sum_{q\ne0}q^{-2}\).
-Lemma~\ref{lem:returns} gives residue laws for which
+Our first lemma makes \(R_n(v)\) nearly constant in \(v\). It
+also controls the change in each mass relative to \(\nu(u)\).
+
+\begin{lemma}[Returns]\label{lem:returns}
+For some \(c_D>0\) independent of \(\sigma\), one can choose
+the laws \(\nu_v\) above with
+strictly positive masses and with \(z_q(0)\) nonreal for some \(q\).
+With \(z=v/(2\pi)\) and \(|v|\le d\),
+\begin{equation}\label{eq:returns}
+ \sum_{q\in\Z\setminus\{0\}} \frac{z_q(v)^n}{2}
+ \big[(q+z)^{-2}+(q-z)^{-2}\big]
+       =c_D(An)^{-J}+O(e^{-An/8}).
+\end{equation}
+For \(|w|\le W\),
+\begin{equation}\label{eq:ratio}
+ \nu_{w/\sigma}(u)/\nu(u)
+       =1+\sigma^{-2}A^L w^2 M_u(w),
+\end{equation}
+where the \(M_u\) are real, even and uniformly bounded in \(C^B\).
+\end{lemma}
+
+Since \(z_{-q}(v)=\overline{z_q(v)}\), the left side of
+\eqref{eq:returns} equals \(4\pi^2 R_n(v)\). Define
 \[
- R_n(v)=D_\sigma n^{-J}+O(\sigma^{-12n})
-              \qquad(|v|\le d,\ n\ge1)
+ D_\sigma=\frac{c_D}{4\pi^2 A^J},\qquad
+ \kappa=\frac{D_\sigma}{\sigma^2}.
 \]
-for a constant \(D_\sigma>0\) independent of \(v,n\).
-Every \(\nu_v(u)\) is positive and
-continuous in \(v\), and some \(z_q(0)\) is nonreal.
+The contribution to cancel is \(D_\sigma n^{-J}\int_\R F^n\).
+The next lemma gives the central profile in coordinates \(w=\sigma v\).
+
+\begin{lemma}[Central interval]\label{lem:central}
+There is a continuous even \(\Phi\colon\R\to[-1,1]\) supported on
+\([-W,W]\), with \(\Phi(0)=1\) and
+\(\Phi(w)=e^{-w^2/2}+O(|w|^\alpha)\) near zero, such that
+\begin{equation}\label{eq:central}
+ \left|\int_\R\frac{\Phi(w)^n-e^{-nw^2/2}}{w^2}\,dw
+       +\kappa n^{-J}\int_\R\Phi(w)^n\,dw\right|\le\sigma^{-25n}.
+\end{equation}
+In the following bounds take \(m=1\) for \(\ell=0\). For \(\ell=2\) take any real \(m\)
+with \(\|m\|_{C^B([-W,W])}\le1\). Then
+\begin{align}
+ \check\Phi(y)&\ge c\big[e^{-y^2/2}+\kappa\av y^{-\alpha-1}\big],
+                    \label{eq:lower}\\
+ |\mathcal F^{-1}[m(w)w^\ell\Phi(w)](y)|
+       &\le C\big[\av y^{-B}+\kappa\av y^{-\alpha-\ell-1}\big].
+                    \label{eq:upper}
+\end{align}
+\end{lemma}
+
+The third lemma corrects all residuals on a single interval
+centered at \(\pi/2\). Here the \(z_q\) are fixed complex numbers.
+
+\begin{lemma}[Side interval]\label{lem:side}
+Suppose \(z_0=1\), \(|z_q|\le1\) for
+\(q\in\Z\) and \(|r_n|\le\sigma^{-9n}\) with \(r_n\) real.
+There is a continuous \(G\colon\R\to\C\) supported on \([-1,1]\)
+with \(|\check G(y)|\le C_B\av y^{-B}\) such that
+\begin{equation}\label{eq:side}
+ \Re{\int_{-1}^1 \epsilon^n G(w)^n
+       \sum_{q\in\Z}\frac{z_q^n}{(\pi/2+2\pi q+w/\sigma)^2}\,dw}=r_n
+          \qquad(n\ge1).
+\end{equation}
+\end{lemma}
+
+\subsection{Proof of Theorem~\ref{thm:law}}\label{sec:proof}
+\begin{proof}
+Choose \(\nu_v\) and \(c_D\) by Lemma~\ref{lem:returns}. Take
+\(\Phi\) from Lemma~\ref{lem:central} for this \(c_D\) and
+set \(F(v)=\Phi(\sigma v)\). Since all three estimates hold for
+every sufficiently large \(\sigma\), we can use one scale throughout.
 
 \smallskip
-\noindent\emph{Balance the returns at the origin.}
-The leading term in \(R_n(v)\) is constant across the interval.
-Its contribution is therefore \(D_\sigma n^{-J}\int_\R F^n\).
-For this same \(D_\sigma\), Lemma~\ref{lem:central} provides a
-continuous even \(F\) with \(|F|\le1\) such that
+\noindent\emph{Cancellation.}
+By \eqref{eq:returns}, \(R_n(v)=D_\sigma n^{-J}+O(\sigma^{-125n})\)
+on \([-d,d]\). Multiplying \eqref{eq:central} by \(\sigma\)
+and using \(w=\sigma v\) gives
 \[
  \int_\R\frac{F(v)^n-e^{-n\sigma^2v^2/2}}{v^2}\,dv
-     =-D_\sigma n^{-J}\int_\R F(v)^n\,dv+O(\sigma^{-12n}).
+     =-D_\sigma n^{-J}\int_\R F(v)^n\,dv+O(\sigma^{1-25n}).
 \]
-Substitution in \eqref{eq:split}
-cancels the leading terms and leaves \(I_n(\phi_0)=O(\sigma^{-12n})\),
-uniformly in \(n\).
-
-\smallskip
-\noindent\emph{Remove the errors simultaneously.}
-Put \(r_n=-\sigma I_n(\phi_0)/2\). For sufficiently large \(\sigma\),
-\(|r_n|\le\sigma^{-9n}\) for every \(n\ge1\).
-Lemma~\ref{lem:side} gives a single continuous function \(G_\sigma\),
-supported in \((\pi/4,3\pi/4)\), such that
+The leading terms in \eqref{eq:split} cancel. Since \(|F|\le1\)
+and \(d=W/\sigma\), we obtain
 \[
- \Re\int_{\pi/4}^{3\pi/4}G_\sigma(v)^n
-      \sum_{q\in\Z}\frac{z_q(0)^n}{(2\pi q+v)^2}\,dv
+ |I_n(\Psi_0)|\le C\left(\sigma^{1-25n}
+             +\frac{W}{\sigma}\sigma^{-125n}\right),\qquad
+ r_n=-\frac{\sigma}{2}I_n(\Psi_0),\qquad
+ |r_n|\le\sigma^{-9n}.
+\]
+Indeed \(\sigma^{2-25n}+W\sigma^{-125n}=o(\sigma^{-9n})\)
+uniformly in \(n\ge1\). Apply Lemma~\ref{lem:side} with
+\(z_q=z_q(0)\) and these residuals. Put
+\(G_\sigma(v)=\epsilon G(\sigma(v-\pi/2))\), supported in
+\((\pi/4,3\pi/4)\). Substituting \(w=\sigma(v-\pi/2)\)
+in \eqref{eq:side} gives
+\[
+ \Re{\int_{\pi/4}^{3\pi/4}G_\sigma(v)^n
+      \sum_{q\in\Z}\frac{z_q(0)^n}{(2\pi q+v)^2}\,dv}
       =r_n/\sigma\qquad(n\ge1).
 \]
 The full contribution from the class \(u+\Z\) is therefore
@@ -161,163 +305,21 @@ disjoint. Taking an \(n\)-th power therefore creates no mixed terms.
 The reflected interval gives the same real integral because
 \(z_{-q}(0)=\overline{z_q(0)}\). Consequently,
 \[
-                 I_n(\phi)=I_n(\phi_0)+2r_n/\sigma=0
+                 I_n(\Psi)=I_n(\Psi_0)+2r_n/\sigma=0
                  \qquad(n\ge1).
 \]
 
 \smallskip
-\noindent\emph{Recover the law.}
-For \(x=u+k\), the coefficient calculation in \eqref{eq:mass} and
-the estimates following it give
-\[
- c_\sigma\nu(u)(1+|x|)^{-\alpha-1}
-       \le p_x\le C_\sigma\nu(u)(1+|x|)^{-\alpha-1},
-       \qquad c_\sigma>0 .
-\]
-Both bounds contain the mass \(\nu(u)\) of the class. Even for
-a class of arbitrarily small mass this proves \(p_x>0\).
-Summing first over \(k\) and then over \(u\) gives absolute
-summability.
-
-The coefficients \(p_{u+k}\) are the Fourier coefficients of
-\(e^{-\ii uv}f_u(v)\). This function is continuous and vanishes
-near the endpoints. Absolute convergence and Fourier uniqueness
-\cite[Ch.~2]{SS} give
-\[
- \sum_k p_{u+k}e^{\ii v(u+k)}=f_u(v).
-\]
-At \(v=0\) this gives \(\sum_kp_{u+k}=\nu(u)\), so the total
-mass is one. Multiplying by \(e^{2\pi\ii qu}\) and summing over
-\(u\) recovers \(\phi(2\pi q+v)\). Thus \(\phi\) is the
-characteristic function of the law
-\(\Pr\{Y=x\}=p_x\).
-
-\smallskip
-\noindent\emph{Verify the conclusions.}
-The upper bound gives finite absolute moments of every nonnegative
-order below \(\alpha\). At order \(\alpha\) the lower bound on the
-class \(u=0\) alone gives a divergent harmonic series.
-For \(X=Y/\sigma\), the characteristic function near zero satisfies
-\[
- \varphi(t)=\phi(t/\sigma)=F(t/\sigma)
-          =e^{-t^2/2}+O_\sigma(|t|^\alpha).
-\]
-Thus \(\varphi\) is real near zero and its derivatives through
-order \(\alpha-1\) give the Gaussian moments. In particular, \(X\) has mean zero. Any center
-of symmetry would equal the mean and make \(\varphi\) real everywhere.
-This contradicts the nonreal value \(\varphi(2\pi\sigma q)=z_q(0)\)
-found above. Finally, \eqref{eq:absolute} and \eqref{eq:In} give
-\[
- \E|S_n|-\sqrt{2n/\pi}=-\frac{I_n(\phi)}{\pi\sigma}=0
- \qquad(n\ge1).
-\]
-\end{proof}
-
-\subsection{Uniform estimates and positivity}\label{sec:bounds}
-We now verify that the choices in the proof can be made together.
-Rescale by \(w=\sigma v\), so the Gaussian near zero becomes
-\(e^{-w^2/2}\). Set \(b=5\) and write \(\check f(y)=(2\pi)^{-1}\int_\R f(w)e^{-\ii wy}\,dw\) and
-\(\av y=1+|y|\).
-First fix a sufficiently large power of two \(N\). For each integer
-\(j\) with \(J\ge N^{200}\) use the parameters
-\[
- J=2j+\tfrac12,\quad \alpha=2J+4=4j+5,\quad
- A=1000\log\sigma,\quad W=16\sqrt{\log\sigma},\quad L=2+J/2 .
-\]
-The grids and the measure in Lemma~\ref{lem:power} depend only on
-\(N,J\). Fix \(B=10j+16>\alpha+3+2(L+J)\) and the side frequency
-in Section~\ref{sec:local} before choosing \(\sigma\) sufficiently large.
-In Sections~\ref{sec:law}--\ref{sec:residue}, constants may depend
-on \(N,J\). The estimates are uniform in time, residue and space
-throughout their stated ranges.
-
-Lemma~\ref{lem:returns} controls both the sum \(R_n\) in
-\eqref{eq:split} and the change in each residue probability
-relative to its initial value.
-
-\begin{lemma}[Returns]\label{lem:returns}
-There exist a constant \(c_D>0\) independent of \(\sigma\) and a family
-of probability laws \(\nu_v=\nu_{-v}\) on \(H\) for \(|v|\le W/\sigma\).
-Write \(\nu=\nu_0\) and \(z_q(v)=\sum_{u\in H}e^{2\pi\ii qu}\nu_v(u)\).
-For some \(q\), \(z_q(0)\) is nonreal. With \(z=v/(2\pi)\),
-\begin{equation}\label{eq:returns}
- \sum_{q\in\Z\setminus\{0\}} \frac{z_q(v)^n}{2}
- \big[(q+z)^{-2}+(q-z)^{-2}\big]
-       =c_D(An)^{-J}+O(e^{-An/8}).
-\end{equation}
-Each mass \(\nu_v(u)\) is positive and continuous in \(v\).
-For \(|w|\le W\),
-\begin{equation}\label{eq:ratio}
- \nu_{w/\sigma}(u)/\nu(u)
-       =1+\sigma^{-2}A^L w^2 M_u(w),
-\end{equation}
-where the \(M_u\) are real, even and uniformly bounded in \(C^B\).
-\end{lemma}
-
-Sections~\ref{sec:residue}--\ref{sec:coeff} prove this lemma.
-Take \(d=W/\sigma\). Since \(z_{-q}(v)=\overline{z_q(v)}\),
-pairing \(q\) and \(-q\) in \(R_n(v)\) gives the left side
-of \eqref{eq:returns} divided by \(4\pi^2\). Thus
-\[
- D_\sigma=\frac{c_D}{4\pi^2 A^J},\qquad
- R_n(v)=D_\sigma n^{-J}+O(\sigma^{-125n}).
-\]
-To balance this term we set \(\kappa=D_\sigma/\sigma^2\).
-
-\begin{lemma}[Central interval]\label{lem:central}
-There is a continuous even \(\Phi\colon\R\to[-1,1]\) supported on
-\([-W,W]\), with \(\Phi(0)=1\) and
-\(\Phi(w)=e^{-w^2/2}+O(|w|^\alpha)\) near zero, such that
-\begin{equation}\label{eq:central}
- \left|\int_\R\frac{\Phi(w)^n-e^{-nw^2/2}}{w^2}\,dw
-       +\kappa n^{-J}\int_\R\Phi(w)^n\,dw\right|\le\sigma^{-25n}.
-\end{equation}
-Take \(m=1\) for \(\ell=0\). For \(\ell=2\) take any real \(m\)
-with \(\|m\|_{C^B([-W,W])}\le1\). Then
-\begin{align}
- \check\Phi(y)&\ge c\big[e^{-y^2/2}+\kappa\av y^{-\alpha-1}\big],
-                    \label{eq:lower}\\
- |\mathcal F^{-1}[m(w)w^\ell\Phi(w)](y)|
-       &\le C\big[\av y^{-B}+\kappa\av y^{-\alpha-\ell-1}\big].
-                    \label{eq:upper}
-\end{align}
-Here \(\mathcal F^{-1} f=\check f\).
-\end{lemma}
-
-Set \(F(v)=\Phi(\sigma v)\). In \eqref{eq:central}, the
-substitution \(w=\sigma v\) followed by multiplication by
-\(\sigma\) gives the required central estimate, since
-\(\sigma^2\kappa=D_\sigma\) and
-\(\sigma^{1-25n}\le\sigma^{-12n}\).
-The remaining errors fall within the range of the next lemma.
-
-\begin{lemma}[Side interval]\label{lem:side}
-Set \(\epsilon=\sigma^{-4}\). Suppose \(z_0=1\), \(|z_q|\le1\) for
-\(q\in\Z\) and \(|r_n|\le\sigma^{-9n}\) with \(r_n\) real.
-There is a continuous \(G\colon\R\to\C\) supported on \([-1,1]\)
-with \(|\check G(y)|\le C_B\av y^{-B}\) such that
-\begin{equation}\label{eq:side}
- \Re\int_{-1}^1 \epsilon^n G(w)^n
-       \sum_{q\in\Z}\frac{z_q^n}{(\pi/2+2\pi q+w/\sigma)^2}\,dw=r_n
-          \qquad(n\ge1).
-\end{equation}
-\end{lemma}
-
-Use \(z_q=z_q(0)\) and set \(G_\sigma(v)=\epsilon G(\sigma(v-\pi/2))\).
-Then \(dv=dw/\sigma\) gives the factor \(1/\sigma\) in the side
-integral in the proof. Section~\ref{sec:local} proves
-Lemmas~\ref{lem:central} and~\ref{lem:side}.
-
-\smallskip
-\noindent\emph{The mass of each step.}
-Insert \(F,G_\sigma\) and \eqref{eq:ratio} in the coefficient integral
-at the start of Section~\ref{sec:proof}. The central interval
-contributes two terms. The two side intervals give a conjugate
-pair. For \(x=u+k\), \(u\in H\), \(k\in\Z\), set \(y=x/\sigma\) and
+\noindent\emph{Positive probabilities.}
+Since \(f_u(-v)=\overline{f_u(v)}\), its coefficients \(p_{u+k}\)
+are real. Substitute \(F,G_\sigma\) and \eqref{eq:ratio} in the
+coefficient integral of Section~\ref{sec:bounds}. The central
+interval gives two terms. The side intervals give a conjugate
+pair. For \(x=u+k\), set \(y=x/\sigma\). Then
 \begin{equation}\label{eq:mass}
  p_x=\frac{\nu(u)}{\sigma}\left[
  \check\Phi(y)+\sigma^{-2}A^L\mathcal F^{-1}[M_u(w)w^2\Phi(w)](y)
-       +2\epsilon\Re\!\left(e^{-\ii\pi x/2}\check G(y)\right)\right].
+       +2\epsilon\Re{e^{-\ii\pi x/2}\check G(y)}\right].
 \end{equation}
 The two corrections inside the brackets have combined absolute value
 at most
@@ -343,5 +345,49 @@ Thus the expression in brackets lies between \(\check\Phi(y)/2\)
 and \(3\check\Phi(y)/2\) on every coset. By \eqref{eq:upper} with
 \(\ell=0\), \(p_x\le C\nu(u)\sigma^{-1}\av y^{-\alpha-1}\).
 The lower bound in \eqref{eq:lower} gives the corresponding
-positive lower estimate. For fixed \(\sigma\) these are the
-two bounds used in Section~\ref{sec:proof}.
+positive lower estimate. For fixed \(\sigma\), we have therefore proved
+\[
+ c_\sigma\nu(u)(1+|x|)^{-\alpha-1}
+       \le p_x\le C_\sigma\nu(u)(1+|x|)^{-\alpha-1},
+       \qquad c_\sigma>0 .
+\]
+Both bounds contain the same factor \(\nu(u)\), so positivity
+holds even in classes of arbitrarily small mass. The upper bound
+is summable, first over \(k\) and then over \(u\).
+
+\smallskip
+\noindent\emph{Fourier inversion.}
+The coefficients \(p_{u+k}\) are the Fourier coefficients of
+\(e^{-\ii uv}f_u(v)\). This function is continuous and vanishes
+near the endpoints. Absolute convergence and Fourier uniqueness
+\cite[Ch.~2]{SS} give
+\[
+ \sum_k p_{u+k}e^{\ii v(u+k)}=f_u(v).
+\]
+At \(v=0\) this gives \(\sum_kp_{u+k}=\nu(u)\), so the total
+mass is one. Multiplying by \(e^{2\pi\ii qu}\) and summing over
+\(u\) recovers \(\Psi(2\pi q+v)\). Thus \(\Psi\) is the
+characteristic function of the law
+\(\Pr\{Y=x\}=p_x\).
+
+\smallskip
+\noindent\emph{Verify the conclusions.}
+The upper bound gives finite absolute moments of every nonnegative
+order below \(\alpha\). At order \(\alpha\) the lower bound on the
+class \(u=0\) alone gives a divergent harmonic series.
+For \(X=Y/\sigma\), the characteristic function near zero satisfies
+\[
+ \varphi(t)=\Psi(t/\sigma)=F(t/\sigma)
+          =e^{-t^2/2}+O_\sigma(|t|^\alpha).
+\]
+Thus \(\varphi\) is real near zero and its derivatives through
+order \(\alpha-1\) agree with those of \(e^{-t^2/2}\).
+This gives the moments in \textup{(iii)}. In particular, \(X\) has
+mean zero. Any center of symmetry would equal the mean and make \(\varphi\) real everywhere.
+This contradicts the nonreal value \(\varphi(2\pi\sigma q)=z_q(0)\)
+from Lemma~\ref{lem:returns}. Finally, \eqref{eq:absolute} and \eqref{eq:In} give
+\[
+ \E|S_n|-\sqrt{2n/\pi}=-\frac{I_n(\Psi)}{\pi\sigma}=0
+ \qquad(n\ge1).
+\]
+\end{proof}

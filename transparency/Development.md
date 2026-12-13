@@ -4,6 +4,8 @@ This is a mathematical account of the research process. It follows the dependenc
 
 ## 1. Fix the quantifiers
 
+Professor Philip Ernst brought this problem to the author’s attention in the form $\mathbb E|S_n|=\sqrt n$ for every $n\ge1$. [Corollary 1](../paper/02_Step_law.tex) answers that formulation. The [normalization calculation](../paper/Reading_notes.md#the-two-normalizations) connects it to the earlier published question.
+
 An observer knows $\mathbb E|S_n|$ for every positive integer $n$. Braverman, Mallows and Shepp proved uniqueness for the Gaussian sequence among symmetric laws and asked about dropping symmetry. Compare [the question on page 245](https://repository.upenn.edu/bitstreams/2db3347f-a5cd-4c7e-9fdf-5f46cf963d9c/download#page=8). A purely atomic law is admissible.
 
 The research split into uniqueness tests for special classes and attempts to construct one law. Three early checks separate the problem from easier variants.

@@ -35,7 +35,7 @@ the absolute term by
  C m^{-2}(|e_{gm}(z)|+|d_g(m)|)\,
           e^{ax}(1+e^{px})e^{-c e^{px}} .
 \]
-Here \(\Re e^{p(h+\theta d_g)}\ge c>0\) for \(0\le\theta\le1\)
+Here \(\Re{e^{p(h+\theta d_g)}}\ge c>0\) for \(0\le\theta\le1\)
 by the bounds on \(h\) and smallness of \(d\).
 The \(L^1\) norms are summable, so we may transform term by term.
 With kernel \(e^{-2\pi\ii y\xi}\), the gamma integral gives
@@ -44,7 +44,7 @@ With kernel \(e^{-2\pi\ii y\xi}\), the gamma integral gives
             s_\xi\mathcal B(\xi)e^{2\pi\ii U\xi}\mathcal Q(z,d)(\xi).
 \]
 The power uses the principal logarithm since
-\(p|\Im(h+d_g)|<\pi/2\). Thus \(\mathcal Q=0\) implies
+\(p|\Im{h+d_g}|<\pi/2\). Thus \(\mathcal Q=0\) implies
 \eqref{eq:power} for every \(t>0\) by Fourier uniqueness and
 continuity.
 
@@ -79,11 +79,18 @@ Sum \(K^{-4}\) over the bands meeting \(\theta_\ell\).
 For \(\ell\ge1\) these have \(K\asymp n_\ell\).
 
 Let \(\mathcal D u\) be \eqref{eq:Q} with the bracket replaced
-by \(s_\xi d_g(m)\) for \(d=\mathcal L u\). We claim
+by \(s_\xi d_g(m)\) for \(d=\mathcal L u\). This is the linear
+part of the equation at \(z=0,\ u=0\).
+
+\begin{lemma}[Linear estimate]\label{lem:linear}
+For the measure \(\eta\) fixed in Section~\ref{sec:discrete} and
+the sampling map \eqref{eq:L}, the operator \(\mathcal D\) satisfies
 \begin{equation}\label{eq:linear}
         \|\mathcal D-I\|_{\mathcal X\to\mathcal X}\ll N^{-10}.
 \end{equation}
-Keep first only the sites and use the leading symbol
+\end{lemma}
+\begin{proof}
+First keep only the sites and use the leading symbol
 \(e^{\tau\ii a v_\ell}P_{\ell\tau}\) in \eqref{eq:site-symbol}.
 Its phase cancels the phase in \eqref{eq:L}. Writing
 \(f=\theta_\ell u\), Poisson summation \cite[Ch.~5, \S3]{SS}
@@ -123,16 +130,22 @@ and \eqref{eq:grid} bound the additional error on band \(K\) by
 This proves \eqref{eq:linear} by \eqref{eq:hstar} and \eqref{eq:envsum}.
 Here and below we sum within each band before taking the supremum.
 Local uniform convergence in \(\xi\) justifies the band integrals.
+\end{proof}
 
 \subsection{The nonlinear correction}
 Write \(\|\cdot\|=\|\cdot\|_{\mathcal X}\) and
 \(\mathcal E(z,u)=\mathcal Q(z,\mathcal L u)-\mathcal D u\).
-For \(|z|\le 1/4\) and \(\|u\|,\|v\|\le R\) we prove
+
+\begin{lemma}[Nonlinear remainder]\label{lem:nonlinear}
+For \(|z|\le1/4\) and \(u,v\in\mathcal X\) with
+\(\|u\|,\|v\|\le R=N^{-20}\), we have
 \begin{align}
  \|\mathcal E(z,0)\|&\ll N^{10}|z|^2,\label{eq:error0}\\
  \|\mathcal E(z,u)-\mathcal E(z,v)\|
     &\ll N^{10}(2R+|z|^2)\|u-v\|. \label{eq:lipschitz}
 \end{align}
+\end{lemma}
+\begin{proof}
 For \(u=0\) the factor in \eqref{eq:Q} after division by \(s_\xi\)
 is \(e_{gm}/s_\xi\). In a last class, \(|m|\gg M_\ell\) gives
 \[
@@ -156,9 +169,10 @@ norm costs at most \(CK^5\). This proves \eqref{eq:error0}.
 
 For \eqref{eq:lipschitz}, let \(d,d'\) now denote the individual
 samples of \(\mathcal L u,\mathcal L v\), and \(d_t=d'+t(d-d')\).
-The difference of the nonlinear factors after division by \(s_\xi\) is
+After division by \(s_\xi\), the difference of the nonlinear
+factors is
 \[
- (d-d')\int_0^1\big[(e^{s_\xi d_t}-1)+e_{gm}(z)e^{s_\xi d_t}\big]\,dt .
+ E_{gm}(\xi)=(d-d')\int_0^1\big[(e^{s_\xi d_t}-1)+e_{gm}(z)e^{s_\xi d_t}\big]\,dt .
 \]
 It vanishes off the classes in \eqref{eq:L}. On a class,
 \eqref{eq:Lbound} gives \((1+K)|d_t|\ll NR(1+X_\ell)\).
@@ -166,35 +180,51 @@ For \(\xi\in J_K\) and \(|w-\xi|\le K/64\), we have
 \(|s_w|\ll K\), so \(|s_wd_t|\le1+X_\ell\) for large \(N\).
 Use \(|e^v-1|\le |v|e^{|v|}\) with \(v=s_wd_t\), \(|e_{gm}(z)|\ll |z|^2\)
 and \eqref{eq:Lbound} for \(d-d'\).
-The integral is entire in \(w\). Cauchy's estimates give
+The function \(E_{gm}\) is entire. On the disk just described,
+these bounds give
 \[
- \frac{C\|u-v\|h_\ell^*}{\av g^2}
+ \sup_{|w-\xi|\le K/64}|E_{gm}(w)|
+ \ll \frac{\|u-v\|h_\ell^*}{\av g^2}
  N(2R+|z|^2)(1+X_\ell)e^{X_\ell}.
 \]
+Cauchy's estimate for the \(i\)-th derivative contributes at most
+\(i!(64/K)^i\). Multiplication by \(K^i\) leaves a constant for
+\(0\le i\le4\), so the same bound holds for \([E_{gm}]_K\).
 Multiply by the class bound \(CN^5 R_\ell(K)\).
 The grid estimate \eqref{eq:grid} costs \(C(1+X_\ell)\).
 By \eqref{eq:hstar}, the factor \(K^4 h_\ell^*\) costs at most
 \(N^4(1+X_\ell)^4\). Summing by \eqref{eq:envsum} gives
 \eqref{eq:lipschitz}.
+\end{proof}
 
-For \(|z|<N^{-16}\), iterate \(u\mapsto u-\mathcal Q(z,\mathcal L u)\)
-from zero. By \eqref{eq:linear} and \eqref{eq:lipschitz} this map
-has Lipschitz constant \(O(N^{-10})<1/2\) on the ball.
-It moves zero by at most \(CN^{-22}<R/2\).
+\subsection*{Solving the equation}
+For \(|z|<N^{-16}\), iterate
+\[
+ u\longmapsto u-\mathcal Q(z,\mathcal L u)
+            =(I-\mathcal D)u-\mathcal E(z,u)
+\]
+from zero. By Lemmas~\ref{lem:linear} and~\ref{lem:nonlinear},
+the Lipschitz constant on the ball is at most
+\(C[N^{-10}+N^{10}(2R+|z|^2)]<1/2\) for large \(N\).
+The map moves zero by at most \(CN^{10}|z|^2\le CN^{-22}<R/2\).
+It therefore maps the ball into itself.
 The iterates converge uniformly on this disk to the unique
 solution in the ball, with \(\|u(z)\|\ll N^{10}|z|^2\).
 
-At fixed \(\xi\), each iterate is analytic in the open disk.
-Each sample in \eqref{eq:L} is an integral over a compact interval.
-On compact frequency intervals the summands in \eqref{eq:Q} are bounded by
-\(C_{N,J,\mathrm{interval}}m^{-2}\av g^{-2}\) by \eqref{eq:Lbound}.
-Uniform convergence gives analyticity of the limiting samples.
+Analyticity follows by induction at each fixed \(\xi\).
+If the current iterate is analytic in \(z\), so is each sample
+in \eqref{eq:L}. Indeed, the integrand has compact frequency
+support and the ball bound gives a uniform integrable majorant.
+On a compact frequency interval \(I\), \eqref{eq:Lbound} bounds
+the summands of \eqref{eq:Q} by \(C_{N,J,I}m^{-2}\av g^{-2}\).
+The sum therefore defines an analytic next iterate. Evaluation
+at any fixed frequency and sampling in \eqref{eq:L} are continuous
+on \(\mathcal X\), so uniform convergence preserves analyticity.
 Uniqueness gives evenness in \(z\). For real \(z\) the iteration
 preserves \(u(-\xi)=\overline{u(\xi)}\) by pairing \(m,-m\).
 Thus \(d_g(-m,z)=\overline{d_g(m,z)}\) there.
 By \eqref{eq:Lbound} the samples tend to zero uniformly as
 \(z\to0\). Since \(Z\) is bounded and
-\(\Re Z(m)\ge1-\cos(2\pi/b)\), on a common smaller disk
-\(\Re Z_g\ge(1-\cos(2\pi/b))/2>1/4\).
+\(\Re{Z(m)}\ge1-\cos(2\pi/b)\), on a common smaller disk
+\(\Re{Z_g}\ge(1-\cos(2\pi/b))/2>1/4\).
 This completes the proof of \eqref{eq:power}.
-\clearpage

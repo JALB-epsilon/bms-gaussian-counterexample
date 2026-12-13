@@ -121,6 +121,25 @@ theorem strict_charFun (h : PaperLaw j σ μ) (hσ : 1 < σ) {t : ℝ} (ht : t �
   simp only [g,f,hπ,Complex.exp_pi_mul_I,mul_neg,mul_one,Complex.neg_re,Complex.conj_re] at h2
   linarith
 
+/-- The modulus tends to one along the return frequencies of this law.
+The pullback by absolute value takes the limsup as |t| tends to infinity. -/
+theorem limsup_charFun
+    (h : PaperLaw j σ μ) (hσ : 1 < σ) :
+    limsup (fun t : ℝ => ‖charFun (μ : Measure ℝ) t‖) (comap (fun t : ℝ => |t|) atTop) = 1 := by
+  let l := comap (fun t : ℝ => |t|) atTop
+  let r := fun g : ℕ => 2 * π * σ * 5^g
+  have hr : Tendsto r atTop l :=
+    tendsto_comap_iff.mpr (tendsto_abs_atTop_atTop.comp (h.returns hσ).diverges)
+  haveI : l.NeBot := hr.neBot
+  have hb : ∀ᶠ t in l, ‖charFun (μ : Measure ℝ) t‖ ≤ 1 :=
+    Eventually.of_forall fun _ => norm_charFun_le_one _
+  apply le_antisymm
+  · exact limsup_le_of_le (isCoboundedUnder_le_of_le l fun _ => norm_nonneg _) hb
+  · refine le_limsup_of_le ⟨1, hb⟩ (fun b hbound => ?_)
+    have hlim : Tendsto (fun g => ‖charFun (μ : Measure ℝ) (r g)‖) atTop (𝓝 1) := by
+      simpa only [norm_one] using (h.returns hσ).limit.norm
+    exact le_of_tendsto hlim (hr.eventually hbound)
+
 end PaperLaw
 
 /-- Frequency corollary to Theorem 1. The law realizing all the

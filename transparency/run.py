@@ -79,17 +79,53 @@ def manifest(path, expected):
     return len(files)
 
 
+MANUSCRIPT_TAG = "manuscript-2026-12-13"
+GITHUB = "https://github.com/JALB-epsilon/non-gaussian-walk-lean/"
+
+
+def check_project_links(article):
+    """Check the version and case-sensitive local targets of manuscript links."""
+    urls = re.findall(r"\\href\{(https://github\.com/[^{}]+)\}", article)
+    check(urls and (r"\texttt{" + MANUSCRIPT_TAG + "}") in article, "Missing release tag")
+    seen = set()
+    for url in urls:
+        check(url.startswith(GITHUB), "Unexpected GitHub repository " + url)
+        parts = url[len(GITHUB):].split("/")
+        check(len(parts) >= 2 and parts[0] in {"tree", "blob"} and parts[1] == MANUSCRIPT_TAG,
+              "Wrong revision or link kind " + url)
+        target = ROOT
+        for part in parts[2:]:
+            check(target.is_dir() and part in {p.name for p in target.iterdir()},
+                  "Missing or incorrectly capitalized path in " + url)
+            target = target / part
+            check(not target.is_symlink(), "Symlink in " + url)
+        check(target.is_file() if parts[0] == "blob" else target.is_dir(),
+              "Wrong file type for " + url)
+        seen.add("/".join(parts[2:]))
+    required = {"", "paper", "lean", "transparency", "lean/Counterexample.lean",
+                "lean/PlainStatement.lean", "lean/CircleEvidence.lean", "lean/docs/ProofMap.md",
+                "lean/docs/TraceTheorem.lean", "lean/verification/statements.txt"}
+    check(required <= seen, "Missing manuscript links " + str(sorted(required - seen)))
+    return len(seen)
+
+
 def check_article(driver, steps, formal, names):
     """Compare the numbered LaTeX results and proof links with the Lean inventory."""
-    for kind, label, name, module in (
+    results = (
         ("theorem", "thm:law", "theorem1", "Counterexample"),
         ("corollary", "cor:sqrt", "corollary1", "PlainStatement"),
-    ):
+        ("corollary", "cor:sharp", "corollary2", "PlainStatement"),
+    )
+    headings = re.findall(
+        r"\\begin\{(theorem|corollary)\}(?:\s*\\label\{([^{}]+)\})?", steps)
+    check(headings == [(kind, label) for kind, label, _, _ in results],
+          "Article headings and order must match Theorem 1 and Corollaries 1 and 2")
+    for kind, label, name, module in results:
         heading = r"\newtheorem{" + kind + "}{" + kind.title() + "}"
         check(heading in {s.strip() for s in driver.splitlines()}, f"Standalone numbering for {name}")
-        check(steps.count(r"\begin{" + kind + "}") == 1 and
-              r"\begin{" + kind + r"}\label{" + label + "}" in steps,
-              f"Article heading for {name}")
+        for src in (driver, steps):
+            check(not re.search(r"\\(?:setcounter|addtocounter)\{" + kind + r"\}", src),
+                  f"Unexpected counter change for {name}")
         link = "/lean/" + module + r".lean}{\texttt{" + name + "}}"
         reference = "proves " + kind.title() + r"~\ref{" + label + "}"
         check(link + " " + reference in " ".join(formal.split()), f"Verification link for {name}")
@@ -102,6 +138,9 @@ def evidence():
     lean = {p.relative_to(ROOT).as_posix() for p in (ROOT / "lean").glob("*.lean")}
     check(len(lean) == 193 and "lean/KernelAudit.lean" in lean, "Lean source count")
     manifest(EVIDENCE / "SOURCES.sha256", lean | {"lean-toolchain", "lakefile.toml", "lake-manifest.json"})
+    manifest(EVIDENCE / "INSPECTION.sha256", {"lean/docs/ReadTheorem.lean", "lean/docs/TraceTheorem.lean",
+                                               "lean/verification/statements.txt",
+                                               "lean/verification/dependencies.txt"})
     supplementary = {p.relative_to(ROOT).as_posix() for p in (HERE / "formal").glob("*.lean")}
     manifest(EVIDENCE / "SUPPLEMENT.sha256", supplementary |
              {"transparency/formal/check.py", "transparency/formal/checked.txt"})
@@ -120,11 +159,14 @@ def evidence():
         check_roots(names)
     finally:
         sys.path.pop(0)
-    check(len(names) == len(set(names)) == report["requested_roots"] == report["exported_roots"] == 3279,
+    check(len(names) == len(set(names)) == report["requested_roots"] == report["exported_roots"] == 3282,
           "Theorem coverage")
     steps = (ROOT / "paper/02_Step_law.tex").read_text(encoding="utf-8")
     formal = (ROOT / "paper/12_Formal_verification.tex").read_text(encoding="utf-8")
     check_article(main, steps, formal, names)
+    targets = check_project_links(main + "\n".join((ROOT / "paper" / f).read_text(encoding="utf-8")
+                                               for f in inputs))
+    print(f"Manuscript: {targets} local GitHub targets at {MANUSCRIPT_TAG}.")
     check(DIGEST.fullmatch(report["sha256"]), "Invalid export digest")
     print(f"Release: {len(lean)} Lean source files, {len(inputs)} LaTeX parts, {len(names)} recorded roots.")
     print("This checks the recorded inventory. Run verify.py for a fresh Lean kernel replay.")

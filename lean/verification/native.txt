@@ -1,12 +1,13 @@
 Found 192 audited modules.
 leanprover/lean4:v4.29.0-rc3
 Lean (version 4.29.0-rc3, arm64-apple-darwin24.6.0, commit 5d86aa4032284a5242470e95fbe25f1ff506763d, Release)
-info: lean/KernelAudit.lean:255:0: Standard type checked for AbsoluteMoment.Atomic.gaussian_displacement_counterexample (117 constants from Init or Mathlib)
-info: lean/KernelAudit.lean:255:0: Standard type checked for AbsoluteMoment.Atomic.any_finite_moments (80 constants from Init or Mathlib)
-info: lean/KernelAudit.lean:255:0: Standard type checked for AbsoluteMoment.Atomic.corollary1 (56 constants from Init or Mathlib)
-info: lean/KernelAudit.lean:255:0: Standard type checked for AbsoluteMoment.Atomic.Walk.simultaneous (112 constants from Init or Mathlib)
-info: lean/KernelAudit.lean:255:0: Standard type checked for AbsoluteMoment.Atomic.Walk.original_units (71 constants from Init or Mathlib)
-info: lean/KernelAudit.lean:255:0: Checked 6334 project declarations, axioms [propext, Quot.sound, Classical.choice]
+info: lean/KernelAudit.lean:258:0: Standard type checked for AbsoluteMoment.Atomic.gaussian_displacement_counterexample (117 constants from Init or Mathlib)
+info: lean/KernelAudit.lean:258:0: Standard type checked for AbsoluteMoment.Atomic.any_finite_moments (80 constants from Init or Mathlib)
+info: lean/KernelAudit.lean:258:0: Standard type checked for AbsoluteMoment.Atomic.corollary1 (56 constants from Init or Mathlib)
+info: lean/KernelAudit.lean:258:0: Standard type checked for AbsoluteMoment.Atomic.corollary2 (101 constants from Init or Mathlib)
+info: lean/KernelAudit.lean:258:0: Standard type checked for AbsoluteMoment.Atomic.Walk.simultaneous (112 constants from Init or Mathlib)
+info: lean/KernelAudit.lean:258:0: Standard type checked for AbsoluteMoment.Atomic.Walk.original_units (71 constants from Init or Mathlib)
+info: lean/KernelAudit.lean:258:0: Checked 6338 project declarations, axioms [propext, Quot.sound, Classical.choice]
 Build completed successfully (3694 jobs).
 lake env leanchecker -v --fresh KernelAudit
 replaying KernelAudit with --fresh

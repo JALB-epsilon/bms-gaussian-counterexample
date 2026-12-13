@@ -1,6 +1,12 @@
 # Proof map for the probability argument
 
-The [introduction](../../paper/01_Introduction.tex) motivates the construction. [Section 2.1](../../paper/02_Step_law.tex) states Theorem 1 and Corollary 1. Their Lean names are [`theorem1`](../Counterexample.lean) and [`corollary1`](../PlainStatement.lean). The [proof in Section 2.2](../../paper/02_Step_law.tex) is the place to compare cancellation and inversion. [Appendix A](../../paper/11_Appendix_5_adic_integers.tex) derives the finite residue formulas used in the construction.
+[Section 2.1](../../paper/02_Step_law.tex) states Theorem 1 and proves Corollaries 1 and 2. Section 2.2 states the three estimates. Section 2.3 proves Theorem 1, including the formula for every mass in (2.9). The [introduction](../../paper/01_Introduction.tex) motivates the construction and [Appendix A](../../paper/11_Appendix_5_adic_integers.tex) derives the residue identities.
+
+| Article | Closed Lean result | Content |
+|---|---|---|
+| Theorem 1 | [`theorem1`](../Counterexample.lean) | For every sufficiently large $j$, one scale and one probability law work for all $n$. |
+| Corollary 1 | [`corollary1`](../PlainStatement.lean) | An infinite iid sequence with the $\sqrt n$ normalization. The law differs from every Gaussian, including point masses. |
+| Corollary 2 | [`corollary2`](../PlainStatement.lean) | The modulus is strictly below one away from zero and has limsup one at infinity. |
 
 [PlainStatement.lean](../PlainStatement.lean) gives the main result in standard probability notation. [Theorem1.lean](../Theorem1.lean) defines the shorter form used in the construction. The proof is [`AbsoluteMoment.Atomic.theorem1`](../Counterexample.lean). Its only step is the application of [`theorem1_of_harmonics`](../Reductions.lean) to [`harmonic_construction`](../CircleEvidence.lean).
 
@@ -12,6 +18,18 @@ theorem theorem1 : Theorem1 :=
 [`MathlibWalkAudit.check_theorem1_iff`](../CompareWalk.lean) proves `AbsoluteMoment.Atomic.Theorem1 ↔ MathlibWalkAudit.Statement`. The [right side](../MathlibWalkStatement.lean) uses only mathlib imports. Both directions pass the same witnesses through the proof. In particular, the law is chosen after $j$ and before $n$. The upper moment cutoff uses an extended nonnegative integral, so the value $+\infty$ is unambiguous.
 
 The [foundations guide](FoundationsGuide.md) explains the two normalizations and the infinite iid process. The [construction guide](Construction.md) gives the dependencies of the harmonic existence proof.
+
+## Check the dependencies
+
+From the root of a built checkout run
+
+```sh
+lake env lean lean/docs/TraceTheorem.lean
+```
+
+[TraceTheorem.lean](TraceTheorem.lean) uses Lean’s axiom collector on the checked kernel environment. It verifies that 66 named results occur in the transitive dependencies of `theorem1` and checks five further dependencies across the two corollaries. The [transcript](../verification/dependencies.txt) lists each result with its module. A theorem imported for comparison can be in the environment without being a dependency. For instance, the main proof uses `AtomicMellin.padicD_power_law`. The general equivalence `AtomicMellin.return_power_law_iff` is useful when reading the paper.
+
+The section labels below describe the mathematics. The trace checks which named results occur in declaration types and proof terms. The equivalence theorem above checks the final proposition.
 
 ## The random walk
 
@@ -25,7 +43,9 @@ The [foundations guide](FoundationsGuide.md) explains the two normalizations and
 | `readings` | The absolute first moment of the coordinate sum is $\sqrt{2n/\pi}$ for every $n>0$. |
 | `moments` | For every $k\le4j+4$, $x^k$ is integrable and its integral agrees with that for $N(0,1)$. |
 | `cutoff` | The nonnegative integral of the absolute power of order $4j+5$ equals $+\infty$. |
-| `real_near_zero` | The imaginary part of the characteristic function vanishes on an open interval about zero. This field records the additional assertion in the introduction. |
+| `real_near_zero` | The imaginary part of the characteristic function vanishes on an open interval about zero. This is the local assertion in part (i). |
+
+[Theorem 1(iii)](../../transparency/formal/GaussianMoments.lean) has an additional arithmetic check. The theorem `theorem1_explicit` uses the witnesses of `theorem1` and the recurrence for standard Gaussian moments to obtain the formula in the display, including $k=0$.
 
 The two moment fields use different integrals. A real-valued Lean integral by itself does not assert integrability. The field `moments` includes this assertion. The field `cutoff` uses the extended nonnegative reals, where infinity is an actual value.
 
@@ -45,9 +65,9 @@ The common constants are chosen before the large scale $\sigma$. Each estimate t
 
 ## Exact cancellation
 
-1. [AtomicAssembly.lean](../AtomicAssembly.lean) relates the absolute moment to the characteristic function. For $Y=\sigma X$ with characteristic function $\phi$, the difference from the Gaussian mean absolute sum is $-I_n(\phi)/\pi$. For $S_n=\sum_i X_i$ the difference is $-I_n(\phi)/(\pi\sigma)$, as in Section 2.2.
+1. [AtomicAssembly.lean](../AtomicAssembly.lean) relates the absolute moment to the characteristic function. For $Y=\sigma X$ with characteristic function $\Psi$, the difference from the Gaussian mean absolute sum is $-I_n(\Psi)/\pi$. For $S_n=\sum_i X_i$ the difference is $-I_n(\Psi)/(\pi\sigma)$, as in Section 2.3.
 2. [IntervalSplit.lean](../IntervalSplit.lean), [ExplicitRows.lean](../ExplicitRows.lean), [RescaleRows.lean](../RescaleRows.lean) and [RescaleIntervals.lean](../RescaleIntervals.lean) partition the integral, track the integer translates and rescale the variables. [MainIntegral.lean](../MainIntegral.lean) combines the central term with the returned mass.
-3. [Assembly1.lean](../Assembly1.lean) defines the residual sequence $r_n=-\sigma I_n(\phi_0)/2$. The central and return estimates imply the size bound required by the side lemma. The added intervals are disjoint from each other and the original profile. They contribute exactly $2r_n/\sigma$.
+3. [Assembly1.lean](../Assembly1.lean) defines the residual sequence $r_n=-\sigma I_n(\Psi_0)/2$. The central and return estimates imply the size bound required by the side lemma. The added intervals are disjoint from each other and the original profile. They contribute exactly $2r_n/\sigma$.
 4. One side function corrects the entire residual sequence. One Fourier profile and one step law therefore work for every $n$.
 
 ## Positive masses and moments
@@ -72,9 +92,27 @@ The inverse transform is first computed on each residue class. [ScalarEstimates.
 
 The theorem `band_inputs` in [CircleEvidence](../CircleEvidence.lean) supplies the estimates on the same trial set. [`BandInput.harmonics`](../BandConstruction.lean) solves the integer equations and then applies the real-frequency estimates at the resulting fixed point. The law on the units is unchanged. This gives the existence theorem used at the top of this page.
 
+## Details to compare in the two proofs
+
+| Paper | What to inspect in Lean |
+|---|---|
+| Section 2.3, cancellation | [`estimate_residual`](../Assembly1.lean) carries both bounds, $C\sigma^{1-25n}$ from the central interval and $CW\sigma^{-1-125n}$ from the returns. [`cancel`](../AtomicAssembly.lean) uses the factor two for the reflected interval. |
+| Section 2.3, equation (2.9) | [RescaleRows](../RescaleRows.lean) proves `centralBracket_scale`, `residueBracket_scale` and `sideBracket_scale`. [`Decay.bracket`](../PhysicalBounds.lean) controls the bracket after division by the residue mass. |
+| Section 3.1 | [`Layers.cancellation`](../CentralLaplace.lean) takes the level threshold $56\log\sigma$ where the paper takes $0.9\,T_\sigma=57.6\log\sigma$. Both errors fit the bound $\sigma^{-25n}$. In the tail estimate [`cutoffError_controlled`](../CentralGaussian.lean) uses the sufficient bound $e^{-T_\sigma/8}=o(\kappa)$. |
+| Section 4 and Lemma 4.1 | [`band_inputs`](../CircleEvidence.lean) specializes to $J=2j+1/2$ for the main theorem. The supplementary [`BridgeAudit.independent_power`](../../transparency/formal/FinalPower.lean) gives the power law for every sufficiently large real $J$. |
+| Section 5 | [`fourier_logProfile_mellin`](../Mellin.lean) computes the modes. `coefficient_pos` proves positivity of the coefficient at zero. |
+| Section 6 | [`layer_partial`](../RieszResponse.lean) retains the factor $1-c$ in (6.4). [`restored_increment`](../CyclicRestore.lean) handles the later grids. [`Realization.at_site`](../SiteRealization.lean) gives the prescribed value at each site after all layers have been added. |
+| Section 7 | [`exceptional_peak`](../EnvelopeAbsorption.lean) bounds the exceptional term by $\sqrt{A_\ell}$. The summation uses a [telescoping upper bound](../EnvelopeBudget.lean) for the level weights. |
+| Lemma 8.1 | [`level_bound` and `level_sum`](../CircleLevel.lean) feed [`total_band_bound`](../CircleTotal.lean). Substituting $R=N^{-20}$ gives $N^{10}R^2=N^{-30}$ before the final estimate by $3R/4$. |
+| Lemma 9.1 | [`Layout.linear_bound`](../NineLinear.lean) gives the error from the identity on each weighted frequency band. |
+| Lemma 9.2 | [`Layout.origin_bound`](../NineConclusion.lean) and [`Layout.higher_bound`](../NineHigher.lean) control the value at zero and the nonlinear difference. [`System.Estimates.outputs`](../NineCorrection.lean) applies the fixed point argument to the smaller disk. |
+| Section 10 | [`resolved_bound` and `resolved_fourier`](../CylinderFourier.lean) construct the coefficients on the countable residue group and verify the transforms at integer frequencies. [`SamplesOn.raw`](../SectionTen.lean) supplies these data to the return estimate. The paper uses a function $B_z$ on all of $\mathbb Z_5$ to describe the extension. |
+
+The main theorem requires integer moments through $4j+4$ and divergence at $4j+5$. The printed tail bound also gives finiteness at every real order $0\le s<4j+5$. The main Lean theorem records the integer assertions.
+
 ## Independent statement checks
 
-The module [MathlibWalkStatement](../MathlibWalkStatement.lean) imports only mathlib. The proofs in [CompareWalk](../CompareWalk.lean) inhabit its targets by direct conversion. [KernelAudit](../KernelAudit.lean) also checks the source modules of the constants in the five expanded probability statements. These include the two [walk corollaries](../WalkCorollaries.lean).
+The module [MathlibWalkStatement](../MathlibWalkStatement.lean) imports only mathlib. The proofs in [CompareWalk](../CompareWalk.lean) inhabit its targets by direct conversion. [KernelAudit](../KernelAudit.lean) also checks the source modules of the constants in the six expanded probability statements. These include the two [walk corollaries](../WalkCorollaries.lean).
 
 [ReadTheorem.lean](ReadTheorem.lean) prints the statements, proof terms for the main implications, and transitive axiom reports. Compare the [recorded output](../verification/statements.txt) with the [reproduction instructions](../CHECKS.md).
 

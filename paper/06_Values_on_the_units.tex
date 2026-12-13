@@ -22,11 +22,12 @@ differ by at most \(1/n_\ell\), integration along the segment gives
 \end{equation}
 
 We compute the effect of one character by linearity. In the
-density we pair each character term with its conjugate. Adding
-\(c\chi_s(-fu)\) to \(d\eta/d\omega\), with \(b\nmid f\) and
-\(s\ge2\), preserves its integral and changes \(Z(y)\) on \(E\) by
+density we pair each character term with its conjugate. For \(b\nmid f\)
+and \(s\ge2\), adding \(c_f\chi_s(-fu)\) to \(d\eta/d\omega\)
+preserves its integral. The change in \(Z(y)\) on \(E\) is
+\(-\rho^{s-1}c_f\lambda_s(y-f)\), where
 \begin{equation}\label{eq:character}
- -\rho^{s-1}c
+ \lambda_s(y-f)=\int_E\chi_s((y-f)u)\,d\omega(u)=
  \begin{cases}
  1,& b^s\mid y-f,\\
  -1/4,& b^{s-1}\mid y-f,\quad b^s\nmid y-f,\\
@@ -57,7 +58,7 @@ For \(\ell=0,1,2\) put
 \[
  A_{\ell r}=\frac{B_{\ell r}}{\gamma\sum_{s\in I_\ell}\rho^{s-1}},
  \qquad P_\ell(u)=\prod_{s\in I_\ell}
-    \left(1-2\Re\sum_r A_{\ell r}\chi_s(-m_{\ell r}u)\right).
+    \left(1-2\Re{\sum_r A_{\ell r}\chi_s(-m_{\ell r}u)}\right).
 \]
 Add \(\gamma(P_\ell-1)\) to the density. Each factor is positive.
 Indeed \(pD_2=o(1)\). The subtracted term is
@@ -79,10 +80,13 @@ The absolute numerators lie between \(M_\ell/10\) and
 \(2M_\ell b^{s-H_\ell}<b^{s-1}/10\). Thus \(P_\ell\) has mean one.
 
 \begin{lemma}[Partial increments]\label{lem:partial}
-For \(y\in\mathcal C_{\ell r}^+\), let \(\lambda_s\) be the multiplier
-in \eqref{eq:character} for \(f=m_{\ell r}\), and let \(c\) be its
-average over \(I_\ell\) with weights \(\rho^{s-1}\). The increment
-in \(Z(y)\) at this level is
+For \(\ell=0,1,2\) and \(y\in\mathcal C_{\ell r}^+\), put
+\[
+ \lambda_{s,r}=\lambda_s(y-m_{\ell r}),\qquad
+ c=\frac{\sum_{s\in I_\ell}\rho^{s-1}\lambda_{s,r}}
+          {\sum_{s\in I_\ell}\rho^{s-1}} .
+\]
+The increment in \(Z(y)\) at level \(\ell\) is
 \begin{equation}\label{eq:partial}
  c B_{\ell r}+O\big((1-c)B_\ell^2/q_\ell\big),\qquad -1/4\le c\le1.
 \end{equation}
@@ -90,20 +94,25 @@ It equals \(B_{\ell r}\) when \(y\equiv m_{\ell r}\pmod{b^{D_\ell}}\).
 \end{lemma}
 
 \begin{proof}
-The linear terms give \(cB_{\ell r}\). At each largest depth \(s\),
-distinctness modulo \(b^{s-1}\) allows at most one numerator to
-contribute. Each higher-order term has modulus at most
-\(C(B_\ell/q_\ell)^2\), since \(\rho^{s-1}=1+o(1)\) and each
-factor contributes a coefficient of size \(O(B_\ell/q_\ell)=o(1)\).
-Such a product cannot contribute when \(\lambda_s=1\).
-The number of remaining depths is at most
+The linear terms give \(cB_{\ell r}\). Fix the largest depth \(s\)
+of a product term. By \eqref{eq:character} its numerator must be
+congruent to \(y\) modulo \(b^{s-1}\) to contribute. The separation
+just proved leaves at most one such numerator. If \(\lambda_{s,r}=1\),
+the linear term with numerator \(m_{\ell r}\) already occupies
+this residue, so no product of two or more factors can contribute.
+
+Each nonconstant factor supplies a coefficient of size
+\(O(B_\ell/q_\ell)=o(1)\). A product of at least two therefore
+costs at most \(C(B_\ell/q_\ell)^2\). Whenever \(\lambda_{s,r}\ne1\),
+we have \(1-\lambda_{s,r}\ge1\). Since \(\rho^{s-1}=1+o(1)\) uniformly
+on \(I_\ell\), the number of available depths is at most
 \[
- \sum_{s\in I_\ell}(1-\lambda_s)
- \ll \sum_{s\in I_\ell}\rho^{s-1}(1-\lambda_s)
- \le q_\ell(1-c).
+ \sum_{s\in I_\ell}(1-\lambda_{s,r})
+ \ll \sum_{s\in I_\ell}\rho^{s-1}(1-\lambda_{s,r})
+ =(1-c)\sum_{s\in I_\ell}\rho^{s-1}\le (1-c)q_\ell.
 \]
-This proves the error bound. At the prescribed residue all
-multipliers equal one.
+Multiplication gives the error in \eqref{eq:partial}. All
+multipliers equal one at the prescribed residue.
 \end{proof}
 
 Classes with \(\tau=-1\) give conjugates.
@@ -117,20 +126,20 @@ From level three on, a single depth suffices. The bound on
 polynomial. We can therefore truncate its large values at small
 cost to each Fourier coefficient, then restore the prescribed
 coefficients while keeping the density positive.
-Suppress the level index on \(n,M,D,m_r\).
+Fix \(\ell\ge3\) and abbreviate \(D=D_\ell\), \(M=M_\ell\) and \(m_r=m_{\ell r}\).
 On the full cyclic group modulo \(b^D\), with normalized counting
 measure, take
 \[
- f(u)=-2\Re\sum_{r<n}A_r\chi_D(-m_ru),\qquad A_r=\rho^{1-D}B_{\ell r}.
+ f(u)=-2\Re{\sum_{r<n_\ell}A_r\chi_D(-m_ru)},\qquad A_r=\rho^{1-D}B_{\ell r}.
 \]
-Since \(D=D_2+2d_*(\ell-2)\), we have \(\rho^{1-D}\ll n^{.01}\).
-Hence \(\max|A_r|\ll n^{-.78}\) by \eqref{eq:tsize} and \eqref{eq:B}.
-Apply \(|2\Re z|\le2|z|\) before expanding the fourth power.
+Since \(D=D_2+2d_*(\ell-2)\), we have \(\rho^{1-D}\ll n_\ell^{.01}\).
+Hence \(\max|A_r|\ll n_\ell^{-.78}\) by \eqref{eq:tsize} and \eqref{eq:B}.
+Apply \(|2\Re{z}|\le2|z|\) before expanding the fourth power.
 Orthogonality and the count of additive relations give
-\(\|f\|_4^4\ll n^2\max|A_r|^4\ll n^{-1.12}\).
+\(\|f\|_4^4\ll n_\ell^2\max|A_r|^4\ll n_\ell^{-1.12}\).
 Modular relations are integer equalities since \(4\max|m_r|<b^D\).
-Clipping to \([-n^{-.01},n^{-.01}]\) changes \(f\) in \(L^1\) by
-at most \(n^{.03}\|f\|_4^4\ll n^{-1.09}\).
+Clipping to \([-n_\ell^{-.01},n_\ell^{-.01}]\) changes \(f\) in \(L^1\) by
+at most \(n_\ell^{.03}\|f\|_4^4\ll n_\ell^{-1.09}\).
 
 For integers \(0<i<j<b^D/2\), write
 \[
@@ -150,10 +159,15 @@ supported on \(M/10<|q|<2M\) and equals one on
 \(M/6\le|q|\le3M/2\). Remove frequencies divisible by \(b\) by
 subtracting the average over translates by multiples of \(b^{D-1}\).
 Both operations fix \(f\) and are bounded on \(L^\infty\).
-Each coefficient now differs from its target by \(O(n^{-1.09})\).
-Restore the \(2n\) coefficients at \(\pm m_r\) by adding a polynomial
-of norm \(O(n^{-.09})\). The resulting real function \(g_\ell\)
-on \(E\) has mean zero and \(\|g_\ell\|_\infty\ll n^{-.01}\).
+Each coefficient now differs from its target by \(O(n_\ell^{-1.09})\).
+On the full cyclic group restore the coefficients of
+\(\chi_D(-m_ru)\) and \(\chi_D(m_ru)\) to \(-A_r\) and
+\(-\overline{A_r}\), respectively. The added polynomial has norm
+\(O(n_\ell^{-.09})\). Every other coefficient is \(O(n_\ell^{-1.09})\).
+Restrict the resulting real polynomial to \(E\) and call it
+\(g_\ell\). It has norm \(O(n_\ell^{-.01})\) and mean zero under
+\(\omega\) by \eqref{eq:unit-average}, since \(D\ge2\) and each
+remaining frequency is prime to \(b\).
 For each fixed grid, clipping is \(1\)-Lipschitz. The subsequent
 operations are linear in the clipped values and the prescribed
 coefficients. Thus \(g_\ell\) depends continuously on the displacements.
@@ -162,7 +176,7 @@ Distinct remaining frequencies are distinct modulo \(b^{D-1}\).
 Thus on \(\mathcal C_{\ell r}^+\) the increment in \(Z\) is
 \(B_{\ell r}\) at the prescribed residue modulo \(b^D\) and
 \(-B_{\ell r}/4\) elsewhere. Outside the classes the increment is
-\(O(n^{-1.09})\), and again vanishes for \(|m|<M/10\).
+\(O(n_\ell^{-1.09})\), and again vanishes for \(|m|<M/10\).
 
 We have constructed the continuous probability density
 \[
@@ -173,13 +187,14 @@ Indeed the last sum converges uniformly with norm \(O(N^{-.01})\).
 At each site the increments telescope through its ancestors and all
 later increments vanish. Since \(p\sup|h_{\ell r}|=o(1)\), the
 principal logarithm gives \eqref{eq:prescribe}. In particular
-\(Z(m_{0r})\) is nonreal. Each \(h(m)\) for fixed integer \(m\)
+\(Z(m_{0r})\) is nonreal. Each \(h(m)\) for fixed integer unit \(m\)
 depends continuously on only finitely many displacements.
 
 \subsection{Other representatives}\label{sec:other}
+Throughout this subsection \(m\) ranges over integers prime to \(b\).
 The sum \(F_k\) includes every integer in a site's residue class.
 A small weight \(m^{-2}\) can be offset by the factor
-\(e^{-2\pi k\Im h(m)}\), so we must also bound the imaginary parts
+\(e^{-2\pi k\Im{h(m)}}\), so we must also bound the imaginary parts
 at the other integers.
 
 Summing the preceding errors gives \(|h(m)|\ll1\) outside all classes,
@@ -192,10 +207,10 @@ For \(\ell=0,1\) call representatives with \(|m|\ge M_{\ell+1}/10\)
 exceptional. Their weight is \(O(b^{-H_\ell}/M_{\ell+1})\).
 Writing \(\epsilon_m=t_{\ell+1}/8\) for these and zero otherwise, we have
 \begin{equation}\label{eq:other}
- |\Im h(m)|\le v_\ell+C/n_\ell+\epsilon_m,\qquad
+ |\Im{h(m)}|\le v_\ell+C/n_\ell+\epsilon_m,\qquad
  \begin{cases}
- U-C\le\Re h(m)\le C,&\ell\le2,\\
- |\Re h(m)-U-x_{\ell r}|\le C/n_\ell,&\ell\ge3 .
+ U-C\le\Re{h(m)}\le C,&\ell\le2,\\
+ |\Re{h(m)}-U-x_{\ell r}|\le C/n_\ell,&\ell\ge3 .
  \end{cases}
 \end{equation}
 
@@ -209,7 +224,7 @@ by \eqref{eq:partial} and Taylor expansion, since \(p\le aN^{-200}\).
 A failed congruence precludes a later match. At most one multiplier
 is \(-1/4\), so \(c\ge-C/q_\ell\). In particular, at level zero
 the possible real overshoot is \(O(|U|/q_0)=o(1)\).
-At levels one and two \(\Re\Delta=O(1/n_\ell)\).
+At levels one and two \(\Re{\Delta}=O(1/n_\ell)\).
 
 Set \(t_0=v_0\).
 By \eqref{eq:tsize} and \eqref{eq:B},

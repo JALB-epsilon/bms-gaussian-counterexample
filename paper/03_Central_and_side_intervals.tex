@@ -19,10 +19,18 @@ Integration over levels gives
  \quad
  \int_\R\Phi^n=2n\int_0^\infty e^{-nu}V_*(u)\,du .
 \]
-The two intervals at each level are nested. For the profile below,
-\(V_*(u)\sim\sqrt{2u}\) at zero. Thus the absolute integral of the
-weighted indicator difference is \(O(u^{-1/2})\) at small levels,
-which justifies Fubini's theorem. By \eqref{eq:gamma}, convolution with
+For the first identity, the two intervals at level \(u\) start
+at zero. Their indicators differ only between their endpoints.
+Integrating the absolute difference against \(dw/w^2\) on the
+positive half-line gives
+\(\big|1/V_*(u)-(2u)^{-1/2}\big|\).
+For the profile below, \(V_*(u)\sim\sqrt{2u}\) at zero and
+\(V_*\) is nondecreasing. This bound is \(O(u^{-1/2})\) near
+zero and \(O(1)\) for \(u\ge1\).
+Hence it is integrable against \(e^{-nu}\,du\), as required for
+Fubini's theorem. Tonelli's theorem gives the second identity.
+
+By \eqref{eq:gamma}, convolution with
 \(u^{J-1}/\Gamma(J)\) on \(u>0\) multiplies a Laplace transform by
 \(n^{-J}\). To cancel the two terms in \eqref{eq:central}, we solve
 \begin{equation}\label{eq:volterra}
@@ -39,33 +47,33 @@ is of order \(\kappa u^{J+1}\). Put \(\beta=J+1\) and
        \int_0^1(1-r)^{J-1}r^{1/2}H_0(zr^\beta)\,dr\right]^{-1}.
 \]
 Let \(a_J=2\Gamma(3/2)/\Gamma(J+3/2)\).
-On \(|z|\le R\) with \(Ra_J\le1/8\), consider the closed ball
+On \(|z|\le r_{\rm inv}\) with \(r_{\rm inv}a_J\le1/8\), consider the closed ball
 \(\|H_0-1\|_\infty\le1/2\) in the disk algebra. The denominator
 differs from one by at most \(3/16\). Hence the right side maps
 the ball into itself with Lipschitz constant at most
-\(Ra_J(1-3/16)^{-2}<1\).
+\(r_{\rm inv}a_J(1-3/16)^{-2}<1\).
 The fixed point is real on the real axis, with \(H_0(0)=1\) and
 \(H_0'(0)=-a_J\).
 
 To recover the profile, invert \(s=V(u)^2/2\).
-Write \(u=sD(\kappa s^\beta)\), where
-\(D(z)H_0(zD(z)^\beta)^2=1\). The implicit function theorem gives an
-analytic branch with \(D(0)=1\), \(D'(0)=2a_J\).
-For small \(z\ge0\), \(D(z)\ge1\) and \(D'(z)>0\), so
-\(s\mapsto sD(\kappa s^\beta)\) is increasing.
-Set \(T=64\log\sigma\). Choose a smooth nonincreasing cutoff \(\chi\)
+Write \(u=s\Xi(\kappa s^\beta)\), where
+\(\Xi(z)H_0(z\Xi(z)^\beta)^2=1\). The implicit function theorem gives an
+analytic branch with \(\Xi(0)=1\), \(\Xi'(0)=2a_J\).
+For small \(z\ge0\), \(\Xi(z)\ge1\) and \(\Xi'(z)>0\), so
+\(s\mapsto s\Xi(\kappa s^\beta)\) is increasing.
+With \(T_\sigma\) as in Section~\ref{sec:bounds}, choose a smooth nonincreasing cutoff \(\vartheta\)
 equal to one through \(1\) and zero from \(2\) onwards. With \(s=w^2/2\) set
 \[
- \Phi(w)=\chi(s/T)\exp[-sD(\kappa s^\beta)]\quad(s\le2T)
+ \Phi(w)=\vartheta(s/T_\sigma)\exp[-s\Xi(\kappa s^\beta)]\quad(s\le2T_\sigma)
 \]
-and set \(\Phi=0\) elsewhere. The support lies in \([-W,W]\) since \(2\sqrt T=W\).
-The local branch suffices since
-\(\kappa(2T)^\beta=O(\sigma^{-2}\log\sigma)\).
-For \(u\le0.9T\), the cutoff leaves the levels unchanged, so
-\(V_*=V\). For larger \(u\), \(V_*\asymp\sqrt T\).
+and set \(\Phi=0\) elsewhere. The support lies in \([-W,W]\) since \(2\sqrt{T_\sigma}=W\).
+The argument of \(\Xi\) stays on the local branch because
+\(\kappa(2T_\sigma)^\beta=O(\sigma^{-2}\log\sigma)\).
+For \(u\le0.9T_\sigma\), the cutoff leaves the levels unchanged, so
+\(V_*=V\). For larger \(u\), \(V_*\asymp\sqrt{T_\sigma}\).
 Substituting \(V_*\) in \eqref{eq:volterra} gives an error bounded
-by \(C(1+u^{J+1/2})\) on \(u>0.9T\). Its integral against
-\(2ne^{-nu}\) is \(O(e^{-0.45nT})\), which gives \eqref{eq:central}.
+by \(C(1+u^{J+1/2})\) on \(u>0.9T_\sigma\). Its integral against
+\(2ne^{-nu}\) is \(O(e^{-0.45nT_\sigma})\), which gives \eqref{eq:central}.
 
 We can now read off the size of the loss at zero. For fixed
 \(\sigma\), \(0\le\Phi(w)\le e^{-w^2/2}\) and
@@ -78,14 +86,14 @@ the first integral in \eqref{eq:split} is asymptotic to
 \noindent\emph{Positivity of the tail.}
 Taylor expansion in \(\kappa\) yields
 \[
- \Phi(w)=\chi(s/T)
+ \Phi(w)=\vartheta(s/T_\sigma)
  \big[e^{-s}-c_J\kappa |w|^\alpha e^{-s}+\kappa^2 R_\kappa(w)\big],
  \qquad c_J=2^{-J-1}a_J>0.
 \]
 The remainder is the integral from \(0\) to \(1\) of
 \[
- (1-r)s^{2\beta+1}e^{-sD(z)}
-       \big[sD'(z)^2-D''(z)\big],\qquad z=r\kappa s^\beta.
+ (1-r)s^{2\beta+1}e^{-s\Xi(z)}
+       \big[s\Xi'(z)^2-\Xi''(z)\big],\qquad z=r\kappa s^\beta.
 \]
 Since \(2\beta\) is an integer, \(s^\beta\) is a polynomial on each half-line.
 The remainder vanishes to order \(4\beta+2>\alpha+2\) at zero.
@@ -102,8 +110,8 @@ bounded uniformly. A direct integral bound suffices for \(|y|\le1\).
 
 For \eqref{eq:lower}, remove the cutoff from the first two terms.
 The errors have derivatives through order \(\alpha+1\) of \(L^1\)
-norm \(O(e^{-T/2})\). Together with the remainder they contribute
-\(O((e^{-T/2}+\kappa^2)\av y^{-\alpha-1})\) after inversion.
+norm \(O(e^{-T_\sigma/2})\). Together with the remainder they contribute
+\(O((e^{-T_\sigma/2}+\kappa^2)\av y^{-\alpha-1})\) after inversion.
 For \(f(w)=|w|^\alpha e^{-w^2/2}\), the jump in \(f^{(\alpha)}\)
 at zero is \(2\alpha!\). Integrate by parts \(\alpha+1\) times on
 each half-line to isolate this jump, then once more to bound the
@@ -115,67 +123,74 @@ remainder. This gives
 Since \(\alpha=4j+5\), the leading coefficient is negative.
 Thus \(-c_J\kappa\check f\) gives the required positive tail outside
 a fixed compact interval. The error is smaller since
-\(e^{-T/2}=o(\kappa)\). On the compact interval the Gaussian has a
+\(e^{-T_\sigma/2}=o(\kappa)\). On the compact interval the Gaussian has a
 positive minimum and the perturbation is \(O(\kappa)\).
 \end{proof}
 
 \subsection{One phase correction for all times}
 \begin{proof}[Proof of Lemma~\ref{lem:side}]
-Write \(B_q=\pi/2+2\pi q\), \(b_q=B_q^{-2}\) and \(p_q=(\sigma B_q)^{-1}\).
+We vary the speed of a phase on a short interval. For constant
+weights, its \(n\)-th power reads off the \(n\)-th sine coefficient.
+We bound the error from the varying weights in a norm that sums
+over all \(n\).
+
+Write \(\lambda_q=\pi/2+2\pi q\), \(b_q=\lambda_q^{-2}\) and \(p_q=(\sigma \lambda_q)^{-1}\).
 The term \(q=0\) dominates all other translates. Indeed,
-\(z_0=1\), \(|z_q|\le1\) and \(|B_q|\ge3\pi|q|/2\) for \(q\ne0\).
+\(z_0=1\), \(|z_q|\le1\) and \(|\lambda_q|\ge3\pi|q|/2\) for \(q\ne0\).
 For the Riemann zeta function,
 \(\zeta(2)=\sum_{m\ge1}m^{-2}=\pi^2/6\)
 \cite[Eqs.~(25.2.1), (25.6.1)]{DLMF}. Hence
 \[
- c_n=\Re\sum_q b_qz_q^n\ge\frac4{\pi^2}-\frac{8\zeta(2)}{9\pi^2}
+ c_n=\Re{\sum_q b_qz_q^n}\ge\frac4{\pi^2}-\frac{8\zeta(2)}{9\pi^2}
    =\frac4{\pi^2}-\frac4{27}=:c_*>0.
 \]
-Take a smooth nondecreasing step \(H\) from zero to one on \([-1/16,1/16]\), constant outside, and set
+Take a smooth nondecreasing step \(\Theta\) from zero to one on \([-1/16,1/16]\), constant outside, and set
 \[
- g(t)=H(t+3/4)-H(t-3/4),\qquad
- h(t)=H(t+1/4)-H(t-1/4).
+ g_{\rm out}(t)=\Theta(t+3/4)-\Theta(t-3/4),\qquad
+ g_{\rm in}(t)=\Theta(t+1/4)-\Theta(t-1/4).
 \]
-Both windows are supported in \((-1,1)\), with \(g=1\) on
-\(\operatorname{supp}h\). Set \(\omega=4\pi K\) for a positive integer \(K\).
-The translates of \(h\) by multiples of \(1/2\) sum to one by telescoping.
-Thus \(\int h(t)e^{\ii m\omega t}\,dt=\tfrac12\one_{m=0}\) for \(m\in\Z\).
+The outer window confines the phase to \((-1,1)\). It equals
+one on the support of the inner window, where we change the speed. Set \(\Omega=4\pi K_0\) for a positive integer \(K_0\).
+The translates of \(g_{\rm in}\) by multiples of \(1/2\) sum to one
+by telescoping.
+Thus \(\int g_{\rm in}(t)e^{\ii m\Omega t}\,dt=\tfrac12\one_{m=0}\) for \(m\in\Z\).
 
-Put \(s=B+1\). For a real sequence \(a\) with
-\(\|a\|_s=\sum_{n\ge1}(1+n)^s|a_n|\le R\), set
+Put \(B_+=B+1\). For a real sequence \(a\) with
+\(\|a\|_{B_+}=\sum_{n\ge1}(1+n)^{B_+}|a_n|\le r_{\rm s}\), set
 \[
- U_a(t)=\omega^{-1}h(t)\sum_{n\ge1}a_n\sin(n\omega t),\qquad
- w_a(t)=t+U_a(t),\qquad G_a(w_a(t))=g(t)e^{\ii \omega t}.
+ U_a(t)=\Omega^{-1}g_{\rm in}(t)\sum_{n\ge1}a_n\sin(n\Omega t),\qquad
+ w_a(t)=t+U_a(t),\qquad G_a(w_a(t))=g_{\rm out}(t)e^{\ii \Omega t}.
 \]
-Choose \(R>0\) so small that \(\|U_a'\|_\infty\le1/2\) for every \(K\).
+Choose \(r_{\rm s}>0\) so small that \(\|U_a'\|_\infty\le1/2\) for every \(K_0\).
 The map \(w_a\) fixes a neighborhood of each endpoint. Hence
 \(G_a\) has compact support in \((-1,1)\). Differentiating the inverse
-gives \(\|G_a\|_{C^B}\le C_{B,K}\). Integrating by parts \(B\) times
+gives \(\|G_a\|_{C^B}\le C_{B,K_0}\). Integrating by parts \(B\) times
 gives the asserted decay of \(\check G_a\).
 
 Let \(M_n(a)\) be the left side of \eqref{eq:side} for \(G_a\), divided
 by \(\epsilon^n\). Changing variables from \(w\) to \(t\) gives
 \[
- M_n(a)=\Re\sum_q b_q z_q^n
-        \int_{-1}^1 g(t)^n e^{\ii n\omega t}
-          \frac{w_a'(t)}{(1+p_qw_a(t))^2}\,dt .
+ M_n(a)=\Re{\sum_q b_q z_q^n
+        \int_{-1}^1 g_{\rm out}(t)^n e^{\ii n\Omega t}
+          \frac{w_a'(t)}{(1+p_qw_a(t))^2}\,dt} .
 \]
-If all \(p_q\) were zero, orthogonality on the support of \(h\)
+If all \(p_q\) were zero, orthogonality on the support of \(g_{\rm in}\)
 would give \(M_n(a)-M_n(0)=nc_na_n/4\) exactly.
-We bound \(M_n(0)\) by choosing \(\omega\) large and the error in
+We bound \(M_n(0)\) by choosing \(\Omega\) large and the error in
 this identity by choosing \(\sigma\) large.
 
-We have \(|M_n(0)|\le C_s/(\omega n^{s+2})\), uniformly in \(K\).
-For each \(q\), split the integral with a smooth function of \(g\) equal to one above
-\(3/4\) and zero below \(1/2\). On the support of this cutoff integrate by parts \(s+2\)
+We have \(|M_n(0)|\le C_{B_+}/(\Omega n^{B_++2})\), uniformly in \(K_0\).
+For each \(q\), split the integral with a smooth function of \(g_{\rm out}\) equal to one above
+\(3/4\) and zero below \(1/2\). On the support of this cutoff integrate by parts \(B_++2\)
 times using
 \[
- (g^n e^{\ii n\omega t})'=n\omega\bigl(\ii+g'/(\omega g)\bigr)g^n e^{\ii n\omega t}.
+ (g_{\rm out}^n e^{\ii n\Omega t})'=n\Omega\bigl(\ii+g_{\rm out}'/(\Omega g_{\rm out})\bigr)g_{\rm out}^n e^{\ii n\Omega t}.
 \]
 The factor in parentheses has modulus at least one. Its derivatives
 and those of \((1+p_qt)^{-2}\) are uniformly bounded there. On the rest,
-one integration by parts against \(e^{\ii n\omega t}\) gives
-\(O((3/4)^{n-1}/\omega)\). Sum with weights \(b_q\).
+one integration by parts against \(e^{\ii n\Omega t}\) gives
+\(O((3/4)^{n-1}/\Omega)\). Summing with weights \(b_q\) gives
+the bound on \(M_n(0)\).
 
 For two sequences \(a,d\), put \(V=U_a-U_d\).
 The identity
@@ -184,32 +199,36 @@ The identity
  =\left(\frac{V}{(1+p w_a)(1+p w_d)}\right)'
 \]
 reduces the difference of moments to a single integration by parts.
-The quotient vanishes off the plateau of \(g\). Since
-\(-\ii n\omega\int e^{\ii n\omega t}V(t)\,dt=n(a_n-d_n)/4\), we get
+The quotient vanishes off the plateau of \(g_{\rm out}\). Since
+\(-\ii n\Omega\int e^{\ii n\Omega t}V(t)\,dt=n(a_n-d_n)/4\), we get
 \begin{align*}
  \frac{M_n(a)-M_n(d)}{n}
  &=\frac{c_n}{4}(a_n-d_n)
-   +\Re\sum_q(-\ii\omega)b_q z_q^n\int e^{\ii n\omega t}E_q(t)\,dt,\\
+   +\Re{\sum_q(-\ii\Omega)b_q z_q^n\int e^{\ii n\Omega t}E_q(t)\,dt},\\
  E_q&=V\left(\frac1{(1+p_q w_a)(1+p_q w_d)}-1\right).
 \end{align*}
 
-Use the period-two Fourier norm
-\(\|f\|_{\mathcal W_s}=\sum_{k\in\Z}(1+|k|)^s|\widehat f(k)|\).
+For functions of period two we use
+\(\widehat f(k)=\tfrac12\int_{-1}^1 f(t)e^{-\pi\ii kt}\,dt\)
+and the norm
+\(\|f\|_{\mathcal W_{B_+}}=\sum_{k\in\Z}(1+|k|)^{B_+}|\widehat f(k)|\).
 Its weight is submultiplicative. The sine series gives
-\(\|V\|_{\mathcal W_s}\le C_{s,K}\|a-d\|_s\).
-In \(E_q\) replace \(t\) in \(w_a,w_d\) by \(tg(t)\), which agrees
+\(\|V\|_{\mathcal W_{B_+}}\le C_{B_+,K_0}\|a-d\|_{B_+}\).
+In \(E_q\) replace \(t\) in \(w_a,w_d\) by \(tg_{\rm out}(t)\), which agrees
 with \(t\) wherever \(V\ne0\). The modified maps have norm at most
-\(C_{s,K}\). Since \(|p_q|\le1/\sigma\), geometric series give
-\(\|E_q\|_{\mathcal W_s}\le C_{s,K}\sigma^{-1}\|a-d\|_s\).
-The integral equals \(2\widehat E_q(-4Kn)\). Summing first
-over \(n\), then over \(q\), shows that the map
+\(C_{B_+,K_0}\). Since \(|p_q|\le1/\sigma\), geometric series give
+\(\|E_q\|_{\mathcal W_{B_+}}\le C_{B_+,K_0}\sigma^{-1}\|a-d\|_{B_+}\).
+Since \(\Omega=4\pi K_0\), the last integral above equals
+\(2\widehat E_q(-4K_0 n)\). The indices \(-4K_0 n\) are distinct,
+and \(1+n\le1+4K_0 n\). Summing first over \(n\), then over \(q\),
+shows that the map
 \[
  \mathcal T(a)_n=a_n+\frac{4}{nc_n}\bigl(r_n/\epsilon^n-M_n(a)\bigr)
 \]
-has Lipschitz constant at most \(C_{s,K}/\sigma\).
-Also \(\|\mathcal T(0)\|_s\le C_s(\omega^{-1}+\sigma^{-5})\)
+has Lipschitz constant at most \(C_{B_+,K_0}/\sigma\).
+Also \(\|\mathcal T(0)\|_{B_+}\le C_{B_+}(\Omega^{-1}+\sigma^{-5})\)
 since \(|r_n|/\epsilon^n\le\sigma^{-5n}\).
-Choose \(K\) large, then \(\sigma\) large, so these bounds are
-at most \(1/2\) and \(R/2\), respectively. The fixed point in the ball
+Choose \(K_0\) large, then \(\sigma\) large, so these bounds are
+at most \(1/2\) and \(r_{\rm s}/2\), respectively. The fixed point in the ball
 gives all the equations.
 \end{proof}

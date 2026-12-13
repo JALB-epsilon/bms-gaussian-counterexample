@@ -1,11 +1,11 @@
 import EnvelopeBasic
 
 /-!
-# Comparison with the one-sided level weights of Section 7
+# Comparison with a one-sided normalization
 
-The manuscript uses a one-sided auxiliary normalization. The actual
-probabilities P and the trial equations keep both signs in Lean and in
-the manuscript. The auxiliary weights differ by at most a factor of two.
+Section 7 and the formal construction use both signs in the denominator.
+This auxiliary comparison bounds the change from keeping only the
+larger branch at each level. The two weights differ by at most a factor of two.
 -/
 noncomputable section
 namespace ManuscriptPeak

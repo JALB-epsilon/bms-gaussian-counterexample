@@ -1,8 +1,10 @@
 % !TeX root = paper.tex
 \section{The harmonic equations}\label{sec:harmonics}
 
-We prove Lemma~\ref{lem:power} first at the interval centers,
-where \(z=0\). For \(y\in E\) use the principal logarithm and set
+\noindent\emph{Proof of Lemma~\ref{lem:power}
+(Sections~\ref{sec:harmonics}--\ref{sec:coeff}).}
+We first prove \eqref{eq:power} at the interval centers, where
+\(z=0\). For \(y\in E\) use the principal logarithm and set
 \[
  h(y)=p^{-1}\log(Z(y)/C_\rho),\qquad
  s_\xi=-a+2\pi\ii\xi,\qquad F_k=\sum_m' m^{-2}e^{s_k h(m)}
@@ -19,9 +21,9 @@ Its \(k\)-th Fourier coefficient is
 \end{equation}
 Indeed the substitution \(r\mapsto r-pg\) in the term at level \(g\)
 unfolds one period into the line. The integral is absolutely
-convergent by the lower bound on \(\Re Z\). Substitution of \(e^r\)
+convergent by the lower bound on \(\Re{Z}\). Substitution of \(e^r\)
 then gives the gamma integral. Its formula for positive real rates
-extends to \(\Re Z>0\) by analyticity. The gamma function has
+extends to \(\Re{Z}>0\) by analyticity. The gamma function has
 no zeros \cite[\S5.2(i)]{DLMF}. Hence the periodic factor is a
 positive constant precisely when
 \begin{equation}\label{eq:target}
@@ -67,17 +69,19 @@ First and last depths & \(H_\ell=D_{\ell-1}+2d_*,\quad D_\ell=H_\ell+(q_\ell-1)e
 \end{center}
 The sites have size comparable to \(M_\ell\). Since
 \(b^{H_\ell}/M_\ell=b^{d_*}\), the other integers in their residue
-classes have much smaller weights.
+classes have much smaller weights. In fact \(b^{-d_*}\le N^{-2000}\).
+The choice \(J\ge N^{200}\) makes \(pD_2=o(1)\), so the weights
+\(\rho^{s-1}\) at the first three levels are uniformly close to one.
 
 For the uniform law \(\omega\), the character average
 \eqref{eq:unit-average} gives \(Z=C_\rho\) on \(E\), hence \(h=0\).
 Every \(F_k\) then has the same value
 \[
  W_*=\sum_m' m^{-2}
-     =2(1-5^{-2})\zeta(2)=\frac{8\pi^2}{25}.
+     =2(1-b^{-2})\zeta(2)=\frac{8\pi^2}{25}.
 \]
-The factor two counts both signs and \(1-5^{-2}\) removes
-multiples of five. We place the sites near \(M_\ell b^{-x}\)
+The factor two counts both signs and \(1-b^{-2}\) removes
+multiples of \(b\). We place the sites near \(M_\ell b^{-x}\)
 because \((M_\ell b^{-x})^{-2}e^{-a(U+x)}=M_\ell^{-2}b^{-2U}\).
 Each sign of the ideal grid thus has total weight
 \(W_\ell=n_\ell b^{-2U}/M_\ell^2\).
@@ -135,8 +139,9 @@ For integers \(0\le z<N^{10}\), set
 \]
 To form a child, add \(b^{D_{\ell-1}}T_{\ell r}(z)\) to its parent.
 At level zero take the parent to be zero. The relative error in
-\eqref{eq:sites} is \(O(N^{10}b^{-d_*})\). The last digit of \(T\)
-separates siblings and ensures failure at the next digit.
+\eqref{eq:sites} is \(O(N^{10}b^{-d_*})\). Since
+\(T_{\ell r}(z)\equiv1+(r\bmod2)\pmod b\), siblings differ in the
+first digit beyond their parent's depth, and neither digit is zero.
 
 Construct the first three grids unsigned, with \(z=0\).
 Choose an independent fair sign for each root. Apply it to that

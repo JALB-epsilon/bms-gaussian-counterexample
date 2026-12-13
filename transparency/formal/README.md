@@ -8,6 +8,12 @@ Run `python3 transparency/formal/check.py` at the repository root after [buildin
 
 [CheckFinal.lean](CheckFinal.lean) proves `pathSpaceTransfer` from the finite-product formulation. The application `semanticCrosscheck` uses the proof of [the mathlib comparison](../../lean/CompareWalk.lean). This checks the translation from finite integrals to a process. It reuses the established existence theorem.
 
+## The moment formula in Theorem 1
+
+[GaussianMoments.lean](GaussianMoments.lean) differentiates the identity $M'(t)=tM(t)$ for the moment generating function of the standard Gaussian. At zero the recurrence is $m_{k+2}=(k+1)m_k$, with $m_0=1$ and $m_1=0$. Thus odd moments vanish and even moments equal $(k-1)!!$. At $k=0$, Lean's natural subtraction gives $0-1=0$, and $0!!=1$ agrees with the convention $(-1)!!=1$.
+
+`PaperLaw.explicit_moments` gives these values for each witness, including integrability. `theorem1_explicit` supplies those witnesses for every sufficiently large $j$ from the unconditional theorem. The field `cutoff` records divergence at $4j+5$.
+
 ## The two experiments in the introduction
 
 [SumLaws.lean](SumLaws.lean) takes the distribution of the sum under the finite product used in Theorem 1. The single theorem `AbsoluteMoment.Atomic.theorem1_sum_laws` uses the same step law for all positive integers $n$. It proves

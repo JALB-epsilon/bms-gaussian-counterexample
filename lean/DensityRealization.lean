@@ -79,7 +79,8 @@ theorem valid (hs : S.Balanced s) : Valid (S.layerArray s J δ) :=
     (fun ℓ => (h.localized hs ℓ).real) (fun ℓ => (h.localized hs ℓ).mean)
     (h.deficit hs) (h.tail_bound s)
 
-/-- The actual law has the required rates on all cores, uniformly in δ. -/
+/-- The layers realize the prescribed increments on their cores, uniformly in δ.
+The full density attains the rates at the signed sites by Realization.at_site. -/
 theorem realization (hs : S.Balanced s) :
     (S.tree s).Realization J Hₛ (S.layerArray s J δ) :=
   ⟨h.J_pos,h.valid hs,h.branch s,fun ℓ => (h.localized hs ℓ).core,

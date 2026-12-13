@@ -11,14 +11,16 @@ The toolchain is [Lean 4.29.0-rc3](https://github.com/leanprover/lean4/releases/
 ```sh
 python3 verify.py --cache --fresh
 lake env lean lean/docs/ReadTheorem.lean
+lake env lean lean/docs/TraceTheorem.lean
 ```
 
 On an existing checkout with the cache in place, omit `--cache`. A first run requires internet access and several gigabytes of disk space for the Lean dependencies and build artifacts. The repository omits compiled Lean artifacts and dependency caches. The initial reproduction test used a locally populated dependency cache with these pins.
 
 1. [verify.py](../verify.py) checks that every source module in `lean/` is in the inventory of [KernelAudit.lean](KernelAudit.lean). The audit file is the importing entry point. [ReadTheorem.lean](docs/ReadTheorem.lean) contains only queries.
-2. `lake build KernelAudit` elaborates the sources. The audit scans all recorded constants from the listed modules, including private declarations. It rejects direct project axioms and checks transitive axioms against `propext`, `Classical.choice` and `Quot.sound`. An admitted proof would introduce `sorryAx` and fail. The audit also traverses every constant in the types of the five principal probability results. Each must come from `Init` or `Mathlib`. A [separate module](MathlibWalkStatement.lean) elaborates the three headline targets with only mathlib imports. [CompareWalk.lean](CompareWalk.lean) checks the public proof terms against them by direct conversion. It also proves `MathlibWalkAudit.check_theorem1_iff` by passing the witnesses through both implications.
+2. `lake build KernelAudit` elaborates the sources. The audit scans all recorded constants from the listed modules, including private declarations. It rejects direct project axioms and checks transitive axioms against `propext`, `Classical.choice` and `Quot.sound`. An admitted proof would introduce `sorryAx` and fail. The audit also traverses every constant in the types of the six principal probability results. Each must come from `Init` or `Mathlib`. A [separate module](MathlibWalkStatement.lean) elaborates the four headline targets with only mathlib imports. [CompareWalk.lean](CompareWalk.lean) checks the public proof terms against them by direct conversion. It also proves `MathlibWalkAudit.check_theorem1_iff` by passing the witnesses through both implications.
 3. `lake env leanchecker -v --fresh KernelAudit` replays the environment, including the imported dependencies, in a fresh native kernel. Without `--fresh` the script instead checks small batches of modules against their imports.
-4. The [inspection script](docs/ReadTheorem.lean) prints the statement, the inputs and the axiom reports together. Compare your output with the [recorded transcript](verification/statements.txt). In particular, `#check theorem1` and `#check corollary1` give the numbered results, `#print theorem1` shows the unconditional proof and `#print harmonic_construction` shows how its analytic input is obtained.
+4. The [inspection script](docs/ReadTheorem.lean) prints the statement, the inputs and the axiom reports together. Compare your output with the [recorded transcript](verification/statements.txt). In particular, `#check theorem1`, `#check corollary1` and `#check corollary2` give the numbered results, `#print theorem1` shows the unconditional proof and `#print harmonic_construction` shows how its analytic input is obtained.
+5. [TraceTheorem.lean](docs/TraceTheorem.lean) checks the transitive dependencies of each numbered result in the kernel environment. It requires 66 selected theorem names for Theorem 1, two for Corollary 1 and three for Corollary 2. These are selected landmarks in the proof. Lean follows the declarations in types and terms. The [section assignments](docs/ProofMap.md) are a mathematical comparison with the article. The [expected output](verification/dependencies.txt) lists each name with its source module.
 
 ## Lean4Lean replay
 
@@ -56,13 +58,13 @@ Nanoda runs with a three-axiom allowlist. The two comparator implementations run
 
 ## Public theorem coverage
 
-Before export, the driver requires the unconditional theorem, its harmonic input, all three reductions, the five probability results, the three direct comparisons with mathlib statements and the two-way equivalence. After export it checks the Lean commit and format, decodes the name table and requires exactly one theorem record with type and proof indices for every requested name. The readers check the terms in those records. A successful coverage scan writes `coverage.json` in the output directory with both root counts, the export metadata and the SHA-256 digest of the NDJSON file.
+Before export, the driver requires the unconditional theorem, its harmonic input, all three reductions, the six probability results, the limsup theorem, the four direct comparisons with mathlib statements and the two-way equivalence. After export it checks the Lean commit and format, decodes the name table and requires exactly one theorem record with type and proof indices for every requested name. The readers check the terms in those records. A successful coverage scan writes `coverage.json` in the output directory with both root counts, the export metadata and the SHA-256 digest of the NDJSON file.
 
 Run `python3 lean/tools/test_external.py` from the project root for the Python coverage tests. They use synthetic records and require no Lean installation. The full reader checks use the command above.
 
 ## Supplementary checks
 
-Run `python3 transparency/formal/check.py` after the native build to check a separate path-space statement, mutual singularity of the two sum laws, the central asymptotics, the power law with a common radius, the numerical criterion selecting base five and the exact values of both inverse-square weights in Section 5. The [supplementary guide](../transparency/formal/README.md) specifies the declarations and the boundary of each test. The [benchmark](../transparency/README.md) also contains deterministic exercises that run without Lean.
+Run `python3 transparency/formal/check.py` after the native build to check the explicit moment values, a separate path-space statement, mutual singularity of the two sum laws, the central asymptotics, the power law with a common radius, the numerical criterion selecting base five and the exact values of both inverse-square weights in Section 5. The [supplementary guide](../transparency/formal/README.md) specifies the declarations and the boundary of each test. The [benchmark](../transparency/README.md) also contains deterministic exercises that run without Lean.
 
 ## Recorded result
 

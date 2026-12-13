@@ -10,13 +10,14 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 MODULES = (
     "FinalTarget", "CheckFinal", "SumLaws", "FinalPower", "CentralLimit",
-    "CentralWalk", "BaseFive", "ZetaWeight",
+    "CentralWalk", "BaseFive", "ZetaWeight", "GaussianMoments",
 )
 REQUIRED = (
     "pathSpaceTransfer", "semanticCrosscheck", "independent_power", "multiplier_even",
     "base_five_iff", "Wstar_eq_zeta_two", "Wstar_eq_pi_sq", "W_zero_eq_pi_sq",
     "sum_atom_zero", "sum_concentrated", "sum_mutuallySingular", "theorem1_sum_laws",
     "profile_loss", "mass_limit", "central_limit", "central_asymptotics", "walk_asymptotics",
+    "standard_moment_value", "explicit_moments", "theorem1_explicit",
 )
 
 

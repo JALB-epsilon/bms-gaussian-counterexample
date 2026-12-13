@@ -4,8 +4,8 @@ import PlainStatement
 /-!
 # Direct check of the public theorem types
 
-All three expected propositions were elaborated using mathlib alone.
-The first three checks verify the types directly. The final proof relates
+All four expected propositions were elaborated using mathlib alone.
+The first four checks verify the types directly. The final proof relates
 the compact form of Theorem 1 to the expanded statement in both directions.
 -/
 
@@ -14,6 +14,9 @@ namespace MathlibWalkAudit
 theorem check_original : Original :=
   AbsoluteMoment.Atomic.corollary1
 
+theorem check_sharpness : Sharpness :=
+  AbsoluteMoment.Atomic.corollary2
+
 theorem check_order (d : ℕ) : FiniteOrder d :=
   AbsoluteMoment.Atomic.any_finite_moments d
 
@@ -21,6 +24,7 @@ theorem check_statement : Statement :=
   AbsoluteMoment.Atomic.gaussian_displacement_counterexample
 
 #print axioms check_original
+#print axioms check_sharpness
 #print axioms check_order
 #print axioms check_statement
 

@@ -48,7 +48,7 @@ CircleShift 24
 CircleSynthesis 9
 CircleTotal 18
 CircleWeights 11
-CompareWalk 4
+CompareWalk 5
 ConcreteAssembly 17
 ContinuousMellin 196
 ConvexHomeos 9
@@ -96,7 +96,7 @@ IntegerRows 4
 IntervalSplit 54
 MainIntegral 2
 ManuscriptPeak 5
-MathlibWalkStatement 5
+MathlibWalkStatement 6
 Mellin 174
 MomentGerm 15
 NineAnalytic 2
@@ -137,9 +137,9 @@ OtherBounds 20
 OtherMixing 23
 OtherTails 35
 PaperConstruction 4
-PaperFrequencies 8
+PaperFrequencies 9
 PhysicalBounds 62
-PlainStatement 4
+PlainStatement 5
 PoissonLaw 120
 ProfileDecay 21
 RateCalculus 26
@@ -201,6 +201,6 @@ UnitHaar 82
 WalkCorollaries 13
 WalkStatement 11
 WeightedPerturbation 54
-Lean4Lean replayed 6324 project declarations from an empty environment.
-Checked 66114 declarations including dependencies (counting inductive blocks once).
+Lean4Lean replayed 6328 project declarations from an empty environment.
+Checked 66122 declarations including dependencies (counting inductive blocks once).
 Exit 0

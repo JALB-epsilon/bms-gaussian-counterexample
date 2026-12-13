@@ -2,7 +2,7 @@
 """Regression tests for the article links, headings and exported names."""
 import unittest
 
-from run import ROOT, check_article
+from run import GITHUB, MANUSCRIPT_TAG, ROOT, check_article, check_project_links
 
 
 def article_inputs():
@@ -14,14 +14,29 @@ def article_inputs():
 class ArticleTest(unittest.TestCase):
     def setUp(self):
         self.main, self.steps, self.formal = article_inputs()
-        self.names = ["AbsoluteMoment.Atomic.theorem1", "AbsoluteMoment.Atomic.corollary1"]
+        self.names = ["AbsoluteMoment.Atomic.theorem1", "AbsoluteMoment.Atomic.corollary1",
+                      "AbsoluteMoment.Atomic.corollary2"]
 
     def test_numbered_links(self):
         check_article(self.main, self.steps, self.formal, self.names)
 
+    def test_local_targets(self):
+        self.assertGreaterEqual(check_project_links(self.formal), 10)
+
+    def test_reject_broken_paper_links(self):
+        for before, after in ((GITHUB, GITHUB.replace("JALB-epsilon", "wrong-owner")),
+                              (MANUSCRIPT_TAG, "old-commit"),
+                              ("Counterexample.lean", "counterexample.lean"),
+                              ("TraceTheorem.lean", "Missing.lean"),
+                              ("/blob/", "/tree/"),
+                              ("lean/Counterexample.lean", "lean/../README.md")):
+            with self.subTest(before=before), self.assertRaises(ValueError):
+                check_project_links(self.formal.replace(before, after, 1))
+
     def test_reject_number_drift(self):
         for name, kind, label in (("theorem1", "theorem", "thm:law"),
-                                  ("corollary1", "corollary", "cor:sqrt")):
+                                  ("corollary1", "corollary", "cor:sqrt"),
+                                  ("corollary2", "corollary", "cor:sharp")):
             heading = r"\newtheorem{" + kind + "}{" + kind.title() + "}"
             cases = [
                 (self.main.replace(heading, heading + "[section]"), self.steps, self.formal, self.names),
@@ -33,6 +48,16 @@ class ArticleTest(unittest.TestCase):
             for index, args in enumerate(cases):
                 with self.subTest(result=name, case=index), self.assertRaises(ValueError):
                     check_article(*args)
+
+    def test_reject_reordered_corollaries(self):
+        swapped = self.steps.replace("cor:sqrt", "temp").replace("cor:sharp", "cor:sqrt")
+        with self.assertRaises(ValueError):
+            check_article(self.main, swapped.replace("temp", "cor:sharp"), self.formal, self.names)
+
+    def test_reject_counter_override(self):
+        for src in (r"\setcounter{corollary}{4}", r"\addtocounter{theorem}{1}"):
+            with self.assertRaises(ValueError):
+                check_article(self.main, src + self.steps, self.formal, self.names)
 
     def test_reject_repeated_heading(self):
         with self.assertRaises(ValueError):

@@ -348,6 +348,7 @@ AbsoluteMoment.Atomic.PaperLaw.cutoff
 AbsoluteMoment.Atomic.PaperLaw.dense_atoms
 AbsoluteMoment.Atomic.PaperLaw.first_two
 AbsoluteMoment.Atomic.PaperLaw.iid
+AbsoluteMoment.Atomic.PaperLaw.limsup_charFun
 AbsoluteMoment.Atomic.PaperLaw.moments
 AbsoluteMoment.Atomic.PaperLaw.not_gaussian
 AbsoluteMoment.Atomic.PaperLaw.not_integrable_cutoff
@@ -688,6 +689,7 @@ AbsoluteMoment.Atomic.central_integrable_scaled
 AbsoluteMoment.Atomic.coefficient_integral
 AbsoluteMoment.Atomic.continuous_twistedRow
 AbsoluteMoment.Atomic.corollary1
+AbsoluteMoment.Atomic.corollary2
 AbsoluteMoment.Atomic.countable_baseFive
 AbsoluteMoment.Atomic.counterexample_of_analytic_inputs
 AbsoluteMoment.Atomic.counterexample_of_atom
@@ -1448,6 +1450,7 @@ ManuscriptPeak.compare
 ManuscriptPeak.oneSided.eq_1
 MathlibWalkAudit.check_order
 MathlibWalkAudit.check_original
+MathlibWalkAudit.check_sharpness
 MathlibWalkAudit.check_statement
 MathlibWalkAudit.check_theorem1_iff
 MeasureTheory.ProbabilityMeasure.map.congr_simp

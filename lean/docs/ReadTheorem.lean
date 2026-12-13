@@ -10,11 +10,15 @@ and the intermediate reductions. All assertions are queries.
 
 open AbsoluteMoment.Atomic
 
--- Theorem 1 and Corollary 1 in the order of the paper
+-- Theorem 1 and Corollaries 1 and 2 in the order of the paper
 #check theorem1
 #print axioms theorem1
 #check corollary1
 #print axioms corollary1
+#check corollary2
+#print axioms corollary2
+#check PaperLaw.limsup_charFun
+#print axioms PaperLaw.limsup_charFun
 
 -- Expanded statements and simultaneous normalizations
 #check gaussian_displacement_counterexample
@@ -30,9 +34,11 @@ open AbsoluteMoment.Atomic
 #print MathlibWalkAudit.check_statement
 #print MathlibWalkAudit.check_order
 #print MathlibWalkAudit.check_original
+#print MathlibWalkAudit.check_sharpness
 #print axioms MathlibWalkAudit.check_statement
 #print axioms MathlibWalkAudit.check_order
 #print axioms MathlibWalkAudit.check_original
+#print axioms MathlibWalkAudit.check_sharpness
 #check MathlibWalkAudit.check_theorem1_iff
 #print axioms MathlibWalkAudit.check_theorem1_iff
 
