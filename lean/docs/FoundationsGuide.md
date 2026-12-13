@@ -4,7 +4,7 @@ The theorem `AbsoluteMoment.Atomic.theorem11` in [Counterexample.lean](../Counte
 
 | Theorem | Result |
 |---|---|
-| `gaussian_displacement_counterexample` | Theorem 1.1, the normalized mean and variance, the full set of atoms and the characteristic function assertions |
+| `gaussian_displacement_counterexample` | Theorem 1, the normalized mean and variance, the full set of atoms and the characteristic function assertions |
 | `any_finite_moments d` | A law chosen after any prescribed finite moment order $d$, with all positive-integer readings |
 | `sqrt_n_walk` | One infinite iid walk with a non-Gaussian increment law and $\mathbb E|S_n|=\sqrt n$ |
 

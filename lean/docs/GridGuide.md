@@ -13,7 +13,7 @@ The construction starts in the namespace `SectionFive.Scale`. In the code below,
 | $n_\ell,x_{\ell r}$ | `S.n ℓ`, `S.x ℓ i` | $2^\ell N,\ r/n_\ell$ |
 | $d_*,e,q_\ell$ | `S.d`, `S.e`, `S.q ℓ` | The prescribed ceilings in Section 5.1 |
 | $D_{\ell-1}$ | `S.depth ℓ` | Depth inherited from the parent, zero at the root |
-| $D_\ell-D_{\ell-1}$ | `S.jump ℓ` | $2d+(q_\ell-1)e$ |
+| $D_\ell-D_{\ell-1}$ | `S.jump ℓ` | $2d_*+(q_\ell-1)e$ |
 | $H_\ell,D_\ell,M_\ell$ | `S.H ℓ`, `S.D ℓ`, `S.M ℓ` | Outer depth, final depth, and size $5^{D_{\ell-1}+d_*}$ |
 | $W_*,U,W_\ell$ | `Wstar`, `S.U`, `S.W ℓ` | Inverse-square sum, translation, and level weight |
 | $k_\ell,L_\ell,t_{\ell+1}$ | `S.k ℓ`, `S.loss ℓ`, `S.increment (ℓ+1)` | Crossing, log weight ratio, and increase in frequency |
@@ -67,7 +67,7 @@ provided $L_\ell\ge r+C+20$. The uniform lower bound on $L_\ell$ ensures this fo
 
 ## Other representatives and the integer equations
 
-[SiteTails.lean](../SiteTails.lean) sums $m^{-2}$ along a class of period $5^{H_\ell}$. After the distinguished site is removed, `ordinary_weight` gives $1500/5^{2H_\ell}$. For representatives with $|m|\ge M_{\ell+1}/10$, `exceptional_weight` gives $1500/(5^{H_\ell}M_{\ell+1})$.
+[SiteTails.lean](../SiteTails.lean) sums $m^{-2}$ along an outer class of period $5^{H_\ell-1}$. The constants below absorb the factor of five between the period and $5^{H_\ell}$. After the distinguished site is removed, `ordinary_weight` gives $1500/5^{2H_\ell}$. For representatives with $|m|\ge M_{\ell+1}/10$, `exceptional_weight` gives $1500/(5^{H_\ell}M_{\ell+1})$.
 
 [OffAnchorResidual.lean](../OffAnchorResidual.lean) and [OffAnchorDecay.lean](../OffAnchorDecay.lean) combine the displaced exponent with the larger branch. [OffAnchorSymbol.lean](../OffAnchorSymbol.lean) estimates each term. [OffAnchorCost.lean](../OffAnchorCost.lean) sums them with a nonnegative summable majorant. The result `off_cost` gives $CN^{-100}E_{k\ell}$ for each class after removing its distinguished site.
 

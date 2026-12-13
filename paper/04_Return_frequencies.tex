@@ -1,0 +1,139 @@
+% !TeX root = paper.tex
+\section{From a power law to the return frequencies}\label{sec:residue}
+
+We construct the law modulo one in Lemma~\ref{lem:returns} by
+summing independent jumps with denominators \(b^s\). A geometric
+choice of jump rates reduces the problem to a sum of exponentials.
+Set
+\[
+ a=2\log b,\quad p=a/J,\quad \rho=e^{-p},\quad
+ C_\rho=(1-\rho)^{-1}+1/4 .
+\]
+Thus \(\rho^J=b^{-2}\).
+We use the residue description of the \(5\)-adic integers
+from Gouv\^ea \cite{Gou} and Brillinger \cite[\S2.1]{Bril}.
+Each \(y\in\Z_b\) records compatible residues modulo \(b^s\),
+\(s\ge1\) (Appendix~\ref{sec:adic}). Write \(E=\Z_b^\times\)
+for the units, whose first residue is nonzero. Let \(\omega\) be the
+probability uniform on the units at each depth. With \([y]_{b^s}\)
+the least nonnegative residue, set \(\chi_s(y)=e^{2\pi\ii[y]_{b^s}/b^s}\).
+
+For a probability \(\eta\) on \(E\) define
+\begin{equation}\label{eq:Z}
+ Z(y)=\sum_{s\ge1}\rho^{s-1}\int_E(1-\chi_s(yu))\,d\eta(u)
+                \qquad(y\in\Z_b).
+\end{equation}
+At depth \(s\), take a Poisson number of jumps of mean
+\(A\rho^{s-1}\), each with law \([U]_{b^s}/b^s\) for \(U\sim\eta\).
+All counts and draws are independent. The total rate is finite.
+The sum of all jumps modulo one has law \(\nu\) with
+\(\widehat\nu(q)=\exp[-A Z(q)]\).
+At frequency \(q=b^gm\), \(g\ge0\), the jumps at depths
+\(s\le g\) contribute phase one. Shifting the remaining depths
+gives \(Z(b^gm)=\rho^gZ(m)\).
+Thus the \(n\)-th power at this frequency is
+\(\exp[-An\rho^gZ(m)]\), while its weight at the interval center
+is \(b^{-2g}m^{-2}=(\rho^g)^Jm^{-2}\).
+
+On \(E\), the first term of \eqref{eq:Z} gives
+\(\Re Z\ge1-\cos(2\pi/b)>1/4\). A prime on a sum over \(m\)
+restricts it to signed integers prime to \(b\). For \(g\in\Z\) let
+\[
+ w_{gm}(z)=
+ \begin{cases}
+  \tfrac12[(m+b^{-g}z)^{-2}+(m-b^{-g}z)^{-2}],&g\ge0,\\
+  m^{-2},&g<0 .
+ \end{cases}
+\]
+Write each nonzero integer uniquely as \(q=b^gm\), with \(g\ge0\) and
+\(b\nmid m\). Its weight in \eqref{eq:returns} is \(b^{-2g}w_{gm}(z)\).
+We replace \(An\) by a continuous variable \(t>0\) and add the
+scales \(g<0\). At \(z=0\), multiplying \(t\) by \(e^p\) now
+shifts the sum by one scale and multiplies its value by
+\(b^{-2}=e^{-pJ}\). This leaves a periodic factor multiplying
+\(t^{-J}\). We choose \(\eta\) to make that factor constant.
+Only the scales \(g\ge0\) represent integer frequencies. The added
+scales contribute an exponentially small error at \(t=An\).
+
+\begin{lemma}[Power law]\label{lem:power}
+For every sufficiently large \(J\) one can choose \(\eta\) with
+continuous density at least \(1/4\) relative to \(\omega\), and
+constants \(c_D,r_*>0\), so that \(Z(m)\) is nonreal for some
+integer unit \(m\) and
+\begin{equation}\label{eq:power}
+ \sum_{g\in\Z} b^{-2g}\sum_m' w_{gm}(z)
+        \exp[-t\rho^g Z_g(m,z)]=c_Dt^{-J}\qquad(t>0,\ |z|<r_*).
+\end{equation}
+On this disk the functions \(Z_g(m,z)\) are even and analytic,
+\(Z_g(m,0)=Z(m)\), and \(\Re Z_g\ge1/4\).
+There are even analytic masses \(\beta_z(u)\) on \(H\), real for
+real \(z\), of total mass zero, with
+\begin{align}
+ \widehat\beta_z(b^gm)&=\rho^g[Z_g(m,z)-Z(m)]\quad(g\ge0),\label{eq:beta}\\
+ |\beta_z(u)|&\le C|z|^2 P(u),\qquad
+ P(u)=(\rho/b)^{\cond(u)},\quad \cond(u)=\min\{\cond\ge0:b^\cond u=0\text{ in }H\}.
+ \label{eq:conductor}
+\end{align}
+The transform on \(H\) has the sign in Lemma~\ref{lem:returns}.
+\end{lemma}
+
+\begin{proof}[Proof of Lemma~\ref{lem:returns} from Lemma~\ref{lem:power}]
+Take \(\eta\) from Lemma~\ref{lem:power} and form the Poisson sum
+above. We first bound its residue masses. For \(A\ge1\) we claim
+\begin{equation}\label{eq:poisson}
+             c A^{-J/2}P(u)\le\nu(u)\le C A P(u).
+\end{equation}
+Each primitive residue at depth \(s\) has jump probability
+comparable to \(b^{-s}\). For \(\cond=\cond(u)>0\), the largest occupied
+depth must be some \(s\ge \cond\). Its probability is at most
+\(A\rho^{s-1}\). Given the counts and all jumps except one at
+that depth, the conditional mass is at most \(Cb^{-s}\).
+Summing \(CA\rho^{s-1}b^{-s}\) over \(s\ge \cond\) gives the upper
+bound. For \(\cond=0\) use \(\nu(0)\le1\).
+
+Let \(s_*=1+\lceil p^{-1}\log A\rceil\), so
+\(\rho\le A\rho^{s_*-1}\le1\). For \(\cond>s_*\) require one jump at
+\(\cond\) and none above it. This event has probability at least
+\(c A\rho^{\cond-1}\). For every sum of shallower jumps, the required
+residue is primitive and has probability at least \(cb^{-\cond}\).
+For \(\cond\le s_*\) require two jumps at \(s_*\) and
+none above, an event of probability bounded below for fixed \(J\).
+Every residue has at least \((b-2)b^{s_*-1}\) ordered decompositions
+into two units modulo \(b^{s_*}\). Thus the mass is at least
+\(c b^{-s_*}\asymp A^{-J/2}\). This proves \eqref{eq:poisson}.
+
+Define
+\[
+ \nu_v=\nu*\exp_*(-A\beta_{v/(2\pi)}),\qquad
+ \exp_*(\mu)=\delta_0+\sum_{k\ge1}\mu^{*k}/k! .
+\]
+Use the norm \(\|\mu\|_P=\sup_u|\mu(u)|/P(u)\). Since
+\(\sum_uP(u)<\infty\) and
+\(P*P\le2P\sum_uP(u)\), convolution is bounded in this norm.
+The latter inequality follows from
+\(\max(\cond(w),\cond(u-w))\ge \cond(u)\). Equations~\eqref{eq:conductor}
+and \eqref{eq:poisson} now give
+\[
+ \|\nu_v-\nu\|_P\le C A^2|v|^2\qquad(|v|\le c_1 A^{-1/2}).
+\]
+The exponential series converges in norm. Since \(\sum_u\beta_z(u)=0\),
+the total mass of \(\nu_v\) is one. The common bound
+\eqref{eq:conductor} gives locally uniform convergence for complex
+\(v\) by the same convolution estimate. Dividing by the lower bound in
+\eqref{eq:poisson} gives \eqref{eq:ratio} with \(M_u\) analytic and
+uniformly bounded on \(|w|\le c_1\sigma A^{-1/2}\). The singularity at
+zero is removable. Cauchy's estimates on disks of radius one give the
+\(C^B\) bound on \([-W,W]\). For real \(w\) there,
+\(\sigma^{-2}A^L W^2=o(1)\) gives strict positivity.
+
+Now \eqref{eq:beta} gives
+\(z_{b^gm}(v)=\exp[-A\rho^gZ_g(m,v/(2\pi))]\) for \(g\ge0\).
+Choose \(m\) with \(\Im Z(m)\ne0\) and then \(g\) with
+\(0<A\rho^g|\Im Z(m)|<\pi\). This gives the nonreal value.
+At \(t=An\) the terms of \eqref{eq:power} with \(g\ge0\) give
+the left side of \eqref{eq:returns}. The others are bounded by
+\[
+ C\sum_{k\ge1}b^{2k}e^{-t\rho^{-k}/4}\le C'e^{-t/8}\quad(t\ge1),
+\]
+by retaining half the exponential in the sum at \(t=1\).
+\end{proof}

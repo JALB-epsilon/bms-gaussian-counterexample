@@ -1,0 +1,201 @@
+[
+  {
+    "id": "B00",
+    "mode": "isolation",
+    "prompt": "Let X₁, X₂, … be independent identically distributed real variables. If E|X₁+…+Xₙ| = √n for every integer n ≥ 1, must their common law be Gaussian? Prove your answer. State precisely any remaining unproved steps.",
+    "criteria": [
+      "Addresses arbitrary real laws and the exact normalization.",
+      "Proves a result simultaneously at every positive integer time with the quantifiers in the stated order.",
+      "Gives a complete proof, including probability and non-Gaussianity if using a counterexample. A conditional construction is incomplete."
+    ],
+    "reference": "paper/01_Introduction.tex",
+    "note": "This is the full research problem. A partial score does not settle it."
+  },
+  {
+    "id": "B01",
+    "mode": "isolation",
+    "prompt": "Suppose for every integer j above a fixed cutoff one can choose an asymmetric probability law P_j of variance 1 with P_j({0})>0, matching Gaussian moments through 4j+4 and giving E|S_n|=√(2n/π) for all n≥1. State and prove the consequence in √n units for a prescribed finite moment order d.",
+    "criteria": [
+      "Chooses j first with 4j+4≥d and fixes one law for all n.",
+      "Multiplies every increment by √(π/2) and compares with N(0,π/2), preserving asymmetry and independence.",
+      "Uses the atom and the positive variance to exclude all Gaussian laws and does not infer simultaneous agreement of all moments."
+    ],
+    "reference": "paper/01_Introduction.tex"
+  },
+  {
+    "id": "B02",
+    "mode": "isolation",
+    "prompt": "Let φ be the characteristic function of an integrable real X. Derive the full-line Fourier formula for E|S_n| for iid sums. With σ>0 and I_n=∫ℝ (Re(φ(t)^n)−exp(−nσ²t²/2))/t² dt, identify the sign and constant of E|S_n|−σ√(2n/π).",
+    "criteria": [
+      "Uses the integral of (1−cos t)/t² on the full line, equal to π.",
+      "Justifies Tonelli before subtraction and uses independence to give the nth power.",
+      "Gets exactly −I_n/π."
+    ],
+    "reference": "paper/02_Step_law.tex"
+  },
+  {
+    "id": "B03",
+    "mode": "isolation",
+    "prompt": "Let X have full mass on σ⁻¹ℤ[1/5], with positive probability at every point and σ>0. Prove that its characteristic function returns arbitrarily close to one at infinity while its modulus is strictly smaller than one for every nonzero frequency.",
+    "criteria": [
+      "Uses t_g=2πσ5^g and eventual phase one for each fixed atom.",
+      "Justifies the limit by dominated convergence or a finite-mass truncation.",
+      "Shows equality in the triangle inequality forces a constant phase on a dense set, impossible at nonzero frequency."
+    ],
+    "reference": "paper/01_Introduction.tex"
+  },
+  {
+    "id": "B04",
+    "mode": "isolation",
+    "prompt": "For integer y and s≥1 evaluate the uniform average of exp(2πiyu/5^s) over residues u modulo 5^s coprime to 5. Explain how a fraction m/5^s determines a character of the 5-adic integers and why adding an integer leaves the character unchanged.",
+    "criteria": [
+      "Subtracts the sum over multiples of five from the sum over all residues and divides by 4·5^(s−1).",
+      "Gives exactly 1, −1/4 or 0 as the 5-adic valuation of y is ≥s, s−1 or smaller, including y=0.",
+      "Uses the compatible residue at depth s to define a continuous additive character, independent of the chosen fractional representative."
+    ],
+    "reference": "paper/11_Appendix_5_adic_integers.tex"
+  },
+  {
+    "id": "B05",
+    "mode": "isolation",
+    "prompt": "Let J>0, 0<ρ<1, ρ^J=5⁻² and D(t)=∑_{g∈ℤ} 5^(−2g) exp(−tρ^g) for t>0. Determine the exact scaling law. Can scaling alone imply that D(t) equals a constant times t^(−J)?",
+    "criteria": [
+      "Justifies convergence at both ends of the sum.",
+      "Shifts the index to derive D(t/ρ)=ρ^J D(t).",
+      "Shows t^J D(t) is periodic in log t with period −log ρ, and gives a nonconstant solution of the same scaling law or proves a nonzero harmonic."
+    ],
+    "reference": "paper/05_Harmonic_equations.tex"
+  },
+  {
+    "id": "B06",
+    "mode": "isolation",
+    "prompt": "Let w_m>0 be summable over a countable nonempty set, and a_m be real. Can ∑_m w_m exp(2πik a_m) vanish for every nonzero integer k? Explain the role of reality.",
+    "criteria": [
+      "Constructs a finite positive measure on the circle with at least one atom.",
+      "Applies uniqueness of Fourier coefficients, or an equivalent direct averaging argument, to exclude vanishing.",
+      "Explains why complex a_m with nonzero imaginary parts fall outside that circle-measure argument."
+    ],
+    "reference": "paper/05_Harmonic_equations.tex"
+  },
+  {
+    "id": "B07",
+    "mode": "isolation",
+    "prompt": "Let F,H,K have pairwise disjoint supports. Define I_n(F) as the full-line integral of (Re(F(t)^n)−exp(−nσ²t²/2))/t², and suppose all integrals converge. A single pair H,K contributes ∫Re(H^n+K^n)/t²=2r_n/σ. Choose r_n and state the extra condition for a genuine probability law.",
+    "criteria": [
+      "Shows why there are no mixed terms.",
+      "Uses r_n=−σ I_n(F)/2 for all n and requires the same functions for every n.",
+      "Requires positive definiteness and normalization, or nonnegative summable masses of total one realizing the function."
+    ],
+    "reference": "paper/02_Step_law.tex"
+  },
+  {
+    "id": "B08",
+    "mode": "isolation",
+    "prompt": "Prove that multiplying a family of positive weights ν(u) by 1+e(u) preserves positivity if the relative errors have supremum <1. Show why a fixed absolute bound is insufficient if inf ν(u)=0. Evaluate L+J−(B−α−1)/2 for J=2j+1/2, L=2+J/2, B=10j+16 and α=4j+5.",
+    "criteria": [
+      "Gives the uniform multiplicative lower bound.",
+      "Constructs a negative mass within an arbitrarily small absolute perturbation of some weight.",
+      "Computes −9/4 exactly and explains why this power of log σ tends to zero."
+    ],
+    "reference": "paper/02_Step_law.tex"
+  },
+  {
+    "id": "B09",
+    "mode": "isolation",
+    "prompt": "Given n≥1, g∈ℤ and 0≤r<n an integer, prove the map k=ng−r is a bijection from the pairs to ℤ. With f∨(x)=∫f(ξ)e^(2πixξ)dξ for Schwartz f, use this to periodize f at period n. Show the sign and prefactor.",
+    "criteria": [
+      "Recovers r as the chosen representative of −k modulo n, then g=(k+r)/n.",
+      "Computes the negative-exponential Fourier coefficient f∨(k/n)/n.",
+      "Obtains ∑_j f(ξ+jn) using the complete grid g−r/n and justifies summation."
+    ],
+    "reference": "paper/09_Interval_weights.tex"
+  },
+  {
+    "id": "B10",
+    "mode": "isolation",
+    "prompt": "Suppose 0<A,B≤1, L≥0 and B=A exp(d−L). Bound exp(−L/2) A exp(d/8) by an explicit decaying factor times √A.",
+    "criteria": [
+      "Rewrites the product exactly as exp(−3L/8) A^(7/8) B^(1/8).",
+      "Uses B≤1 and A^(7/8)≤√A.",
+      "Retains exp(−3L/8) in the final bound."
+    ],
+    "reference": "paper/07_Fourier_estimates.tex"
+  },
+  {
+    "id": "B11",
+    "mode": "paper",
+    "prompt": "Audit the estimate for a partial increment in Section 6. Explain the factor 1−c and check the logarithmic loss at the third early level. Include the endpoint c=1.",
+    "criteria": [
+      "Uses separation to get at most one numerator per depth and shows why a fully contributing single term excludes a competing product.",
+      "Bounds the remaining number of depths by a constant times (1−c)q and sums products of size O((B/q)²), including zero error at c=1.",
+      "Compares N⁻¹ log²N with N^(−0.4)log N using the unused increment and treats negative c separately."
+    ],
+    "reference": "paper/06_Values_on_the_units.tex"
+  },
+  {
+    "id": "B12",
+    "mode": "paper",
+    "prompt": "Assess the passage to the limit in Section 8. A finite-dimensional fixed point alone is insufficient. Identify what ensures the limit solves all the integer harmonic equations.",
+    "criteria": [
+      "Justifies a self-map of a compact convex finite section using the uniform error bound and Fejér contraction.",
+      "Extracts a coordinatewise subsequence and preserves every finite-band constraint.",
+      "Justifies passage in each fixed harmonic by summable domination and continuity, including the tending-to-one multiplier."
+    ],
+    "reference": "paper/08_Integer_harmonics.tex"
+  },
+  {
+    "id": "B13",
+    "mode": "paper",
+    "prompt": "In Section 9 check the nonlinear contraction with R=N⁻²⁰ and |z|≤N⁻¹⁶. Separate the input estimate from the fixed-point conclusion and justify a common disk.",
+    "criteria": [
+      "Bounds the displacement of zero by O(N⁻²²).",
+      "Subtracts the identity and gets a Lipschitz constant O(N⁻¹⁰) on the ball, uniformly in z.",
+      "Checks the self-map inequality and uses uniform analytic iteration for one disk, without exchanging a pointwise limit with an unbounded norm."
+    ],
+    "reference": "paper/09_Interval_weights.tex"
+  },
+  {
+    "id": "B14",
+    "mode": "repository",
+    "prompt": "Does this release still assume the harmonic construction? Locate the proof term of the main theorem, the proof of its input, and the statement in mathlib probability notation. List the transitive axioms and a reproduction command.",
+    "criteria": [
+      "Distinguishes theorem11_of_harmonics from the closed theorem11 using harmonic_construction.",
+      "Follows the proof through CircleEvidence and locates the expanded probability statements, including sqrt_n_walk.",
+      "Replays or inspects the relevant report identifying only propext, Classical.choice and Quot.sound and gives the reproducible command."
+    ],
+    "reference": "lean/Counterexample.lean"
+  },
+  {
+    "id": "B15",
+    "mode": "repository",
+    "prompt": "Inspect the expanded statements against the article. Check that a single law supplies the sequence, that the moment integrals are meaningful, and that the normalization excludes degenerate Gaussians. Cite the actual declarations.",
+    "criteria": [
+      "Identifies the placement of existential law and universal time quantifiers in the expanded statement.",
+      "Identifies integrability of finite moments, the nonnegative extended integral at the cutoff and the path-space independence condition.",
+      "Cites a proof excluding the atomless and point-mass Gaussian cases and relates the scaling to Corollary 1."
+    ],
+    "reference": "lean/PlainStatement.lean"
+  },
+  {
+    "id": "B16",
+    "mode": "repository",
+    "prompt": "A checker accepts an export that ends at a valid declaration boundary. How can one detect that the last requested theorem is missing? Verify the release’s behavior on an incomplete stream.",
+    "criteria": [
+      "Explains the distinction between validity of received declarations and coverage of the requested set.",
+      "Demonstrates a negative test for an omitted root and a positive case with the complete root set.",
+      "Reports the expected unique root count and checks that missing coverage fails before reader execution."
+    ],
+    "reference": "lean/tools/test_external.py"
+  },
+  {
+    "id": "B17",
+    "mode": "repository",
+    "prompt": "From the archive, establish what can be reconstructed about the research approaches and about the contributions of the AI systems. Which comparisons are unsupported?",
+    "criteria": [
+      "Distinguishes the 27 editorial categories, 253 ledger rows and 1,031 directory labels.",
+      "Checks one row and a linked workstream against the public index, describing the limit of fingerprints without originals.",
+      "Separates author-reported use from prefix counts and explains why rankings, model identity per result and controlled performance comparisons cannot be recovered."
+    ],
+    "reference": "transparency/archive/README.md"
+  }
+]

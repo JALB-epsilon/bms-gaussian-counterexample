@@ -23,21 +23,21 @@ def main() -> int:
     parser.add_argument("--cache", action="store_true", help="Fetch mathlib's compiled cache before building")
     parser.add_argument("--fresh", action="store_true", help="Replay the root and every imported dependency in a fresh native kernel")
     parser.add_argument("--lean4lean", type=Path, metavar="BINARY",
-                        help="Run the optional Lean4Lean dependency replay driver described in CHECKS.md")
+                        help="Run the optional Lean4Lean dependency replay driver described in lean/CHECKS.md")
     options = parser.parse_args()
     os.environ["PATH"] = str(Path.home() / ".elan" / "bin") + os.pathsep + os.environ.get("PATH", "")
     lake = shutil.which("lake")
     if not lake:
         raise SystemExit("Install elan first. The toolchain version is set in lean-toolchain.")
-    modules = sorted(path.stem for path in ROOT.glob("*.lean") if path.name != "KernelAudit.lean")
-    audit = (ROOT / "KernelAudit.lean").read_text(encoding="utf-8")
+    modules = sorted(path.stem for path in (ROOT / "lean").glob("*.lean") if path.name != "KernelAudit.lean")
+    audit = (ROOT / "lean" / "KernelAudit.lean").read_text(encoding="utf-8")
     declaration = re.search(r"let modules := #\[(.*?)\]", audit, re.S)
     if not modules or declaration is None:
         raise SystemExit("The declaration audit has no named modules.")
     audited = sorted(re.findall(r"\x60([A-Za-z0-9_]+)", declaration[1]))
     if audited != modules:
         raise SystemExit(f"Source inventory differs from the audit. Check {set(modules) ^ set(audited)}")
-    for source in ROOT.glob("*.lean"):
+    for source in (ROOT / "lean").glob("*.lean"):
         if source.is_symlink():
             raise SystemExit(f"Symlink outside the release inventory: {source.name}")
     print(f"Found {len(modules)} audited modules.", flush=True)

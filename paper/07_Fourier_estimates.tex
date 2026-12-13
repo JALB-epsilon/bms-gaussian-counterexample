@@ -1,0 +1,182 @@
+% !TeX root = paper.tex
+\section{Estimates for the two Fourier equations}\label{sec:bands}
+
+At \(z=0\) the sum in \eqref{eq:power}, multiplied by \(t^J\),
+is periodic in \(\log t\). We correct its integer Fourier modes
+in Section~\ref{sec:discrete}. For \(z\ne0\) the weights depend
+on the scale \(g\), and we correct the change by a Fourier
+transform on the line in Section~\ref{sec:continuous}.
+In both problems we use each grid only at frequencies where
+it has appreciable weight. We need uniform bounds on the sum
+over grids and on the contribution of the other integers in
+each class.
+
+\subsection{Frequency bands}
+Use a smooth even partition of unity \(\psi_K\) on \(\R\),
+\(K=1,2,4,\ldots\), supported on \(J_1=[-2,2]\) and
+\(J_K=\{K/2\le|\xi|\le2K\}\) for \(K>1\).
+Take \(\psi_1\) nonincreasing on the positive axis, one through 1,
+and \(\psi_K(\xi)=\psi_1(\xi/K)-\psi_1(2\xi/K)\) for \(K>1\).
+For a function \(f\) use \(f^\vee(y)=\int_\R f(\xi)e^{2\pi\ii y\xi}\,d\xi\).
+For sequences on \(\Z\) replace the integral by a sum. Set
+\begin{equation}\label{eq:bands}
+ \|u\|_{\mathcal Y}=\sup_{K,y}|(\psi_K u)^\vee(y)|\quad(\Z),
+ \qquad
+ \|u\|_{\mathcal X}=\sup_{K,y}K^4\av y^2|(\psi_K u)^\vee(y)|
+                   \quad(\R).
+\end{equation}
+The inverse transforms give the displacements of the grid points.
+On the line, the factor \(\av y^2\) makes the samples summable
+over \(g\). The factor \(K^4\) gives decay across grids for the
+coefficient estimate in Section~\ref{sec:coeff}.
+
+In \(\mathcal X\) take continuous complex functions.
+Fourier inversion gives \(\|\psi_Ku\|_\infty\le C K^{-4}\|u\|_{\mathcal X}\).
+Thus a Cauchy sequence converges uniformly. Passing to the limit in
+each band integral proves completeness.
+
+For a smooth function \(f\) on \(\R\), write
+\([f]_K=\max_{0\le i\le4}\sup_{J_K}K^i|f^{(i)}|\).
+In the sequence case we sample \(f\) on \(\Z\). In either setting
+\begin{equation}\label{eq:kernel}
+ |(\psi_K f)^\vee(y)|\le C[f]_K K(1+K|y|)^{-4},
+\end{equation}
+using distance to \(\Z\) for \(|y|\) in the sequence case.
+Use the direct bound and integrate by parts four times, or sum
+by parts using the fourth differences, whose absolute sum is
+\(O(K^{-3}[f]_K)\). The kernel has \(L^1\) norm at most \(C[f]_K\), even with weight
+\(\av y^2\) on the line. Inserting the partition on the input leaves
+only neighboring bands. Convolution therefore bounds the \(K\)-th
+band of \(fu\) by \(C[f]_K\|u\|\) in either space.
+
+We also need a bound for \(n\) samples per unit length. If
+\([f_{gr}]_K\le D\av g^{-2}\), \(g\in\Z\), \(0\le r<n\), then
+\begin{equation}\label{eq:grid}
+ \sup_y\av y^2
+ \left|\left(\frac{\psi_K(\xi)}n\sum_{g,r}
+   e^{-2\pi\ii(g-r/n)\xi}f_{gr}(\xi)\right)^\vee(y)\right|
+          \le CD(1+K/n).
+\end{equation}
+On \(\Z\) use only \(g=0\) and omit \(\av y^2\).
+Indeed \(g-r/n\) ranges once over \(n^{-1}\Z\).
+After absorbing \(\av y^2\) by \(C\av g^2(1+K|y-g+r/n|)^2\),
+sum \eqref{eq:kernel} over this lattice. The nearest point contributes \(O(K/n)\).
+An integral bounds the rest. The same argument works on the circle.
+For a sum of symbols at one point, we may add their bounds.
+
+\subsection{The dominant levels}
+For \(t\ge0\), \(\xi\in\R\) and \(\tau=\pm1\), put
+\[
+ \mathcal B(\xi)=\sum_{\ell,\tau}W_\ell e^{2\pi\tau v_\ell\xi},
+ \qquad P_{\ell\tau}(\xi)=\frac{W_\ell e^{2\pi\tau v_\ell\xi}}{\mathcal B(\xi)},
+ \qquad A_\ell(t)=P_{\ell,+}(t).
+\]
+All these sums converge locally uniformly with all derivatives.
+By \eqref{eq:scales},
+\begin{equation}\label{eq:adjacent}
+ \frac{A_{\ell+1}(t)}{A_\ell(t)}=e^{L_\ell(t/k_\ell-1)} .
+\end{equation}
+Thus \(A_\ell(t)\) is maximal among the levels for
+\(k_{\ell-1}\le t\le k_\ell\), with \(k_{-1}=0\). Choose even smooth cutoffs \(0\le\theta_\ell\le1\)
+equal to one for \(3k_{\ell-1}/4\le|\xi|\le3k_\ell/2\), supported
+in \(k_{\ell-1}/2\le|\xi|\le2k_\ell=n_\ell/32\), by rescaling
+fixed cutoffs. Then \([\theta_\ell]_K\ll1\), and wherever
+\(1-\theta_\ell\) or its derivatives are nonzero,
+\(A_\ell(|\xi|)\le N^{-1900}\).
+
+Set \(X_\ell=K/n_\ell\) and \(A_\ell^*=\sup_{\xi\in J_K}A_\ell(|\xi|)\).
+For each fixed \(C_1\ge0\) and all sufficiently large \(N\),
+\begin{align}
+ \sup_K\sum_\ell e^{C_1 X_\ell}\sqrt{A_\ell^*}
+     &\ll_{C_1}1,\label{eq:envsum}\\
+ K^i|P_{\ell\tau}^{(i)}(\xi)|
+     &\ll N^5(1+X_\ell)^4 A_\ell(|\xi|)
+     \qquad(\xi\in J_K,\ 0\le i\le4). \label{eq:envder}
+\end{align}
+For \(X_\ell\ge1/8\), \eqref{eq:adjacent} gives
+\(\sqrt{A_\ell^*}\le e^{-L_\ell(32X_\ell-1)/2}\le e^{-12L_\ell X_\ell}\).
+For \(X_\ell\le1/256\), the successive ratios in \eqref{eq:adjacent}
+are at most \(N^{-3950}\). These two geometric tails leave only a
+bounded number of levels. The estimate absorbs any fixed power of
+\(1+X_\ell\) by increasing \(C_1\).
+
+To differentiate at \(\xi\), fix \(\varepsilon=\operatorname{sgn}\xi\)
+(either sign at zero). Cancel \(e^{2\pi\varepsilon v_\infty\xi}\)
+from the quotient. For \(\tau=\varepsilon\) the scaled logarithmic
+slope has magnitude
+\(2\pi K(v_\infty-v_\ell)=K\sum_{i\ge\ell}L_i/k_i\ll N^{1.1}X_\ell\).
+For the other sign, \(e^{-4\pi v_\ell|\xi|}\) absorbs powers of
+\(Kv_\ell\) for \(K\ge2\). For \(K=1\) use \(v_\ell\le N^{.04}\).
+By \eqref{eq:envsum} the \(i\)-th scaled derivative of the denominator
+divided by the denominator is \(O(N^{1.1i})\).
+The quotient rule proves \eqref{eq:envder}.
+
+\subsection{Weights within a class}
+From now on take \(R=N^{-20}\) and
+\begin{equation}\label{eq:small}
+ |\delta_{0r}|\le C R,\qquad |\delta_{\ell r}|\le C R/n_\ell
+          \quad(\ell\ge1).
+\end{equation}
+Write \(\mathcal R_{\ell r}^\tau\) for the integers with last
+class \(\mathcal C_{\ell r}^\tau\). For \(m\in\mathcal R_{\ell r}^\tau\) put
+\[
+ T_m(\xi)=\frac{n_\ell e^{-2\pi\ii(U+x_{\ell r})\xi}}{\mathcal B(\xi)}
+                      \frac{e^{s_\xi h(m)}}{m^2},\qquad
+ R_\ell(K)=e^{C_2 X_\ell}(A_\ell^*)^{1/2},
+\]
+with \(C_2\) a sufficiently large fixed constant.
+At the site \(\tau m_{\ell r}\), \eqref{eq:sites} gives
+\begin{equation}\label{eq:site-symbol}
+ T_{\tau m_{\ell r}}=e^{\tau\ii a v_\ell}P_{\ell\tau}
+     (1+e_{\ell r})e^{s_\xi\delta^\tau_{\ell r}},
+ \qquad |e_{\ell r}|\le C N^{-300},
+\end{equation}
+where \(\delta^+=\delta,\ \delta^-=\overline{\delta}\).
+Since \((1+K)|\delta_{\ell r}|\ll NR(1+X_\ell)\),
+the product rule and \eqref{eq:envder} give the first of the
+following estimates. The second bounds the remaining integers
+whose last class is \(\mathcal C_{\ell r}^\tau\).
+\begin{align}
+ [T_{\tau m_{\ell r}}]_K&\ll N^5 R_\ell(K),\qquad
+ [T_{\tau m_{\ell r}}-e^{\tau\ii a v_\ell}P_{\ell\tau}]_K
+            \ll N^{-14}R_\ell(K), \label{eq:site-bounds}\\
+ \sum_{\substack{m\in\mathcal R_{\ell r}^\tau\\m\ne\tau m_{\ell r}}}[T_m]_K
+       &\ll N^{24}b^{-d_*}R_\ell(K) . \label{eq:other-bounds}
+\end{align}
+To prove \eqref{eq:other-bounds}, put \(\xi_m=\Re h(m)-U-x_{\ell r}\) and
+\(\zeta_m=-\varepsilon\Im h(m)-v_\ell\) with the sign fixed as above.
+Then
+\[
+ T_m=\frac{M_\ell^2 b^{-2x_{\ell r}}}{m^2}
+        e^{\varepsilon\ii a v_\ell}P_{\ell\varepsilon}
+         e^{s_\xi(\xi_m-\varepsilon\ii\zeta_m)} .
+\]
+By \eqref{eq:other}, \(\xi_m\ge-C\) and \(K|\xi_m|\ll X_\ell\)
+with an extra factor \(N^2\) allowed for \(\ell\le2\).
+For \(\zeta_m\le0\), \(e^{2\pi|\xi|\zeta_m}\) absorbs powers of
+\(K|\zeta_m|\) for \(K\ge2\). At \(K=1\) use
+\(|\zeta_m|\ll N^{.04}\). Positive \(\zeta_m\) cost at most
+\(C(1+X_\ell)^4e^{CX_\ell}\) including derivatives, apart from
+the exceptional increment in \eqref{eq:other}.
+
+Write \(w_m=M_\ell^2 b^{-2x_{\ell r}}/m^2\). By
+Section~\ref{sec:other}, the ordinary and exceptional representatives
+other than the site satisfy
+\[
+ \sum_{\rm ord} w_m\ll b^{-2d_*},\qquad
+ \sum_{\rm exc} w_m\ll\frac{M_\ell^2}{b^{H_\ell}M_{\ell+1}}
+                  =2^{-1/2}b^{-d_*}e^{-L_\ell/2}.
+\]
+For the ordinary sum, \eqref{eq:envder} retains \(A_\ell(t)\),
+where \(t=|\xi|\). For the exceptional sum, use \eqref{eq:adjacent}
+and \(0\le A_i(t)\le1\) to obtain
+\[
+ e^{-L_\ell/2} A_\ell(t)e^{2\pi t t_{\ell+1}/8}
+   =e^{-3L_\ell/8}A_\ell(t)^{7/8}A_{\ell+1}(t)^{1/8}
+   \le A_\ell(t)^{1/2}.
+\]
+The extra derivative factor satisfies
+\((1+Kt_{\ell+1})^4\ll N^5(1+X_\ell)^4\).
+Within each sum the bound after division by \(w_m\) is uniform in
+\(m\). Taking its band supremum first and then summing the weights
+gives \eqref{eq:other-bounds}.

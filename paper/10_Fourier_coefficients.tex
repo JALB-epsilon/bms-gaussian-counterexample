@@ -1,0 +1,63 @@
+% !TeX root = paper.tex
+\section{Fourier coefficients of the correction}\label{sec:coeff}
+
+The corrected rates satisfy the power law. To use them in
+Lemma~\ref{lem:returns}, we must still check that the change of rates
+preserves positive masses on \(H\). Those masses can be arbitrarily small.
+We therefore bound the Fourier coefficients of the rate change
+by a multiple of \(|z|^2P(u)\), with the same \(P(u)\) as in
+the lower bound \eqref{eq:poisson}.
+It remains to prove \eqref{eq:beta} and \eqref{eq:conductor}.
+On \(\Z_b\) consider the function
+\[
+ B_z(0)=0,\qquad B_z(b^g m)=\rho^g Z(m)(e^{p d_g(m,z)}-1)
+              \quad(g\ge0,\ m\in E).
+\]
+We use the character expansion in Appendix~\ref{sec:adic}.
+By \eqref{eq:adic-class}, the indicator of a class modulo \(b^S\)
+has coefficients of modulus \(b^{-S}\) at conductors at most \(S\)
+and zero elsewhere. Their absolute sum is one.
+In \eqref{eq:Z} only depth \(\cond\)
+contributes at conductor \(\cond\ge1\), since \(\eta\) charges units.
+Each residue there has mass \(O_{N,J}(b^{-\cond})\), so the coefficient
+is \(O_{N,J}((\rho/b)^\cond)\). Both expansions converge absolutely.
+
+For \(\mathcal U=\mathcal U_{\ell r_0}^{\tau}\) from \eqref{eq:L},
+the coefficient of \(\one_{\mathcal U} Z\) at conductor \(\cond\)
+is bounded by
+\[
+ C_{N,J}
+ \begin{cases}
+ b^{-S_\ell},&\cond\le S_\ell,\\
+ (\rho/b)^\cond,&\cond>S_\ell.
+ \end{cases}
+\]
+The first bound follows by integration. In the second case,
+convolution with the indicator's coefficients preserves conductor.
+Rescaling a class by \(b^g\) gives the factor \(b^{-g}\) and
+replaces \(\cond\) by \((\cond-g)_+\) by \eqref{eq:adic-lift}.
+
+Each term in \(B_z\) on a rescaled class is therefore the rescaling
+of \(\one_{\mathcal U} Z\) times a constant bounded by
+\(C_{N,J}\rho^g|z|^2 h_\ell^*\av g^{-2}\) by \eqref{eq:Lbound}.
+For \(\cond\le g+S_\ell\) use
+\(\rho^g b^{-g-S_\ell}\le(\rho/b)^\cond\rho^{-S_\ell}\).
+For \(\cond>g+S_\ell\) use
+\(\rho^g b^{-g}(\rho/b)^{\cond-g}=(\rho/b)^\cond\).
+The estimates sum over all sites, both signs and all \(g\ge0\) since
+\[
+ \sum_\ell n_\ell h_\ell^*\rho^{-S_\ell}<\infty,
+ \qquad \sum_{g\ge0}\av g^{-2}<\infty .
+\]
+Indeed \(\rho^{-S_\ell}\ll_{N,J}n_\ell^{.01}\) for \(\ell\ge3\).
+
+The resulting coefficients \(\beta_z(u)\) satisfy \eqref{eq:conductor}.
+They are even in \(z\) and analytic by local uniform convergence.
+Since \(\sum_u P(u)<\infty\), the sum over classes, scales and
+characters converges absolutely. Summing the expansion of each class
+first recovers \(B_z\) pointwise.
+Its values at integers give \eqref{eq:beta}. At zero all classes
+vanish, so \(\sum_u\beta_z(u)=0\).
+For real \(z\), \(B_z(-q)=\overline{B_z(q)}\), so the coefficients
+are real. This proves Lemma~\ref{lem:power} and completes the
+construction.\hfill\(\square\)

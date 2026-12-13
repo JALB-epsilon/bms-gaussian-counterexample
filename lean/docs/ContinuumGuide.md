@@ -71,7 +71,7 @@ The sample for a signed node $(\ell,r,\tau)$ is
 $$
  e^{-i\tau a v_\ell}(\theta_\ell u)^\vee(g-r/n_\ell).
 $$
-The grid supplies disjoint residue classes and an involution that reverses the sign. The sample is constant on its class and zero outside the union of the classes. The class weight $H_\ell$ in `SampleBounds` accounts for decay at higher levels. The sum of these weights divided by the corresponding powers of $\rho$ is the summability condition in Section 10.
+The grid supplies disjoint residue classes and an involution that reverses the sign. The sample is constant on its class and zero outside the union of the classes. The argument `H ℓ` of `SampleBounds` is the weight $h_\ell^*$ in (9.3). It equals one for $\ell=0$ and $n_\ell^{-4}$ thereafter. The sum of these weights divided by the corresponding powers of $\rho$ is the summability condition in Section 10.
 
 ## Input to the final theorem
 

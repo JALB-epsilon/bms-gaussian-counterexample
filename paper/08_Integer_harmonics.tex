@@ -1,0 +1,105 @@
+% !TeX root = paper.tex
+\section{Cancellation of the integer harmonics}\label{sec:discrete}
+
+Write \(\mathcal F(u)_k=e^{-2\pi\ii kU}F_k/\mathcal B(k)\)
+for the normalized sums produced by the displacements below.
+We seek \(\mathcal F(u)=(R/4)\one_{\{k=0\}}\), so that
+\(\lambda=R\mathcal B(0)/4>0\).
+Changing its prescribed value of \(h\) by \(\delta\) multiplies its contribution by
+\(e^{s_k\delta}\). To make the linear term reproduce \(u_k\),
+we divide by \(s_k\), cancel the phase in \eqref{eq:site-symbol}
+and take the inverse Fourier sum on each grid.
+For \(\|u\|_{\mathcal Y}\le R\) with
+\(u_{-k}=\overline{u_k}\), set
+\begin{equation}\label{eq:delta}
+ \delta_{\ell r}=e^{-\ii a v_\ell}
+       \sum_{k\in\Z}\frac{\theta_\ell(k)u_k}{s_k}
+                         e^{-2\pi\ii k x_{\ell r}} .
+\end{equation}
+Conjugate symmetry and \(s_{-k}=\overline{s_k}\) make the sum real.
+Both signs use this sum with prefactor \(e^{-\tau\ii a v_\ell}\).
+The multiplier \(\theta_\ell/s\) has norm \(O(1/K)\) per band by
+\eqref{eq:kernel}. At level zero sum \(1/K\) over all dyadic \(K\).
+At later levels only \(K\asymp n_\ell\) occur.
+This gives \eqref{eq:small} and permits the construction of
+Section~\ref{sec:prescribe}.
+
+
+Pairing \(m,-m\) gives the required conjugate symmetry. We claim
+\begin{equation}\label{eq:discrete-error}
+ \|\mathcal F(u)-u\|_{\mathcal Y}\ll N^{-100}+N^{10}R^2 .
+\end{equation}
+Each last class contributes
+\(n_\ell^{-1} e^{2\pi\ii k x_{\ell r}}\sum_m T_m(k)\).
+We sum within each band before taking the supremum.
+By \eqref{eq:grid}, \eqref{eq:envsum} and \eqref{eq:other-bounds},
+the representatives other than the sites in these classes
+contribute \(O(N^{24}b^{-d_*})\) in norm.
+
+For the sites, first replace \((1+e_{\ell r})e^{s_k\delta^\tau_{\ell r}}\)
+in \eqref{eq:site-symbol} by \(1+s_k\delta^\tau_{\ell r}\).
+For \(|k|<3n_\ell/4\) the constant term averages to zero unless
+\(k=0\). The linear term, including the prefactor in
+\eqref{eq:site-symbol}, averages to
+\[
+                      P_{\ell\tau}(k)\theta_\ell(k)u_k .
+\]
+The phase in \eqref{eq:delta} cancels \(e^{\tau\ii a v_\ell}\).
+The grid average selects indices \(j\equiv k\pmod{n_\ell}\).
+Since \(|j|\le n_\ell/32\) and \(|k|<3n_\ell/4\), we have
+\(|j-k|<n_\ell\). Thus \(j=k\), and the linear term vanishes
+for \(n_\ell/32<|k|<3n_\ell/4\).
+The resulting multiplier satisfies
+\begin{equation}\label{eq:diagonal}
+ \sup_K\left[1-\sum_{\ell,\tau}P_{\ell\tau}\theta_\ell\right]_K
+       \ll N^{-100}.
+\end{equation}
+Use \(\sum P_{\ell\tau}=1\) and \eqref{eq:envder} on the support
+of \(1-\theta_\ell\). There \(A_\ell\le N^{-1900}\).
+Use half the power for smallness and sum the other half by
+\eqref{eq:envsum}.
+
+The remaining grid averages of constants and linear terms equal
+the full averages times a smooth cutoff zero through
+\(|k|=n_\ell/2\) and one from \(3n_\ell/4\) on. The averages
+vanish throughout the transition. On this support the same small
+weight bound holds. Since
+\([1+s\delta^\tau_{\ell r}]_K\ll1+X_\ell\), \eqref{eq:grid}
+gives \(O(N^{-100})\) after summation.
+For the Taylor and rounding errors, \eqref{eq:small} gives
+\[
+ \left[(1+e_{\ell r})e^{s\delta^\tau_{\ell r}}
+                 -1-s\delta^\tau_{\ell r}\right]_K
+       \ll (N^{-300}+N^2R^2)(1+X_\ell)^6 e^{CX_\ell}.
+\]
+Multiply by \eqref{eq:envder} and use \eqref{eq:grid}
+and \eqref{eq:envsum}. The cost is \(O(N^5(N^{-300}+N^2R^2))\).
+
+Outside all classes, \(|h(m)|\ll1\). For \(k\ne0\) the normalized
+contribution is \(O(e^{-2\pi|k|(v_0-C)})\), whose absolute sum
+is \(O(N^{-100})\). At zero the unnormalized contribution is
+\(W_*+O(M_0^{-1})\), since all units with \(|m|<M_0/10\) are
+unchanged. The constant terms from the sites give
+\[
+              2\sum_\ell W_\ell\cos(a v_\ell)
+                     =-2W_0+O(W_1)=-W_*+O(W_1).
+\]
+This proves \eqref{eq:discrete-error} since \(\mathcal B(0)\asymp1\).
+
+Consequently \(T(u)=u-\mathcal F(u)+(R/4)\one_{\{k=0\}}\)
+maps the ball into itself for large \(N\).
+The ball is compact for coordinatewise convergence.
+Each coordinate is bounded by \(3R\), and each band condition is
+closed and uses finitely many coordinates. The map is continuous
+in this topology. Each \(h(m)\) uses finitely many coordinates,
+and \(C_{N,J,k}m^{-2}\) dominates the terms of \(F_k\).
+
+For an integer \(H'\ge1\), let \(P_{H'}\) multiply coordinate \(k\)
+by \((1-|k|/H')_+\). Convolution by the Fej\'er kernel contracts each
+band \cite[Ch.~2, \S5.2]{SS}. Brouwer's theorem gives a fixed point of \(P_{H'} T\) on the
+finite-dimensional section supported in \(|k|<H'\).
+Pass to a coordinatewise convergent subsequence as \(H'\to\infty\).
+Each multiplier tends to one, so the limit is a fixed point of \(T\).
+The resulting measure \(\eta\) satisfies all of \eqref{eq:target}.
+Equation~\eqref{eq:mellin} gives \eqref{eq:power} at \(z=0\).
+We keep this measure fixed.

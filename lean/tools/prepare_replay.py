@@ -9,7 +9,7 @@ from pathlib import Path
 import sys
 
 if len(sys.argv) != 2:
-    raise SystemExit("Usage: python3 tools/prepare_replay.py PATH_TO_LEAN4LEAN")
+    raise SystemExit("Usage: python3 lean/tools/prepare_replay.py PATH_TO_LEAN4LEAN")
 d = Path(sys.argv[1]).expanduser().resolve()
 expected = "58ca991635c0b92516d86f683c910d497efca23d3798a7d2b147e93755d2e9c6"
 batteries = "ed250d06b33e67aa5dc5f2cc349a5a35e8b6b390"

@@ -1,40 +1,40 @@
-# A non-Gaussian walk with Gaussian mean absolute displacement
+# Gaussian mean absolute displacement from atomic steps
 
-[Paper](paper/paper.pdf) · [LaTeX source](paper/paper.tex) · [Main theorem](Counterexample.lean) · [Probability statements](PlainStatement.lean) · [Proof map](docs/ProofMap.md) · [Verification results](verification/RESULTS.md)
+**Jose Antonio Lara Benitez**
 
-An asymmetric random walk can have the Gaussian mean absolute displacement at **every positive integer time**. For independent copies of one purely atomic random variable $X$,
+Lawrence Berkeley National Laboratory · Department of Statistics, University of California, Berkeley · International Computer Science Institute
+
+**[Read the paper (PDF)](paper/paper.pdf)** · [Introduction](paper/01_Introduction.tex) · [Proof of Theorem 1](paper/02_Step_law.tex) · [References](paper/14_References.tex)
+
+A walk with non-Gaussian steps can have the same mean absolute displacement as a standard Gaussian walk at every positive integer time. For one asymmetric, purely atomic step law,
 
 $$
-\mathbb E |X_1+\cdots+X_n|=\sqrt{2n/\pi} \qquad (n=1,2,\ldots).
+\mathbb E|X_1+\cdots+X_n|=\sqrt{2n/\pi}\qquad(n\ge1).
 $$
 
-The construction answers the question of [Braverman, Mallows and Shepp](https://doi.org/10.1137/1140027) about dropping symmetry. For every sufficiently large integer $j$, the law agrees with the standard Gaussian through moment $4j+4$ and has infinite absolute moment of order $4j+5$. The choice of $j$ can depend on the number of moments requested. For that choice **one law works for all times**.
+The step has variance one and positive mass at zero. Multiplying the steps by $\sqrt{\pi/2}$ gives the original sequence $\sqrt n$. Corollary 1 proves this directly. For each finite moment order we can choose the law to match the standard Gaussian through that order.
 
-## The Lean theorem
+## Contents
 
-[`AbsoluteMoment.Atomic.theorem11`](Counterexample.lean) proves [Theorem 1.1](Theorem11.lean) without any analytic assumptions. Its type has no arguments. The proof constructs the harmonic data in [CircleEvidence.lean](CircleEvidence.lean) and applies the three Fourier estimates in [Reductions.lean](Reductions.lean).
-
-Start with [PlainStatement.lean](PlainStatement.lean) for the precise mathematical conclusions. All three theorem types use Lean core and mathlib alone.
-
-| Theorem in `AbsoluteMoment.Atomic` | Conclusion |
+| Folder | Where to start |
 |---|---|
-| `gaussian_displacement_counterexample` | Theorem 1.1 in finite product notation. It includes the atoms, asymmetry about every center, moments, divergence, reality near zero and high-frequency returns. |
-| `any_finite_moments d` | One law for any prescribed finite moment order $d$ and every time $n\ge1$. |
-| `sqrt_n_walk` | One infinite iid process in the original normalization $\mathbb E|S_n|=\sqrt n$. The step law has an atom at zero and differs from every Gaussian, including every point mass. |
+| **[paper](paper/)** | [PDF](paper/paper.pdf), [numbered LaTeX sources](paper/README.md) and [notes on the construction and its sources](paper/Reading_notes.md). |
+| **[lean](lean/)** | [Statement in probability notation](lean/PlainStatement.lean), [proof](lean/Counterexample.lean), [section map](lean/docs/ProofMap.md) and [replay results](lean/verification/RESULTS.md). |
+| **[transparency](transparency/)** | [Mathematical development](transparency/Development.md), [27 approaches](transparency/Approaches.md), [research inventory](transparency/archive/README.md) and [reproducibility tests](transparency/README.md). |
 
-The additional statements in [WalkCorollaries.lean](WalkCorollaries.lean) give the exact cutoff for finite absolute moments and allow arbitrary finite selections of distinct iid coordinates. [MathlibWalkStatement.lean](MathlibWalkStatement.lean) declares the three targets using only mathlib imports. [CompareWalk.lean](CompareWalk.lean) applies the proof terms to those targets directly.
+## Verification
 
-For an introduction to the proof, see [the probability interpretation](docs/FoundationsGuide.md), [the construction](docs/Construction.md) and [the correspondence with the paper](docs/ProofMap.md). The law gives full mass to a countable dense subgroup of the line. The absolutely continuous case remains a separate question.
+The [Lean conclusion](lean/Counterexample.lean) has no analytic hypotheses. The [harmonic construction](lean/CircleEvidence.lean) proves the premise of the earlier conditional reduction. The stable Lean identifiers `theorem11` and `sqrt_n_walk` correspond to Theorem 1 and Corollary 1.
 
-## Reproduce the checks
-
-Install [elan](https://github.com/leanprover/elan), Git and Python 3. In the checkout run
+From the repository root, with [elan](https://github.com/leanprover/elan), Git and Python 3 installed, run
 
 ```sh
 python3 verify.py --cache --fresh
-lake env lean docs/ReadTheorem.lean
+lake env lean lean/docs/ReadTheorem.lean
+python3 transparency/run.py
+python3 transparency/formal/check.py
 ```
 
-The first command builds the pinned sources, checks the public types and transitive axioms, and replays the imported environment in a fresh Lean kernel. Omit `--cache` when the dependencies are already available. The second command prints the [statements and axiom reports](verification/statements.txt).
+The first command builds the pinned Lean sources and checks them in a fresh kernel. The second prints the [theorems and transitive axioms](lean/verification/statements.txt). The last two check the research records and supplementary mathematical statements. The [verification guide](lean/CHECKS.md) describes the scope of the checks, including Lean4Lean, Nanoda, con-ron and con-leche.
 
-[CHECKS.md](CHECKS.md) gives the pinned versions and instructions for Lean4Lean, Nanoda, con-ron and con-leche. [THIRD_PARTY.md](THIRD_PARTY.md) records the source and license of the finite-dimensional fixed-point argument.
+The [original question](https://doi.org/10.1137/1140027) concerns arbitrary laws. The example is purely atomic.

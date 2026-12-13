@@ -6,16 +6,16 @@ The declaration [`AbsoluteMoment.Atomic.theorem11`](Counterexample.lean) proves 
 
 ## Native build
 
-The toolchain is [Lean 4.29.0-rc3](https://github.com/leanprover/lean4/releases/tag/v4.29.0-rc3) at `5d86aa4032284a5242470e95fbe25f1ff506763d`. [lake-manifest.json](lake-manifest.json) pins mathlib at [e8ea1af](https://github.com/leanprover-community/mathlib4/commit/e8ea1afc32790ce1d4e1a4e45cc412ba9388716b) and fixes the transitive dependencies. Run these commands from a checkout with [elan](https://github.com/leanprover/elan), Git and Python 3 installed.
+The toolchain is [Lean 4.29.0-rc3](https://github.com/leanprover/lean4/releases/tag/v4.29.0-rc3) at `5d86aa4032284a5242470e95fbe25f1ff506763d`. [lake-manifest.json](../lake-manifest.json) pins mathlib at [e8ea1af](https://github.com/leanprover-community/mathlib4/commit/e8ea1afc32790ce1d4e1a4e45cc412ba9388716b) and fixes the transitive dependencies. Run these commands from a checkout with [elan](https://github.com/leanprover/elan), Git and Python 3 installed.
 
 ```sh
 python3 verify.py --cache --fresh
-lake env lean docs/ReadTheorem.lean
+lake env lean lean/docs/ReadTheorem.lean
 ```
 
 On an existing checkout with the cache in place, omit `--cache`. A first run requires internet access and several gigabytes of disk space for the Lean dependencies and build artifacts. The repository omits compiled Lean artifacts and dependency caches. The initial reproduction test used a locally populated dependency cache with these pins.
 
-1. [verify.py](verify.py) checks that every top-level source module is in the inventory of [KernelAudit.lean](KernelAudit.lean). The audit file is the importing entry point. [ReadTheorem.lean](docs/ReadTheorem.lean) contains only queries.
+1. [verify.py](../verify.py) checks that every source module in `lean/` is in the inventory of [KernelAudit.lean](KernelAudit.lean). The audit file is the importing entry point. [ReadTheorem.lean](docs/ReadTheorem.lean) contains only queries.
 2. `lake build KernelAudit` elaborates the sources. The audit scans all recorded constants from the listed modules, including private declarations. It rejects direct project axioms and checks transitive axioms against `propext`, `Classical.choice` and `Quot.sound`. An admitted proof would introduce `sorryAx` and fail. The audit also traverses every constant in the types of the five principal probability results. Each must come from `Init` or `Mathlib`. A [separate module](MathlibWalkStatement.lean) elaborates the three headline targets with only mathlib imports. [CompareWalk.lean](CompareWalk.lean) checks the public proof terms against them by direct conversion.
 3. `lake env leanchecker -v --fresh KernelAudit` replays the environment, including the imported dependencies, in a fresh native kernel. Without `--fresh` the script instead checks small batches of modules against their imports.
 4. The [inspection script](docs/ReadTheorem.lean) prints the statement, the inputs and the axiom reports together. Compare your output with the [recorded transcript](verification/statements.txt). In particular, `#print theorem11` shows the unconditional proof and `#print harmonic_construction` shows how its analytic input is obtained.
@@ -28,12 +28,12 @@ The [Lean4Lean checker](https://github.com/digama0/lean4lean/tree/9e068dc21e6beb
 work=$(mktemp -d)
 git clone https://github.com/digama0/lean4lean.git "$work/lean4lean"
 git -C "$work/lean4lean" checkout --detach 9e068dc21e6bebb8642e00c91305d03794355c46
-python3 tools/prepare_replay.py "$work/lean4lean"
+python3 lean/tools/prepare_replay.py "$work/lean4lean"
 (cd "$work/lean4lean" && lake build project_replay)
 python3 verify.py --fresh --lean4lean "$work/lean4lean/.lake/build/bin/project_replay"
 ```
 
-The driver reports compiler-generated `._unsafe_rec` runtime helpers separately. It fails on any other unsafe or partial project declaration. The generated driver is a program for running the checker and is never imported by the proof.
+The native and Lean4Lean replayers both skip partial or unsafe runtime declarations. The native axiom inventory counts all of them. The driver reports compiler-generated `._unsafe_rec` runtime helpers separately. It fails on any other unsafe or partial project declaration. The generated driver is a program for running the checker and is never imported by the proof.
 
 ## Public-theorem export
 
@@ -46,13 +46,23 @@ work=$(mktemp -d)
 git clone https://github.com/leanprover/lean4export.git "$work/export"
 git -C "$work/export" checkout --detach cb4cd708e90f35252735c662bc97b55980d780a4
 (cd "$work/export" && lake build lean4export)
-python3 tools/external.py --exporter "$work/export/.lake/build/bin/lean4export" \
+python3 lean/tools/external.py --exporter "$work/export/.lake/build/bin/lean4export" \
   --bin-dir "$bin_dir" --out "$work/checked"
 ```
 
 Use a distribution containing `nanoda_bin`, `con-ron` and `con-leche`. One may also pass the absolute path of an unpacked distribution's `bin` directory. The script writes theorem names, NDJSON, a Nanoda configuration and separate logs to the new output directory. The NDJSON is large. Do not add it to Git.
 
 Nanoda runs with a three-axiom allowlist. The two comparator implementations run with `--verified`. Counts differ because the tools handle inductive blocks, prelude records and declarations differently. The comparator programs share a design. Outputs from different readers do not constitute separate mathematical reviews. See [Lean's external kernel documentation](https://lean-lang.org/doc/reference/latest/External-Kernels/).
+
+## Public theorem coverage
+
+Before export, the driver requires the unconditional theorem, its harmonic input, both reductions, the five probability results and the three mathlib comparisons. After export it checks the Lean commit and format, decodes the name table and requires exactly one theorem record with type and proof indices for every requested name. The readers check the terms in those records. A successful coverage scan writes `coverage.json` in the output directory with both root counts, the export metadata and the SHA-256 digest of the NDJSON file.
+
+Run `python3 lean/tools/test_external.py` from the project root for the Python coverage tests. They use synthetic records and require no Lean installation. The full reader checks use the command above.
+
+## Supplementary checks
+
+Run `python3 transparency/formal/check.py` after the native build to check a separate path-space statement and the power law with a common radius. The [supplementary guide](../transparency/formal/README.md) specifies the declarations and the boundary of each test. The [benchmark](../transparency/README.md) also contains deterministic exercises that run without Lean.
 
 ## Recorded result
 

@@ -1,0 +1,152 @@
+% !TeX root = paper.tex
+\section{The harmonic equations}\label{sec:harmonics}
+
+We prove Lemma~\ref{lem:power} first at the interval centers,
+where \(z=0\). For \(y\in E\) use the principal logarithm and set
+\[
+ h(y)=p^{-1}\log(Z(y)/C_\rho),\qquad
+ s_\xi=-a+2\pi\ii\xi,\qquad F_k=\sum_m' m^{-2}e^{s_k h(m)}
+                     \quad(k\in\Z).
+\]
+Let \(D(t)\) denote the left side of \eqref{eq:power} at \(z=0\).
+It converges absolutely and locally uniformly for \(t>0\).
+Shifting \(g\) by one and using \(\rho^J=b^{-2}\) shows that
+\(e^{Jr}D(e^r)\) has period \(p\).
+Its \(k\)-th Fourier coefficient is
+\begin{equation}\label{eq:mellin}
+ \frac{\Gamma(J-2\pi\ii k/p)}{p}
+          C_\rho^{-J+2\pi\ii k/p} F_k .
+\end{equation}
+Indeed the substitution \(r\mapsto r-pg\) in the term at level \(g\)
+unfolds one period into the line. The integral is absolutely
+convergent by the lower bound on \(\Re Z\). Substitution of \(e^r\)
+then gives the gamma integral. Its formula for positive real rates
+extends to \(\Re Z>0\) by analyticity. It suffices to achieve
+\begin{equation}\label{eq:target}
+         F_0=\lambda>0,\qquad F_k=0\quad(k\ne0).
+\end{equation}
+Fourier uniqueness then gives \(c_D=\Gamma(J)C_\rho^{-J}\lambda/p\).
+
+If all \(h(m)\) were real, the \(F_k\) would be the Fourier
+coefficients, up to sign, of the positive atomic measure
+\[
+ \sum_m' m^{-2}e^{-a h(m)}\,\delta_{h(m)\bmod 1}
+\]
+on the circle. Equation~\eqref{eq:target} would make this measure
+\(\lambda\) times uniform measure, which has no atoms.
+
+We choose groups of integers \(m\) for which the real parts of
+\(h(m)\) form a nearly equally weighted grid modulo one.
+An exact grid of \(n\) points with equal weights cancels all modes
+\(0<|k|<n\). A common imaginary part \(-v\) multiplies the size of
+its terms by \(e^{2\pi kv}\). We increase \(v\) from one grid to
+the next so that a finer grid dominates before the first uncancelled
+positive mode of the coarser grid. The opposite integers handle
+negative modes. Small displacements correct the errors.
+
+\subsection{Scales}
+Fix a sufficiently large power of two \(N\), then take
+\(J\ge N^{200}\). The estimates below are uniform in \(N,J\)
+and \(\ell\). At level \(\ell\ge0\), the sites form a grid
+with \(n_\ell\) points. We use \(q_\ell\) character depths to
+adjust their values. Start with \(D_{-1}=0\).
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{@{}ll@{}}
+\hline
+Grid and frequency & \(n_\ell=2^\ell N,\quad x_{\ell r}=r/n_\ell\ (0\le r<n_\ell),\quad k_\ell=n_\ell/64\)\\
+Depth spacings & \(d_*=\lceil2000\log_b N\rceil,\quad e=\lceil20\log_b N\rceil\)\\
+Number of depths & \((q_0,q_1,q_2)=(\lceil N^{1.02}\rceil,\lceil N^{.6}\rceil,\lceil N^{.2}\rceil),\quad q_\ell=1\ (\ell\ge3)\)\\
+Site scale & \(M_\ell=b^{D_{\ell-1}+d_*}\)\\
+First and last depths & \(H_\ell=D_{\ell-1}+2d_*,\quad D_\ell=H_\ell+(q_\ell-1)e\)\\
+\hline
+\end{tabular}
+\end{center}
+The sites have size comparable to \(M_\ell\). Since
+\(b^{H_\ell}/M_\ell=b^{d_*}\), the other integers in their residue
+classes have much smaller weights.
+
+Set \(W_*=\sum'_m m^{-2}\) and
+\(W_\ell=n_\ell b^{-2U}/M_\ell^2\), choosing \(U\) by
+\(W_0=W_*/2\). Thus \(U<0\) and \(|U|\ll\log N\).
+Choose \(v_0\) an odd multiple of \(\pi/a\) within \(2\pi/a\) of
+\((\log N)^2\). Set
+\begin{equation}\label{eq:scales}
+ L_\ell=\log(W_\ell/W_{\ell+1})
+ =2[2d_*+(q_\ell-1)e]\log b-\log2,\qquad
+ t_{\ell+1}=v_{\ell+1}-v_\ell=\frac{L_\ell}{2\pi k_\ell}.
+\end{equation}
+Before rounding and displacement, the two signs of the first grid give
+\(2W_0\cos(av_0)=-W_*\) at mode zero, cancelling the leading
+contribution of the unchanged integers. At \(k=k_\ell\),
+\[
+ W_\ell e^{2\pi k v_\ell}
+       =W_{\ell+1}e^{2\pi k v_{\ell+1}} .
+\]
+Thus the next grid takes over at \(n_\ell/64\), well before
+the first multiple of \(n_\ell\).
+
+From the definitions, \(7900\log N\le L_\ell\le N^{1.1}\),
+\(v_\infty=\lim v_\ell\le N^{.04}\), and
+\begin{equation}\label{eq:tsize}
+ \frac{t_\ell}{\log N}\asymp
+ \begin{cases}
+ N^{.02},&\ell=1,\\
+ N^{-.4},&\ell=2,\\
+ N^{-.8},&\ell=3,\\
+ 1/n_\ell,&\ell\ge4.
+ \end{cases}
+\end{equation}
+
+\subsection{Nested sites}
+We need signed integers \(m_{\ell r}\) prime to \(b\), with distinct
+absolute values within each grid, such that
+\begin{align}
+ |m_{\ell r}|&=M_\ell b^{-x_{\ell r}}(1+O(N^{-300})),\label{eq:sites}\\
+ m_{\ell r}&\equiv m_{\ell-1,\lfloor r/2\rfloor}\pmod{b^{D_{\ell-1}}}
+              \quad(\ell\ge1),\label{eq:parent}\\
+ \sup_{\theta\in\R}\abs{\sum_{r<n_\ell}\sin(2\pi m_{\ell r}\theta)}
+              &\ll\sqrt{N\log N}\qquad(\ell=1,2).\label{eq:sine}
+\end{align}
+The congruence must fail at the next digit. For \(\ell\ge3\)
+we also need \(Q_\ell\le4n_\ell^2\), where \(Q_\ell\) counts
+ordered solutions of \(m_r+m_s=m_u+m_w\) on grid \(\ell\).
+
+For integers \(0\le z<N^{10}\), set
+\[
+ T_{\ell r}(z)=b\big(\lfloor b^{d_*-x_{\ell r}}/b\rfloor+z\big)
+                   +1+(r\bmod 2).
+\]
+To form a child, add \(b^{D_{\ell-1}}T_{\ell r}(z)\) to its parent.
+At level zero take the parent to be zero. The relative error in
+\eqref{eq:sites} is \(O(N^{10}b^{-d_*})\). The last digit of \(T\)
+separates siblings and ensures failure at the next digit.
+
+Construct the first three grids unsigned, with \(z=0\).
+Choose an independent fair sign for each root. Apply it to that
+root and all its descendants on these grids. Magnitudes on each
+grid are separated by \(\gg M_\ell/N\).
+For \eqref{eq:sine} treat
+\(\theta,b^{D_0}\theta,\ldots,b^{D_{\ell-1}}\theta\) as separate
+circle coordinates. At fixed coordinates each root contributes an
+independent centered sum bounded by four. The probability of
+exceeding \(C_0\sqrt{N\log N}\) in absolute value is at most
+\(2\exp(-c C_0^2\log N)\). The Lipschitz constant is \(O(Nb^{d_*})\).
+A net of mesh \(N^{-2004}\) has polynomial size in dimension at
+most three. A fixed large \(C_0\) therefore suffices for both grids.
+
+From level three on, add the positive increment to the signed parent.
+Distinct parents are distinct modulo \(b^{D_{\ell-1}}\) even up to
+sign, by their sizes. Choose the \(z\)'s independently and uniformly.
+A relation reduces modulo \(b^{D_{\ell-1}}\) to a parent relation,
+which holds as an integer equality by the same size bound.
+Each parent quadruple has at most 16 lifts. In a nontrivial lift
+some \(z\) has nonzero coefficient. Fixing the others leaves at most
+one choice for that \(z\). Including the trivial relations gives
+\[
+ \E(Q_\ell\mid\text{earlier grids})
+     \le 2n_\ell^2+16N^{-10}Q_{\ell-1}<4n_\ell^2.
+\]
+Use \(Q_2\le n_2^4\) at the first step and choose a suitable lift
+at each subsequent step.

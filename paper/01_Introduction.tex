@@ -1,0 +1,141 @@
+% !TeX root = paper.tex
+\section{Introduction}\label{sec:intro}
+
+A standard Gaussian walk almost surely never returns to the origin
+at a positive integer time. Our walk takes non-Gaussian steps and
+can stay at the origin for any prescribed number of steps. The two
+walks have exactly the same mean distance from the origin at every
+integer time.
+
+Let \(S_n=X_1+\cdots+X_n\), where the steps are independent copies
+of \(X\). For standard Gaussian steps, \(S_n\) has law \(N(0,n)\),
+so \(\E|S_n|=\sqrt{2n/\pi}\). In 1995, Braverman, Mallows and
+Shepp \cite[Theorem~2.1]{BMS} proved that these means determine
+the step law among symmetric distributions. They asked whether
+symmetry could be dropped \cite[p.~245]{BMS}. In their words,
+``\emph{the general case remains (stubbornly) open}'' \cite[p.~238]{BMS}.
+
+The answer is no. Our steps lie in a rescaled copy of
+\(\Lambda=\Z[1/5]=\{m/5^r:m\in\Z,\ r=0,1,\ldots\}\)
+\cite[p.~189]{EJL}. Every finite set of these fractions has a common
+denominator. The whole set does not. We use the arithmetic of
+the \(5\)-adic integers \cite{Gou} to exploit this distinction.
+
+\begin{theorem}[The counterexample]\label{thm:law}
+For every sufficiently large integer \(j\), there is an asymmetric
+step law of the form
+\[
+ \Pr\{X=x/\sigma\}=p_x\quad(x\in\Lambda),\qquad
+ \sigma>1,\quad p_x>0,\quad\sum_{x\in\Lambda}p_x=1,
+\]
+for which
+\begin{equation}\label{eq:question}
+               \E|S_n|=\sqrt{2n/\pi}\qquad(n\ge1).
+\end{equation}
+If \(Z\) is standard Gaussian, then
+\[
+ \E X^k=\E Z^k\quad(1\le k\le 4j+4),
+ \qquad \E|X|^{4j+5}=\infty .
+\]
+\end{theorem}
+
+In particular, \(\Pr\{S_n=0\}\ge p_0^n>0\). Each step has variance one,
+so the atom at zero rules out every Gaussian law.
+
+\begin{corollary}\label{cor:sqrt}
+There are asymmetric, non-Gaussian iid steps \(Y_i\) such that
+\(\E|Y_1+\cdots+Y_n|=\sqrt n\) for every \(n\ge1\).
+\end{corollary}
+\begin{proof}
+Fix one law from Theorem~\ref{thm:law} and set \(Y_i=\sqrt{\pi/2}\,X_i\).
+Multiplying \eqref{eq:question} by \(\sqrt{\pi/2}\) gives the identity.
+Each \(Y_i\) has variance \(\pi/2\) and an atom at zero.
+\end{proof}
+
+\subsection*{The idea of the proof}
+We balance two contributions to the mean distance.
+Write \(\varphi(t)=\E e^{\ii tX}\). The absolute moment
+formula \cite[Eq.~(2.1)]{BMS} gives
+\begin{equation}\label{eq:absolute}
+ \E|S_n|=\frac1\pi\int_\R
+        \frac{1-\Re(\varphi(t)^n)}{t^2}\,dt .
+\end{equation}
+For Gaussian steps, the power \(e^{-nt^2/2}\) concentrates near zero
+as \(n\) grows. We lower the characteristic function slightly near
+zero. This increases the mean distance. To offset the increase we
+make \(\varphi\) return close to \(1\) at large frequencies, where
+even a high power can contribute to the integral.
+
+\subsection*{The 5-adic idea}
+Consider the step \(7/(25\sigma)\). At frequencies \(2\pi\sigma\),
+\(2\pi\sigma\cdot5\) and \(2\pi\sigma\cdot25\) its phases are
+\(e^{2\pi\ii\,7/25}\), \(e^{2\pi\ii\,2/5}\) and \(1\).
+Each multiplication by five cancels one factor of five.
+At \(2\pi\sigma5^g\), every step \(m/(\sigma5^r)\) with \(r\le g\)
+has phase \(1\). Their total mass tends to one. Hence
+\[
+ \varphi(2\pi\sigma5^g)\longrightarrow1,
+ \qquad |\varphi(t)|<1\quad(t\ne0).
+\]
+The strict inequality follows because the atoms are dense.
+
+The remaining digits let us adjust the returns. For example,
+moving mass among \(2,7,12,17,22\) modulo \(25\) preserves the
+residue \(2\) modulo \(5\). A \(5\)-adic integer \(q\) records
+compatible residues at all depths. Gouv\^ea \cite{Gou} describes
+this arithmetic. Brillinger \cite[\S\S2.1--2.2]{Bril} gives a
+probabilistic introduction to the digits and uniform measure.
+
+The fraction
+\(7/25\) gives the phase \(e^{2\pi\ii\,7[q]_{25}/25}\), where
+\([q]_{25}\) is the residue of \(q\) modulo \(25\).
+This map turns addition into multiplication. Such maps are called
+characters. Every continuous character of \(\Z_5\) arises this
+way from a unique fraction in \(\Lambda\) modulo one, as Enstad,
+Jakobsen and Luef show \cite[p.~190]{EJL}. For the general theory
+see Taibleson \cite[Ch.~II, \S6]{Tai}. Appendix~\ref{sec:adic}
+derives the formulas we use from finite sums.
+
+\subsection*{Exact agreement at every time}
+Section~\ref{sec:residue} uses one law on the \(5\)-adic units
+to control all the returns. A return of height \(e^{-\lambda}\)
+contributes a factor \(e^{-n\lambda}\). Fivefold changes in
+frequency scale the rates geometrically. In the resulting sum
+over all scales, a change of time shifts the scale index by one.
+This produces a power law times a periodic function of \(\log n\)
+(Section~\ref{sec:harmonics}, see also \cite{FGD}).
+We need this periodic factor to be constant. With real exponential rates, this would
+force an atomic measure on the circle to be uniform. Asymmetry
+allows complex conjugate rates. Sections~\ref{sec:prescribe}--\ref{sec:discrete}
+construct them. Sections~\ref{sec:continuous} and~\ref{sec:coeff}
+account for the variation of \(t^{-2}\) across each return interval.
+
+Lemmas~\ref{lem:returns} and~\ref{lem:central} balance the returns
+against the change near zero up to an exponentially small error.
+We adapt the disjoint intervals of Il'inskii and Chistyakov
+\cite[Example~1 and Lemma~2]{IC} to remove the errors for all
+\(n\) with one function (Lemma~\ref{lem:side}). The proof in
+Section~\ref{sec:proof} gives the step probabilities in \eqref{eq:mass}.
+It keeps each probability positive by controlling the error relative
+to the mass of its residue class.
+
+\subsection*{Related results}
+The characterization problem goes back to Klebanov
+\cite[p.~238]{BMS}. Braverman \cite{Br} studied uniqueness
+under analyticity and Cram\'er's condition.
+Il'inskii and Chistyakov \cite[Theorem~3]{IC} proved Gaussian
+uniqueness when \(\varphi\) is real near zero and
+\(\limsup_{|t|\to\infty}|\varphi(t)|<1\). Our example retains
+the first property. The returns show that the second is essential.
+The absolutely continuous case remains open.
+For other sequences of mean absolute displacements, even symmetric
+laws can fail to be unique \cite[Examples~1 and~2]{IC}.
+
+In continuous time, Peligrad and Utev \cite[Corollary~2]{PU}
+proved that a process starting at zero with independent increments
+has Brownian finite-dimensional distributions if its mean absolute
+increments agree with those of Brownian motion on every subinterval
+of \([0,1]\).
+
+The author and AI systems developed the proof together.
+The research record documents the approaches they tested.

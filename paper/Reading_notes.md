@@ -1,0 +1,65 @@
+# A guide to the counterexample
+
+**Jose Antonio Lara Benitez**
+Lawrence Berkeley National Laboratory · Department of Statistics, University of California, Berkeley · International Computer Science Institute
+
+[Read the article](paper.pdf) · [Read the source](paper.tex)
+
+## The two normalizations
+
+The first page of *Absolute Moment Problem* asks whether a sequence of independent, identically distributed real variables with $\mathbb E|Y_1+\cdots+Y_n|=\sqrt n$ for every positive integer $n$ must be Gaussian. The historical formulation on the same page uses a comparison walk with standard Gaussian steps. Neither formulation assumes a density.
+
+For standard Gaussian steps the sum has the law of $\sqrt n\,G$, where $G$ is standard Gaussian. Its mean absolute value is $\sqrt{2n/\pi}$. Here is the calculation linking the two questions. Choose **one** law from Theorem 1 and put $Y_i=\sqrt{\pi/2}\,X_i$. For every positive integer $n$,
+
+$$
+\mathbb E|Y_1+\cdots+Y_n|
+=\sqrt{\pi/2}\,\mathbb E|X_1+\cdots+X_n|
+=\sqrt{\pi/2}\sqrt{2n/\pi}=\sqrt n.
+$$
+
+The steps remain independent and identically distributed. Each has variance $\pi/2$ and a positive probability of being zero. Positive variance excludes a point mass. Every Gaussian with positive variance has a density, so it assigns probability zero to the origin. This is Corollary 1.
+
+The difference persists at every time. The event that all $n$ steps vanish has probability $p_0^n>0$. In fact every position belongs to the same countable additive subgroup, which the Gaussian walk almost surely avoids at all positive integer times. A countable union of Gaussian null events still has probability zero.
+
+## The first 5-adic reference
+
+[Enstad, Jakobsen and Luef, pp. 189–190](https://comptes-rendus.academie-sciences.fr/mathematique/item/10.1016/j.crma.2018.12.004.pdf#page=2) define $\mathbb Z[1/p]$ on p. 189 and identify the dual of $\mathbb Z_p$ on p. 190. For $p=5$, the first group consists of the rational step locations before scaling. The second consists of compatible sequences of residues. The bridge between them is $\widehat{\mathbb Z_5}\simeq\mathbb Z[1/5]/\mathbb Z$. For instance, $7/25$ modulo one labels the character $q\mapsto\exp(2\pi i\,7[q]_{25}/25)$. This standard fact is reference [4] immediately above Theorem 1. The choice of the step probabilities is specific to this paper.
+
+## One digit at a time
+
+Consider the step $7/(25\sigma)$. At frequency $2\pi\sigma$ its phase is $\exp(2\pi i\,7/25)$. At five times that frequency it becomes $\exp(2\pi i\,2/5)$, since $7$ and $2$ have the same residue modulo five. Multiply the frequency by five again and the phase becomes 1.
+
+At a given depth the construction uses a random numerator. We need its residues at different depths to agree. A uniform choice among the five residues $2,7,12,17,22$ modulo 25 has residue 2 modulo 5 with certainty. We can redistribute probability among these five possibilities without changing that fact. This is the freedom we use. A 5-adic integer records all the compatible choices. It is an auxiliary variable. The actual walk takes real steps.
+
+Appendix A shows how to calculate a character average using finite sums. The 20 units modulo 25 give
+
+$$
+\frac1{20}\sum_{\substack{0\le u<25\\5\nmid u}}
+  \exp(2\pi i\,yu/25)
+=\frac{25\,\mathbf 1_{25\mid y}-5\,\mathbf 1_{5\mid y}}{20}.
+$$
+
+Subtract the sum over the 5 multiples of 5 from the sum over all 25 residues. The result is $1$ for $y=25$, $-1/4$ for $y=5$ and $0$ for $y=1$. Section 6 uses exactly these three multipliers.
+
+## The cancellation
+
+The formula for $\mathbb E|S_n|$ in (1.2) integrates the $n$th power of the characteristic function against an inverse-square weight after subtracting its real part from one. Only frequencies near modulus one can keep contributing appreciably to the powers at large $n$. The Gaussian has one such region, near zero. The atomic law has infinitely many more.
+
+The obstacle is a small periodic variation in the logarithm of time. At interval centers, extend the sum in Section 4 to all integer scales and write it as $D(t)$. With $\rho=e^{-p}$ and $\rho^J=5^{-2}$, shifting the scale gives $D(e^pt)=e^{-pJ}D(t)$. It follows that $t^JD(t)$ is periodic in $\log t$ with period $p$. A periodic function can vary. The proof needs it to be constant.
+
+Section 5 explains the role of asymmetry. If all rates were real, the required vanishing Fourier coefficients would make a positive atomic measure on the circle equal to a positive multiple of uniform measure. This is impossible. The proof chooses complex conjugate rates. Sections 6–8 realize them with positive probabilities, and Sections 9–10 control the inverse-square weight between the centers.
+
+The proof of Theorem 1 is in **Section 2.2**. Lemma 2.1 evaluates the contribution of the returns. Lemma 2.2 cancels its main term near zero. For the residual sequence $I_n(\phi_0)$, set $r_n=-\sigma I_n(\phi_0)/2$. Lemma 2.3 constructs one function whose reflected pair contributes $2r_n/\sigma$ at each $n$. The supports are disjoint, so taking powers introduces no mixed terms. The sum is exactly zero for every $n$.
+
+Equation (2.9) gives the probabilities. It factors out the mass of each residue class before comparing the correction with the positive central term. This works even on classes of arbitrarily small mass. Fourier inversion recovers the intended characteristic function and total mass one.
+
+## Sources for the ideas
+
+1. [Braverman, Mallows and Shepp (1995)](https://doi.org/10.1137/1140027). Page 238 contains the remark quoted in the introduction. Equation (2.1) on p. 240 gives the Fourier formula for the absolute moment. Theorem 2.1 establishes the symmetric case. Page 245 asks what happens when symmetry is dropped.
+2. [Il’inskii and Chistyakov (1998)](https://doi.org/10.1137/S0040585X97976246). Theorem 3 gives the uniqueness criterion used in the introduction. Example 1 and Lemma 2 motivate the separated intervals. The new construction prescribes the Gaussian sequence.
+3. [Gouvêa, *p-adic Numbers*, third edition](https://link.springer.com/book/10.1007/978-3-030-47295-5). The arithmetic of p-adic integers explains the compatibility of successive residues.
+4. [Brillinger (1991), §§2.1–2.2](https://stat-www.berkeley.edu/~brill/Papers/padic.pdf#page=2). A short probability-oriented account of the digits, uniform measure and additive characters.
+5. [Taibleson, *Fourier Analysis on Local Fields*](https://press.princeton.edu/books/hardcover/9780691645162/fourier-analysis). Chapter II, §6 develops Fourier analysis on the ring of integers of a local field. Appendix A gives the finite calculations for this construction.
+6. [Flajolet, Gourdon and Dumas (1995)](https://doi.org/10.1016/0304-3975%2895%2900002-E). Mellin transforms of harmonic sums give context for the periodic factor. Section 5 of the article derives the coefficients directly.
+7. [Stein and Shakarchi, *Fourier Analysis*](https://press.princeton.edu/books/hardcover/9780691113845/fourier-analysis). Chapter 2 covers Fourier uniqueness and Fejér means. Chapter 5, §3 gives Poisson summation. Equation (9.5) spells out the grid normalization.
+8. [Peligrad and Utev (2006)](https://arxiv.org/pdf/math/0510513). Corollary 2 considers mean absolute increments on every subinterval of a continuous time interval. The present observation times are the positive integers.

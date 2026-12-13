@@ -1,5 +1,7 @@
 # Proof map for the probability argument
 
+The [introduction](../../paper/01_Introduction.tex) states Theorem 1 and Corollary 1. Their Lean identifiers, `theorem11` and `sqrt_n_walk`, retain the original naming. The [proof in Section 2.2](../../paper/02_Step_law.tex) is the place to compare cancellation and inversion. [Appendix A](../../paper/11_Appendix_5_adic_integers.tex) derives the finite residue formulas used in the construction.
+
 [PlainStatement.lean](../PlainStatement.lean) gives the main result in standard probability notation. [Theorem11.lean](../Theorem11.lean) defines the shorter form used in the construction. The proof is [`AbsoluteMoment.Atomic.theorem11`](../Counterexample.lean). Its only step is the application of [`theorem11_of_harmonics`](../Reductions.lean) to [`harmonic_construction`](../CircleEvidence.lean).
 
 ```lean
@@ -34,8 +36,8 @@ To recover the original normalization, [`PaperLaw.original`](../Theorem11.lean) 
 | Paper | Lean statement | Proof and scope |
 |---|---|---|
 | Lemma 2.1 | `Construction.ReturnsLemma j` | [`returns_lemma`](../CircleEvidence.lean) supplies the return law for all sufficiently large $j$ through [SectionTen.lean](../SectionTen.lean) and [ReturnBridge.lean](../ReturnBridge.lean). |
-| Lemma 2.2 | `Construction.CentralLemma j` | [CentralConclusion.lean](../CentralConclusion.lean) proves it for $j\ge1$. See [the central guide](CentralGuide.md). |
-| Lemma 2.3 | `Construction.SideLemma B` | [SideLemma.lean](../SideLemma.lean) proves it for every natural $B$. See [the side guide](SideGuide.md). |
+| Lemma 2.2 | `Construction.CentralLemma j` | [`central_lemma`](../CentralConclusion.lean) proves it for $j\ge1$. See [the central guide](CentralGuide.md). |
+| Lemma 2.3 | `Construction.SideLemma B` | [`side_lemma`](../SideLemma.lean) proves it for every natural $B$. See [the side guide](SideGuide.md). |
 
 The common constants are chosen before the large scale $\sigma$. Each estimate then holds for all sufficiently large $\sigma$. This order allows `eventual_paperLaw` in [Assembly11.lean](../Assembly11.lean) to choose a common scale and apply the lemmas to each other's outputs.
 

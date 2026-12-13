@@ -1,0 +1,19 @@
+% !TeX root = paper.tex
+\section*{Formal verification and reproducibility}
+The \href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/tree/332da8b8641d6b4948ce3b374fc24175ba39756c}{Lean~4 proof in
+\texttt{JALB-epsilon/non-gaussian-walk-lean}} (commit \texttt{332da8b})
+proves Theorem~\ref{thm:law}. The declaration
+\href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/332da8b8641d6b4948ce3b374fc24175ba39756c/CircleEvidence.lean}{\texttt{harmonic\_construction}}
+supplies the data for Lemma~\ref{lem:returns}.
+The declaration \href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/332da8b8641d6b4948ce3b374fc24175ba39756c/Counterexample.lean}{\texttt{theorem11}}
+combines the three lemmas.
+\href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/332da8b8641d6b4948ce3b374fc24175ba39756c/PlainStatement.lean}{\texttt{PlainStatement.lean}}
+states the result in mathlib notation. Its \texttt{sqrt\_n\_walk}
+proves Corollary~\ref{cor:sqrt} on an infinite product space.
+
+The \href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/332da8b8641d6b4948ce3b374fc24175ba39756c/docs/ProofMap.md}{proof map}
+relates each section to the code. The
+\href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/332da8b8641d6b4948ce3b374fc24175ba39756c/CHECKS.md}{verification guide}
+gives build commands for Lean~4.29.0-rc3 and mathlib \texttt{e8ea1af}.
+The \href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/332da8b8641d6b4948ce3b374fc24175ba39756c/verification/statements.txt}{axiom reports}
+list only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.

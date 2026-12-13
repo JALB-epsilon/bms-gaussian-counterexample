@@ -1,6 +1,6 @@
 # From the grids to the two harmonic equations
 
-The mathematical target is [Theorem 1.1](../Theorem11.lean). A different law may be chosen for each sufficiently large $j$. The choice of law precedes both the time index and the moment index.
+The mathematical target is [Theorem 1](../Theorem11.lean). A different law may be chosen for each sufficiently large $j$. The choice of law precedes both the time index and the moment index.
 
 The theorem [`band_inputs`](../CircleEvidence.lean) constructs compatible data for both fixed points. The method first constructs the law on the units at every trial sequence. It bounds both frequency maps uniformly. The discrete solver then chooses one sequence, and the continuous solver works with its measure.
 

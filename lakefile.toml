@@ -1,6 +1,7 @@
 name = "gaussianSumsCheck"
 version = "0.1.0"
 defaultTargets = ["KernelAudit"]
+srcDir = "lean"
 
 [[lean_lib]]
 name = "ExactObservations"

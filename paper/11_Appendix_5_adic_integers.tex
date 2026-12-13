@@ -1,0 +1,72 @@
+% !TeX root = paper.tex
+\appendix
+\section{Residues and Fourier analysis on the 5-adic integers}\label{sec:adic}
+
+The jumps in Section~\ref{sec:residue} use independent draws from
+one law. Its reductions modulo successive powers of five must agree.
+For example, a residue of \(17\) modulo \(25\) forces the residue
+\(2\) modulo \(5\). A \(5\)-adic integer \(y\) records a whole
+sequence \(y_s\in\{0,\ldots,5^s-1\}\) with
+\(y_{s+1}\equiv y_s\pmod{5^s}\). Addition and multiplication are
+performed at each depth. Write \([y]_{5^s}=y_s\).
+For this description of \(\Z_5\), see Gouv\^ea \cite{Gou} and
+Brillinger \cite[\S2.1]{Bril}.
+
+\subsection*{The two uniform measures}
+Following Brillinger \cite[\S2.2]{Bril}, normalize additive Haar
+measure \(dq\) to have mass one on \(\Z_5\). Translation invariance
+gives mass \(5^{-s}\) to each residue class at depth \(s\). The units
+\(E=\Z_5^\times\) have nonzero first residue. Conditioning on
+\(E\) gives \(\omega\), uniform on the \(4\cdot5^{s-1}\) unit
+classes at depth \(s\). Thus an integral of a function depending
+on \(y_s\) is a finite average. For instance, with
+\(\chi_s(y)=e^{2\pi\ii [y]_{5^s}/5^s}\),
+\begin{equation}\label{eq:unit-average}
+ \int_E\chi_s(yu)\,d\omega(u)
+  =\frac{5\one_{5^s\mid y}-\one_{5^{s-1}\mid y}}4.
+\end{equation}
+Indeed, the sum over all residues is \(5^s\one_{5^s\mid y}\).
+Subtract \(5^{s-1}\one_{5^{s-1}\mid y}\) for the multiples of
+\(5\), then divide by \(4\cdot5^{s-1}\).
+
+For \(s=2\), the average is \(1\) if \(25\mid y\), \(-1/4\) if
+\(5\mid y\) but \(25\nmid y\), and zero otherwise.
+This is the source of the three multipliers in
+\eqref{eq:character}. A change at depth \(s\) can affect a whole
+class at depth \(s-1\). Its effect on the other four classes
+with the same parent has the opposite sign and one quarter the size.
+
+\subsection*{Characters and depth}
+Taibleson \cite[Ch.~II, \S6]{Tai} develops Fourier analysis on
+the ring of integers of a local field. For \(\Z_5\), the additive
+characters are indexed by \(H=\Z[1/5]/\Z\), as Enstad, Jakobsen
+and Luef show in \cite[pp.~189--190]{EJL}. For
+\(u=j/5^s\bmod1\) put \(\gamma_u(q)=\chi_s(jq)\) and
+\(\gamma_0=1\). Compatibility makes this independent of the
+representation. The least such \(s\) is the conductor exponent
+\(\cond(u)\), with \(\cond(0)=0\). The sets \(5^s\Z_5\)
+form a neighborhood base at zero. Every continuous character is
+trivial on some \(5^s\Z_5\), since its image there lies in an
+arc about \(1\) containing no nontrivial subgroup. It therefore
+factors through the finite cyclic group of residues modulo \(5^s\).
+
+For \(f\in L^1(\Z_5)\) set
+\(\widehat f(u)=\int_{\Z_5}f(q)\overline{\gamma_u(q)}\,dq\).
+For a class \(C=r+5^S\Z_5\), finite Fourier inversion gives
+\begin{equation}\label{eq:adic-class}
+ \one_C(q)=5^{-S}\sum_{\cond(u)\le S}
+              \overline{\gamma_u(r)}\,\gamma_u(q).
+\end{equation}
+The coefficients have absolute sum one. If \(\cond(u)>S\),
+then \(\cond(u-v)=\cond(u)\) for every \(\cond(v)\le S\).
+Thus multiplication by \(\one_C\) averages coefficients at the
+same conductor, with phases.
+
+Finally, set \(f_g(q)=f(q/5^g)\) on \(5^g\Z_5\) and zero elsewhere.
+Substitution gives
+\begin{equation}\label{eq:adic-lift}
+ \widehat{f_g}(u)=5^{-g}\widehat f(5^g u),\qquad
+ \cond(5^g u)=\max\{\cond(u)-g,0\}.
+\end{equation}
+These two formulas account for the powers of \(5\) in
+Section~\ref{sec:coeff}.
