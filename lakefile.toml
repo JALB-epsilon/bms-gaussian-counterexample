@@ -1,0 +1,309 @@
+name = "gaussianSumsCheck"
+version = "0.1.0"
+defaultTargets = ["KernelAudit"]
+
+[[lean_lib]]
+name = "ExactObservations"
+
+[[lean_lib]]
+name = "AtomicAssembly"
+
+[[lean_lib]]
+name = "UniformCorrection"
+
+[[lean_lib]]
+name = "AtomicSupport"
+
+[[lean_lib]]
+name = "Bilateral"
+
+[[lean_lib]]
+name = "Sampling"
+
+[[lean_lib]]
+name = "Mellin"
+
+[[lean_lib]]
+name = "IntervalSplit"
+
+[[lean_lib]]
+name = "ExplicitRows"
+
+[[lean_lib]]
+name = "RescaleRows"
+
+[[lean_lib]]
+name = "ContinuousMellin"
+
+[[lean_lib]]
+name = "RescaleIntervals"
+
+[[lean_lib]]
+name = "MainIntegral"
+
+[[lean_lib]]
+name = "PhysicalBounds"
+
+[[lean_lib]]
+name = "Theorem11"
+
+[[lean_lib]]
+name = "ReturnBridge"
+
+[[lean_lib]]
+name = "MomentGerm"
+
+[[lean_lib]]
+name = "PaperConstruction"
+
+[[lean_lib]]
+name = "SideSpectrum"
+
+[[lean_lib]]
+name = "SideSequence"
+
+[[lean_lib]]
+name = "FiveConvolution"
+
+[[lean_lib]]
+name = "ThreeEstimates"
+
+[[lean_lib]]
+name = "SideWeights"
+
+[[lean_lib]]
+name = "CentralLayers"
+
+[[lean_lib]]
+name = "PoissonLaw"
+
+[[lean_lib]]
+name = "CentralLaplace"
+
+[[lean_lib]]
+name = "SideJet"
+
+[[lean_lib]]
+name = "SideWindows"
+
+[[lean_lib]]
+name = "ScalarEstimates"
+
+[[lean_lib]]
+name = "ProfileDecay"
+
+[[lean_lib]]
+name = "Assembly11"
+
+[[lean_lib]]
+name = "CentralSeries"
+
+[[lean_lib]]
+name = "CentralVolterra"
+
+[[lean_lib]]
+name = "WeightedPerturbation"
+
+[[lean_lib]]
+name = "AnalyticWindow"
+
+[[lean_lib]]
+name = "CubicalPrep"
+
+[[lean_lib]]
+name = "ConvexHomeos"
+
+[[lean_lib]]
+name = "SideBaseline"
+
+[[lean_lib]]
+name = "SideMotion"
+
+[[lean_lib]]
+name = "ReturnLaw"
+
+[[lean_lib]]
+name = "CentralBranch"
+
+[[lean_lib]]
+name = "CentralProfile"
+
+[[lean_lib]]
+name = "CubicalSperner"
+
+[[lean_lib]]
+name = "UnitCubeFixed"
+
+[[lean_lib]]
+name = "BetaBridge"
+
+[[lean_lib]]
+name = "CentralLevels"
+
+[[lean_lib]]
+name = "CentralEquation"
+
+[[lean_lib]]
+name = "Brouwer"
+
+[[lean_lib]]
+name = "SideDisplacement"
+
+[[lean_lib]]
+name = "SideTransport"
+
+[[lean_lib]]
+name = "FejerBands"
+
+[[lean_lib]]
+name = "CylinderFourier"
+
+[[lean_lib]]
+name = "SectionTen"
+
+[[lean_lib]]
+name = "SideContraction"
+
+[[lean_lib]]
+name = "SideLemma"
+
+[[lean_lib]]
+name = "Reductions"
+
+[[lean_lib]]
+name = "CentralShape"
+
+[[lean_lib]]
+name = "CentralSmooth"
+
+[[lean_lib]]
+name = "CentralProduct"
+
+[[lean_lib]]
+name = "CentralGaussian"
+
+[[lean_lib]]
+name = "NineBands"
+
+[[lean_lib]]
+name = "UnitHaar"
+
+[[lean_lib]]
+name = "CentralIBP"
+
+[[lean_lib]]
+name = "CentralDecay"
+
+[[lean_lib]]
+name = "UnitDensity"
+
+[[lean_lib]]
+name = "CentralTransform"
+
+[[lean_lib]]
+name = "CentralLower"
+
+[[lean_lib]]
+name = "NinePicard"
+
+[[lean_lib]]
+name = "NineAnalytic"
+
+[[lean_lib]]
+name = "NineSamples"
+
+[[lean_lib]]
+name = "CentralWindow"
+
+[[lean_lib]]
+name = "CentralConclusion"
+
+[[lean_lib]]
+name = "FejerFixed"
+
+[[lean_lib]]
+name = "SiteTree"
+
+[[lean_lib]]
+name = "SiteRealization"
+
+[[lean_lib]]
+name = "NineQ"
+
+[[lean_lib]]
+name = "NineCorrection"
+
+[[lean_lib]]
+name = "SiteScale"
+
+[[lean_lib]]
+name = "DiscreteBall"
+
+[[lean_lib]]
+name = "SiteSamples"
+
+[[lean_lib]]
+name = "NineConvolution"
+
+[[lean_lib]]
+name = "NineMultiplier"
+
+[[lean_lib]]
+name = "NineSampleBound"
+
+[[lean_lib]]
+name = "RieszDigits"
+
+[[lean_lib]]
+name = "SparseSpectrum"
+
+[[lean_lib]]
+name = "RieszProduct"
+
+[[lean_lib]]
+name = "DiscreteEquation"
+
+[[lean_lib]]
+name = "BandConstruction"
+
+[[lean_lib]]
+name = "NineSymbol"
+
+[[lean_lib]]
+name = "NineTaper"
+
+[[lean_lib]]
+name = "NineCutoffs"
+
+[[lean_lib]]
+name = "RieszResponse"
+
+[[lean_lib]]
+name = "RieszFactors"
+
+[[lean_lib]]
+name = "DensityLayer"
+
+[[lean_lib]]
+name = "SiteRelations"
+
+[[lean_lib]]
+name = "SiteGeometry"
+
+[[lean_lib]]
+name = "SiteSeparation"
+
+[[lean_lib]]
+name = "SiteLevel"
+
+[[lean_lib]]
+name = "SiteLift"
+
+[[lean_lib]]
+name = "KernelAudit"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "e8ea1afc32790ce1d4e1a4e45cc412ba9388716b"
+

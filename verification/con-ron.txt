@@ -1,0 +1,12 @@
+con-ron --verified --jobs=3 --progress=40000 full99.ndjson
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: parse done: 62118 fold records — 62110 declarations after the 8 built-in prelude records (8 stream copies of prelude records dropped) t=1.116s (parse 1.116s)
+con-ron: install 0/62118 basis t=1.116s
+con-ron: install 40000/62118 thm Ideal.Quotient.field._proof_6 t=7.241s
+con-ron: install done: 62118/62118 declarations installed, 61064 checks pending t=11.392s (install 10.276s)
+con-ron: check 40000/61064 theorem _private.Mathlib.MeasureTheory.MeasurableSpace.Constructions.0.measurable_uniqueElim._simp_1_2 t=20.772s
+con-ron: check done: 61064/61064 t=33.746s (check 22.354s)
+con-ron: done: parse 1.116s, install 10.276s, check 22.354s, 3 workers t=33.746s
+con-ron: accepted 62088 declarations (--verified)
+con-ron: environment: 65275 constants from 62118 fold records (8 built-in prelude records, 8 stream copies of them dropped)
+Exit code 0

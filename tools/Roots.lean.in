@@ -1,0 +1,20 @@
+import KernelAudit
+
+/-! List the project's public theorem names for lean4export. -/
+open Lean Elab Command
+
+run_cmd do
+  let env ← getEnv
+  let modules := @MODULES@
+  let mut names := #[]
+  for (n, ci) in env.constants.toList do
+    if let some i := env.getModuleIdxFor? n then
+      if modules.contains env.allImportedModuleNames[i.toNat]! then
+        if ci matches .thmInfo _ then
+          unless n.isInternal || isPrivateName n do
+            if n.toString.toName == n then
+              names := names.push n.toString
+            else
+              throwError "Cannot round-trip name {n}"
+  for nm in names.qsort (· < ·) do IO.println nm
+
