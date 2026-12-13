@@ -39,10 +39,10 @@ displacement as a Gaussian walk at every integer time. We construct
 a purely atomic law whose independent copies satisfy
 \(\E|X_1+\cdots+X_n|=\sqrt{2n/\pi}\) for every \(n\ge1\).
 The law can also match the standard Gaussian moments through any
-prescribed finite order. This answers a question of Braverman,
-Mallows and Shepp from 1995. The construction balances a change
-in the characteristic function near zero against its returns
-close to one at large frequencies.
+prescribed finite order. This answers a question posed in 1995 by
+Braverman, Mallows and Shepp. The construction balances a change
+in the characteristic function near zero against returns close to
+one at large frequencies. We formalize the proof in Lean~4.
 \end{abstract}
 \maketitle
 
@@ -53,12 +53,12 @@ Let \(X_1,X_2,\ldots\) be independent copies of a real random variable
 \begin{equation}\label{eq:question}
                  \E|S_n|=\sqrt{2n/\pi}\qquad(n\ge1).
 \end{equation}
-In 1995, Braverman, Mallows and Shepp \cite[pp.~238--239, 242--245]{BMS}
+In 1995, Braverman, Mallows and Shepp \cite[Theorem~2.1 and p.~245]{BMS}
 proved that \eqref{eq:question} characterizes the standard Gaussian
 among symmetric laws. They asked whether symmetry could be dropped,
 writing that ``the general case remains (stubbornly) open''
-\cite[p.~238]{BMS}. We give a negative answer even when the first
-\(k_0\) Gaussian moments are prescribed, for any fixed \(k_0\).
+\cite[p.~238]{BMS}. We give a negative answer. The construction also
+matches any prescribed finite number of Gaussian moments.
 
 \begin{theorem}\label{thm:law}
 For every sufficiently large integer \(j\), there exist \(\sigma>1\)
@@ -91,11 +91,18 @@ The atoms are dense, so \(|\varphi(t)|<1\) for \(t\ne0\).
 For each atom \(x\), \(5^g\sigma x\) is eventually an integer.
 Thus \(\varphi(2\pi\sigma 5^g)\to1\) by dominated convergence.
 
-Il'inskii and Chistyakov \cite[Theorem~3]{IC} proved uniqueness for
-\eqref{eq:question} when \(\varphi\) is real near zero and
-\(\limsup_{|t|\to\infty}|\varphi(t)|<1\). Our characteristic
-function is real near zero. The returns show that the condition
-at infinity is essential.
+Klebanov posed the general problem of recovering a law from the
+absolute moments of its partial sums \cite[p.~238]{BMS}.
+For symmetric laws, Neupokoeva proved uniqueness under a monotonicity
+condition on the characteristic function \cite[p.~238]{BMS}.
+Braverman \cite{Br} used analyticity near zero and Cram\'er's condition
+\(\limsup_{|t|\to\infty}|\varphi(t)|<1\).
+
+Il'inskii and Chistyakov \cite[Theorem~3]{IC} proved Gaussian
+uniqueness in \eqref{eq:question} when \(\varphi\) is real near zero
+and satisfies Cram\'er's condition. Our characteristic function is
+real near zero. Its returns show that the condition at infinity is
+essential.
 
 In continuous time, Peligrad and Utev \cite[Corollary~2]{PU} considered
 processes with independent increments starting at zero. If the mean
@@ -104,9 +111,12 @@ subinterval of \([0,1]\), the process has Brownian finite-dimensional
 distributions.
 
 \subsection*{Proof strategy}
-Il'inskii and Chistyakov \cite[Example~1 and Lemma~2]{IC} used disjoint
-frequency intervals to construct two laws with equal absolute moments
-of sums. We prescribe the Gaussian values in \eqref{eq:question}.
+Answering a question of Ibragimov \cite[p.~249]{BMS}, Il'inskii and
+Chistyakov \cite[Examples~1 and~2]{IC} constructed distinct symmetric
+laws satisfying Cram\'er's condition with the same mean absolute
+displacements. We use their idea of disjoint frequency intervals
+\cite[Example~1 and Lemma~2]{IC} to prescribe the Gaussian values
+in \eqref{eq:question}.
 At the interval centers, summing the returns over all geometric scales
 gives a power of \(n\) times a periodic function of \(\log n\).
 We choose phases that cancel every nonconstant Fourier mode.
@@ -193,12 +203,12 @@ Here \(\mathcal F^{-1} f=\check f\).
 \end{lemma}
 
 \begin{lemma}[Side interval]\label{lem:side}
-Set \(\delta=\sigma^{-4}\). Suppose \(z_0=1\), \(|z_q|\le1\) for
+Set \(\epsilon=\sigma^{-4}\). Suppose \(z_0=1\), \(|z_q|\le1\) for
 \(q\in\Z\) and \(|r_n|\le\sigma^{-9n}\) with \(r_n\) real.
 There is a continuous \(G\colon\R\to\C\) supported on \([-1,1]\)
 with \(|\check G(y)|\le C_B\av y^{-B}\) such that
 \begin{equation}\label{eq:side}
- \Re\int_{-1}^1 \delta^n G(w)^n
+ \Re\int_{-1}^1 \epsilon^n G(w)^n
        \sum_{q\in\Z}\frac{z_q^n}{(\pi/2+2\pi q+w/\sigma)^2}\,dw=r_n
           \qquad(n\ge1).
 \end{equation}
@@ -234,7 +244,7 @@ By \eqref{eq:central}, the two leading terms cancel up to
 \]
 Use Lemma~\ref{lem:side} with these \(r_n\) and \(z_q=z_q(0)\). Set
 \[
- \phi_+(\pi/2+2\pi q+w/\sigma)=\delta z_qG(w)\quad(|w|<1),
+ \phi_+(\pi/2+2\pi q+w/\sigma)=\epsilon z_qG(w)\quad(|w|<1),
  \qquad \phi=\phi_0+\phi_++\overline{\phi_+(-\,\cdot\,)},
 \]
 extending \(\phi_+\) by zero. The three supports are disjoint
@@ -271,7 +281,7 @@ For \(x=u+k\), \(u\in H\), \(k\in\Z\), set \(y=x/\sigma\) and
 \begin{equation}\label{eq:mass}
  p_x=\frac{\nu(u)}{\sigma}\left[
  \check\Phi(y)+\sigma^{-2}A^L\mathcal F^{-1}[M_u(w)w^2\Phi(w)](y)
-       +2\delta\Re\!\left(e^{-\ii\pi x/2}\check G(y)\right)\right].
+       +2\epsilon\Re\!\left(e^{-\ii\pi x/2}\check G(y)\right)\right].
 \end{equation}
 The two corrections inside the brackets have combined absolute value
 at most
@@ -306,7 +316,7 @@ gives absolute summability and finite moments of every order below
 On \([-\pi,\pi]\) let
 \[
  f_u(v)=\Phi(\sigma v)\nu_v(u)
-      +\delta\nu(u)\big[G(\sigma(v-\pi/2))
+      +\epsilon\nu(u)\big[G(\sigma(v-\pi/2))
       +\overline{G(\sigma(-v-\pi/2))}\big],
 \]
 using zero extensions. By \eqref{eq:ratio}, \(p_{u+k}\) is exactly the
@@ -368,16 +378,16 @@ the ball into itself with Lipschitz constant at most
 The fixed point is real on the real axis, with \(H_0(0)=1\) and
 \(H_0'(0)=-a_J\).
 
-To recover the profile, invert \(y=V(u)^2/2\).
-Write \(u=yD(\kappa y^\beta)\), where
+To recover the profile, invert \(s=V(u)^2/2\).
+Write \(u=sD(\kappa s^\beta)\), where
 \(D(z)H_0(zD(z)^\beta)^2=1\). The implicit function theorem gives an
 analytic branch with \(D(0)=1\), \(D'(0)=2a_J\).
 For small \(z\ge0\), \(D(z)\ge1\) and \(D'(z)>0\), so
-\(y\mapsto yD(\kappa y^\beta)\) is increasing.
+\(s\mapsto sD(\kappa s^\beta)\) is increasing.
 Set \(T=64\log\sigma\). Choose a smooth nonincreasing cutoff \(\chi\)
-equal to one through \(1\) and zero from \(2\) onwards. With \(y=w^2/2\) set
+equal to one through \(1\) and zero from \(2\) onwards. With \(s=w^2/2\) set
 \[
- \Phi(w)=\chi(y/T)\exp[-yD(\kappa y^\beta)]\quad(y\le2T)
+ \Phi(w)=\chi(s/T)\exp[-sD(\kappa s^\beta)]\quad(s\le2T)
 \]
 and set \(\Phi=0\) elsewhere. The support lies in \([-W,W]\) since \(2\sqrt T=W\).
 The local branch suffices since
@@ -392,19 +402,19 @@ by \(C(1+u^{J+1/2})\) on \(u>0.9T\). Its integral against
 \noindent\emph{Positivity of the tail.}
 Taylor expansion in \(\kappa\) yields
 \[
- \Phi(w)=\chi(y/T)
- \big[e^{-y}-c_J\kappa |w|^\alpha e^{-y}+\kappa^2 R_\kappa(w)\big],
+ \Phi(w)=\chi(s/T)
+ \big[e^{-s}-c_J\kappa |w|^\alpha e^{-s}+\kappa^2 R_\kappa(w)\big],
  \qquad c_J=2^{-J-1}a_J>0.
 \]
 The remainder is the integral from \(0\) to \(1\) of
 \[
- (1-r)y^{2\beta+1}e^{-yD(z)}
-       \big[yD'(z)^2-D''(z)\big],\qquad z=r\kappa y^\beta.
+ (1-r)s^{2\beta+1}e^{-sD(z)}
+       \big[sD'(z)^2-D''(z)\big],\qquad z=r\kappa s^\beta.
 \]
-Since \(2\beta\) is an integer, \(y^\beta\) is a polynomial on each half-line.
+Since \(2\beta\) is an integer, \(s^\beta\) is a polynomial on each half-line.
 The remainder vanishes to order \(4\beta+2>\alpha+2\) at zero.
 Each fixed one-sided derivative is bounded by a polynomial in
-\(|w|\) times \(C e^{-0.9y}\). These bounds are uniform in \(\sigma\)
+\(|w|\) times \(C e^{-0.9s}\). These bounds are uniform in \(\sigma\)
 and persist after multiplication by the cutoff.
 
 For \eqref{eq:upper}, multiply by \(m(w)w^\ell\). Integrate the
@@ -463,7 +473,7 @@ gives \(\|G_a\|_{C^B}\le C_{B,K}\). Integrating by parts \(B\) times
 gives the asserted decay of \(\check G_a\).
 
 Let \(M_n(a)\) be the left side of \eqref{eq:side} for \(G_a\), divided
-by \(\delta^n\). Changing variables from \(w\) to \(t\) gives
+by \(\epsilon^n\). Changing variables from \(w\) to \(t\) gives
 \[
  M_n(a)=\Re\sum_q b_q z_q^n
         \int_{-1}^1 g(t)^n e^{\ii n\omega t}
@@ -508,11 +518,11 @@ with \(t\) wherever \(V\ne0\). The modified maps have norm at most
 The integral equals \(2\widehat E_q(-4Kn)\). Summing first
 over \(n\), then over \(q\), shows that the map
 \[
- \mathcal T(a)_n=a_n+\frac{4}{nc_n}\bigl(r_n/\delta^n-M_n(a)\bigr)
+ \mathcal T(a)_n=a_n+\frac{4}{nc_n}\bigl(r_n/\epsilon^n-M_n(a)\bigr)
 \]
 has Lipschitz constant at most \(C_{s,K}/\sigma\).
 Also \(\|\mathcal T(0)\|_s\le C_s(\omega^{-1}+\sigma^{-5})\)
-since \(|r_n|/\delta^n\le\sigma^{-5n}\).
+since \(|r_n|/\epsilon^n\le\sigma^{-5n}\).
 Choose \(K\) large, then \(\sigma\) large, so these bounds are
 at most \(1/2\) and \(R/2\), respectively. The fixed point in the ball
 gives all the equations.
@@ -560,14 +570,14 @@ an exponentially small error.
 \begin{lemma}[Power law]\label{lem:power}
 For every sufficiently large \(J\) one can choose \(\eta\) with
 continuous density at least \(1/4\) relative to \(\omega\), and
-\(c_D>0\), so that \(Z(m)\) is nonreal for some integer unit \(m\)
-and
+constants \(c_D,r_*>0\), so that \(Z(m)\) is nonreal for some
+integer unit \(m\) and
 \begin{equation}\label{eq:power}
  \sum_{g\in\Z} b^{-2g}\sum_m' w_{gm}(z)
-        \exp[-t\rho^g Z_g(m,z)]=c_Dt^{-J}\qquad(t>0).
+        \exp[-t\rho^g Z_g(m,z)]=c_Dt^{-J}\qquad(t>0,\ |z|<r_*).
 \end{equation}
-The functions \(Z_g(m,z)\) are even and analytic in a common disk
-about zero, \(Z_g(m,0)=Z(m)\), and \(\Re Z_g\ge1/4\).
+On this disk the functions \(Z_g(m,z)\) are even and analytic,
+\(Z_g(m,0)=Z(m)\), and \(\Re Z_g\ge1/4\).
 There are even analytic masses \(\beta_z(u)\) on \(H\), real for
 real \(z\), of total mass zero, with
 \begin{align}
@@ -679,24 +689,26 @@ before \(|k|\) reaches \(n_\ell\). Small displacements of the
 prescribed values correct the remaining errors.
 
 \subsection{Scales}
-First fix a sufficiently large power of two \(N\). Take
-\(J\ge N^{200}\). The grid construction and the linear estimates
-are uniform in \(N,J\) and the grid index \(\ell\). Set
-\[
- n_\ell=2^\ell N,\quad k_\ell=n_\ell/64,\quad
- x_{\ell r}=r/n_\ell\quad(0\le r<n_\ell),\qquad \ell\ge0 .
-\]
-The first three grids use several character depths, with spacing
-\(e=\lceil20\log_b N\rceil\). Set
-\begin{align*}
- d&=\lceil2000\log_b N\rceil,\qquad D_{-1}=0,\\
- (q_0,q_1,q_2)&=(\lceil N^{1.02}\rceil,\lceil N^{0.6}\rceil,
-      \lceil N^{0.2}\rceil),\qquad q_\ell=1\quad(\ell\ge3),\\
- M_\ell&=b^{D_{\ell-1}+d},\quad H_\ell=D_{\ell-1}+2d,\quad
- D_\ell=H_\ell+(q_\ell-1)e .
-\end{align*}
+Fix a sufficiently large power of two \(N\), then take
+\(J\ge N^{200}\). The estimates below are uniform in \(N,J\)
+and \(\ell\). At level \(\ell\ge0\), the sites form a grid
+with \(n_\ell\) points. We use \(q_\ell\) character depths to
+adjust their values. Start with \(D_{-1}=0\).
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{@{}ll@{}}
+\hline
+Grid and frequency & \(n_\ell=2^\ell N,\quad x_{\ell r}=r/n_\ell\ (0\le r<n_\ell),\quad k_\ell=n_\ell/64\)\\
+Depth spacings & \(d_*=\lceil2000\log_b N\rceil,\quad e=\lceil20\log_b N\rceil\)\\
+Number of depths & \((q_0,q_1,q_2)=(\lceil N^{1.02}\rceil,\lceil N^{.6}\rceil,\lceil N^{.2}\rceil),\quad q_\ell=1\ (\ell\ge3)\)\\
+Site scale & \(M_\ell=b^{D_{\ell-1}+d_*}\)\\
+First and last depths & \(H_\ell=D_{\ell-1}+2d_*,\quad D_\ell=H_\ell+(q_\ell-1)e\)\\
+\hline
+\end{tabular}
+\end{center}
 The sites have size comparable to \(M_\ell\). Since
-\(b^{H_\ell}/M_\ell=b^d\), the other integers in their residue
+\(b^{H_\ell}/M_\ell=b^{d_*}\), the other integers in their residue
 classes have much smaller weights.
 
 Set \(W_*=\sum'_m m^{-2}\) and
@@ -706,7 +718,7 @@ Choose \(v_0\) an odd multiple of \(\pi/a\) within \(2\pi/a\) of
 \((\log N)^2\). Set
 \begin{equation}\label{eq:scales}
  L_\ell=\log(W_\ell/W_{\ell+1})
- =2[2d+(q_\ell-1)e]\log b-\log2,\qquad
+ =2[2d_*+(q_\ell-1)e]\log b-\log2,\qquad
  t_{\ell+1}=v_{\ell+1}-v_\ell=\frac{L_\ell}{2\pi k_\ell}.
 \end{equation}
 Then \(7900\log N\le L_\ell\le N^{1.1}\), \(v_\infty=\lim v_\ell\le N^{.04}\), and
@@ -736,12 +748,12 @@ ordered solutions of \(m_r+m_s=m_u+m_w\) on grid \(\ell\).
 
 For integers \(0\le z<N^{10}\), set
 \[
- T_{\ell r}(z)=b\big(\lfloor b^{d-x_{\ell r}}/b\rfloor+z\big)
+ T_{\ell r}(z)=b\big(\lfloor b^{d_*-x_{\ell r}}/b\rfloor+z\big)
                    +1+(r\bmod 2).
 \]
 To form a child, add \(b^{D_{\ell-1}}T_{\ell r}(z)\) to its parent.
 At level zero take the parent to be zero. The relative error in
-\eqref{eq:sites} is \(O(N^{10}b^{-d})\). The last digit of \(T\)
+\eqref{eq:sites} is \(O(N^{10}b^{-d_*})\). The last digit of \(T\)
 separates siblings and ensures failure at the next digit.
 
 Construct the first three grids unsigned, with \(z=0\).
@@ -752,10 +764,10 @@ For \eqref{eq:sine} treat
 \(\theta,b^{D_0}\theta,\ldots,b^{D_{\ell-1}}\theta\) as separate
 circle coordinates. At fixed coordinates each root contributes an
 independent centered sum bounded by four. The probability of
-exceeding \(A_0\sqrt{N\log N}\) in absolute value is at most
-\(2\exp(-c A_0^2\log N)\). The Lipschitz constant is \(O(Nb^d)\).
+exceeding \(C_0\sqrt{N\log N}\) in absolute value is at most
+\(2\exp(-c C_0^2\log N)\). The Lipschitz constant is \(O(Nb^{d_*})\).
 A net of mesh \(N^{-2004}\) has polynomial size in dimension at
-most three. A fixed large \(A_0\) therefore suffices for both grids.
+most three. A fixed large \(C_0\) therefore suffices for both grids.
 
 From level three on, add the positive increment to the signed parent.
 Distinct parents are distinct modulo \(b^{D_{\ell-1}}\) even up to
@@ -804,8 +816,8 @@ For \(\eta=\omega\), \(Z=C_\rho\) on \(E\). Adding
  0,&\text{otherwise}.
  \end{cases}
 \end{equation}
-Indeed, subtract the sum over multiples of \(b\) from the full
-character sum. At unequal depths the difference has a unit numerator
+Subtract the sum over multiples of \(b\) from the full character
+sum. The choice \(b=5\) gives the multiplier \(-1/(b-1)=-1/4\). At unequal depths the difference has a unit numerator
 at the higher depth and averages to zero. Define the classes
 \[
  \mathcal C_{\ell r}^\tau
@@ -830,13 +842,16 @@ Indeed \(pD_2=o(1)\). The subtracted term is
 it is \(O((t_\ell\sqrt{N\log N}+1)/q_\ell)=o(1)\) by
 \eqref{eq:tsize}, \eqref{eq:sine} and \eqref{eq:B}.
 
-Each nonconstant product term has a unit numerator at its largest
-depth \(s\). Its digits in powers of \(b^e\) are zero or signed sites,
-with a nonzero units digit. For each fixed largest depth \(s\),
-the numerators are distinct even modulo \(b^{s-1}\).
-At the highest differing place the digits
-differ by \(\gg M_\ell/N\), whereas all lower differences divided
-by this place value sum to \(O(M_\ell b^{-e})\).
+A nonconstant product term of largest depth \(s\) has numerator
+\[
+ f=\sum_{\substack{h\in I_\ell\\h\le s}} a_h b^{s-h},\qquad
+ a_h\in\{0\}\cup\{\pm m_{\ell r}:0\le r<n_\ell\},\qquad a_s\ne0.
+\]
+Thus \(b\nmid f\). For fixed \(s\) the numerators are distinct even
+modulo \(b^{s-1}\). Indeed, at the largest power where two coefficients
+differ, their difference is \(\gg M_\ell/N\) in absolute value.
+After division by this power, all lower terms together contribute
+\(O(M_\ell b^{-e})\).
 The absolute numerators lie between \(M_\ell/10\) and
 \(2M_\ell b^{s-H_\ell}<b^{s-1}/10\). Thus \(P_\ell\) has mean one.
 
@@ -852,9 +867,9 @@ It equals \(B_{\ell r}\) when \(y\equiv m_{\ell r}\pmod{b^{D_\ell}}\).
 \end{lemma}
 
 \begin{proof}
-The single digits give \(cB_{\ell r}\). At each largest depth \(s\),
+The linear terms give \(cB_{\ell r}\). At each largest depth \(s\),
 distinctness modulo \(b^{s-1}\) allows at most one numerator to
-contribute. A product of two or more digits costs at most
+contribute. Each higher-order term has modulus at most
 \(C(B_\ell/q_\ell)^2\), since \(\rho^{s-1}=1+o(1)\) and each
 factor contributes a coefficient of size \(O(B_\ell/q_\ell)=o(1)\).
 Such a product cannot contribute when \(\lambda_s=1\).
@@ -869,7 +884,7 @@ multipliers equal one.
 \end{proof}
 
 Classes with \(\tau=-1\) give conjugates.
-Outside the classes only products of two or more digits contribute,
+Outside the classes only higher-order terms contribute,
 for a total \(O(B_\ell^2/q_\ell)\). The increment vanishes for all
 integer units \(|m|<M_\ell/10\).
 
@@ -882,7 +897,7 @@ measure, take
 \[
  f(u)=-2\Re\sum_{r<n}A_r\chi_D(-m_ru),\qquad A_r=\rho^{1-D}B_{\ell r}.
 \]
-Since \(D=D_2+2d(\ell-2)\), we have \(\rho^{1-D}\ll n^{.01}\).
+Since \(D=D_2+2d_*(\ell-2)\), we have \(\rho^{1-D}\ll n^{.01}\).
 Hence \(\max|A_r|\ll n^{-.78}\) by \eqref{eq:tsize} and \eqref{eq:B}.
 Apply \(|2\Re z|\le2|z|\) before expanding the fourth power.
 Orthogonality and the count of additive relations give
@@ -1058,9 +1073,9 @@ For a sum of symbols at one point, we may add their bounds.
 \subsection{The dominant levels}
 For \(t\ge0\), \(\xi\in\R\) and \(\tau=\pm1\), put
 \[
- A_\ell(t)=\frac{W_\ell e^{2\pi v_\ell t}}{\sum_i W_i e^{2\pi v_i t}},
- \quad \mathcal B(\xi)=\sum_{\ell,\tau}W_\ell e^{2\pi\tau v_\ell\xi},
- \quad P_{\ell\tau}(\xi)=W_\ell e^{2\pi\tau v_\ell\xi}/\mathcal B(\xi).
+ \mathcal B(\xi)=\sum_{\ell,\tau}W_\ell e^{2\pi\tau v_\ell\xi},
+ \qquad P_{\ell\tau}(\xi)=\frac{W_\ell e^{2\pi\tau v_\ell\xi}}{\mathcal B(\xi)},
+ \qquad A_\ell(t)=P_{\ell,+}(t).
 \]
 All these sums converge locally uniformly with all derivatives.
 By \eqref{eq:scales},
@@ -1076,18 +1091,20 @@ fixed cutoffs. Then \([\theta_\ell]_K\ll1\), and wherever
 \(A_\ell(|\xi|)\le N^{-1900}\).
 
 Set \(X_\ell=K/n_\ell\) and \(A_\ell^*=\sup_{\xi\in J_K}A_\ell(|\xi|)\).
-For fixed \(r,C_1\ge0\) and \(c>0\) we have
+For each fixed \(C_1\ge0\) and all sufficiently large \(N\),
 \begin{align}
- \sup_K\sum_\ell (1+X_\ell)^r e^{C_1 X_\ell}(A_\ell^*)^c
-     &\ll1,\label{eq:envsum}\\
+ \sup_K\sum_\ell e^{C_1 X_\ell}\sqrt{A_\ell^*}
+     &\ll_{C_1}1,\label{eq:envsum}\\
  K^i|P_{\ell\tau}^{(i)}(\xi)|
      &\ll N^5(1+X_\ell)^4 A_\ell(|\xi|)
      \qquad(\xi\in J_K,\ 0\le i\le4). \label{eq:envder}
 \end{align}
 For \(X_\ell\ge1/8\), \eqref{eq:adjacent} gives
-\(A_\ell^*\le e^{-L_\ell(32X_\ell-1)}\).
-For \(X_\ell\le1/256\) the successive ratios are at most \(N^{-3950}\).
-Only a bounded number of levels remain between these two ranges.
+\(\sqrt{A_\ell^*}\le e^{-L_\ell(32X_\ell-1)/2}\le e^{-12L_\ell X_\ell}\).
+For \(X_\ell\le1/256\), the successive ratios in \eqref{eq:adjacent}
+are at most \(N^{-3950}\). These two geometric tails leave only a
+bounded number of levels. The estimate absorbs any fixed power of
+\(1+X_\ell\) by increasing \(C_1\).
 
 To differentiate at \(\xi\), fix \(\varepsilon=\operatorname{sgn}\xi\)
 (either sign at zero). Cancel \(e^{2\pi\varepsilon v_\infty\xi}\)
@@ -1111,7 +1128,7 @@ class \(\mathcal C_{\ell r}^\tau\). For \(m\in\mathcal R_{\ell r}^\tau\) put
 \[
  T_m(\xi)=\frac{n_\ell e^{-2\pi\ii(U+x_{\ell r})\xi}}{\mathcal B(\xi)}
                       \frac{e^{s_\xi h(m)}}{m^2},\qquad
- R_\ell(K)=(1+X_\ell)^{20}e^{C_2 X_\ell}(A_\ell^*)^{1/2},
+ R_\ell(K)=e^{C_2 X_\ell}(A_\ell^*)^{1/2},
 \]
 with \(C_2\) a sufficiently large fixed constant.
 At the site \(\tau m_{\ell r}\), \eqref{eq:sites} gives
@@ -1130,7 +1147,7 @@ whose last class is \(\mathcal C_{\ell r}^\tau\).
  [T_{\tau m_{\ell r}}-e^{\tau\ii a v_\ell}P_{\ell\tau}]_K
             \ll N^{-14}R_\ell(K), \label{eq:site-bounds}\\
  \sum_{\substack{m\in\mathcal R_{\ell r}^\tau\\m\ne\tau m_{\ell r}}}[T_m]_K
-       &\ll N^{24}b^{-d}R_\ell(K) . \label{eq:other-bounds}
+       &\ll N^{24}b^{-d_*}R_\ell(K) . \label{eq:other-bounds}
 \end{align}
 To prove \eqref{eq:other-bounds}, put \(\xi_m=\Re h(m)-U-x_{\ell r}\) and
 \(\zeta_m=-\varepsilon\Im h(m)-v_\ell\) with the sign fixed as above.
@@ -1152,9 +1169,9 @@ Write \(w_m=M_\ell^2 b^{-2x_{\ell r}}/m^2\). By
 Section~\ref{sec:other}, the ordinary and exceptional representatives
 other than the site satisfy
 \[
- \sum_{\rm ord} w_m\ll b^{-2d},\qquad
+ \sum_{\rm ord} w_m\ll b^{-2d_*},\qquad
  \sum_{\rm exc} w_m\ll\frac{M_\ell^2}{b^{H_\ell}M_{\ell+1}}
-                  =2^{-1/2}b^{-d}e^{-L_\ell/2}.
+                  =2^{-1/2}b^{-d_*}e^{-L_\ell/2}.
 \]
 For the ordinary sum, \eqref{eq:envder} retains \(A_\ell(t)\),
 where \(t=|\xi|\). For the exceptional sum, use \eqref{eq:adjacent}
@@ -1201,7 +1218,7 @@ Each last class contributes
 We sum within each band before taking the supremum.
 By \eqref{eq:grid}, \eqref{eq:envsum} and \eqref{eq:other-bounds},
 the representatives other than the sites in these classes
-contribute \(O(N^{24}b^{-d})\) in norm.
+contribute \(O(N^{24}b^{-d_*})\) in norm.
 
 For the sites, first replace \((1+e_{\ell r})e^{s_k\delta^\tau_{\ell r}}\)
 in \eqref{eq:site-symbol} by \(1+s_k\delta^\tau_{\ell r}\).
@@ -1379,7 +1396,7 @@ For the true symbols, \eqref{eq:site-bounds}, \eqref{eq:other-bounds}
 and \eqref{eq:grid} bound the additional error on band \(K\) by
 \[
  C\|u\|_{\mathcal X}\sum_\ell K^4h_\ell^*(1+X_\ell)
-              (N^{-14}+N^{24}b^{-d})R_\ell(K).
+              (N^{-14}+N^{24}b^{-d_*})R_\ell(K).
 \]
 This proves \eqref{eq:linear} by \eqref{eq:hstar} and \eqref{eq:envsum}.
 Here and below we sum within each band before taking the supremum.
@@ -1388,11 +1405,11 @@ Local uniform convergence in \(\xi\) justifies the band integrals.
 \subsection{The nonlinear correction}
 Write \(\|\cdot\|=\|\cdot\|_{\mathcal X}\) and
 \(\mathcal E(z,u)=\mathcal Q(z,\mathcal L u)-\mathcal D u\).
-For \(\|u\|,\|v\|\le R\) we prove
+For \(|z|\le 1/4\) and \(\|u\|,\|v\|\le R\) we prove
 \begin{align}
  \|\mathcal E(z,0)\|&\ll N^{10}|z|^2,\label{eq:error0}\\
  \|\mathcal E(z,u)-\mathcal E(z,v)\|
-    &\ll N^{10}(\|u\|+\|v\|+|z|^2)\|u-v\|. \label{eq:lipschitz}
+    &\ll N^{10}(2R+|z|^2)\|u-v\|. \label{eq:lipschitz}
 \end{align}
 For \(u=0\) the factor in \eqref{eq:Q} after division by \(s_\xi\)
 is \(e_{gm}/s_\xi\). In a last class, \(|m|\gg M_\ell\) gives
@@ -1421,21 +1438,24 @@ The difference of the nonlinear factors after division by \(s_\xi\) is
 \[
  (d-d')\int_0^1\big[(e^{s_\xi d_t}-1)+e_{gm}(z)e^{s_\xi d_t}\big]\,dt .
 \]
-It vanishes off the classes in \eqref{eq:L}. On them,
-\((1+K)|d_t|\ll NR(1+X_\ell)\).
-Using \(e^w-1=w\int_0^1e^{vw}\,dv\) and \eqref{eq:Lbound}, its
-seminorm is at most
+It vanishes off the classes in \eqref{eq:L}. On a class,
+\eqref{eq:Lbound} gives \((1+K)|d_t|\ll NR(1+X_\ell)\).
+For \(\xi\in J_K\) and \(|w-\xi|\le K/64\), we have
+\(|s_w|\ll K\), so \(|s_wd_t|\le1+X_\ell\) for large \(N\).
+Use \(|e^\zeta-1|\le |\zeta|e^{|\zeta|}\), \(|e_{gm}(z)|\ll |z|^2\)
+and \eqref{eq:Lbound} for \(d-d'\).
+The integral is entire in \(w\). Cauchy's estimates give
 \[
- \frac{C\|u-v\|}{\av g^2}
- \left[(1+K)(h_\ell^*)^2(\|u\|+\|v\|)+|z|^2h_\ell^*\right]
-                    (1+X_\ell)^4e^{CX_\ell}.
+ \frac{C\|u-v\|h_\ell^*}{\av g^2}
+ N(2R+|z|^2)(1+X_\ell)e^{X_\ell}.
 \]
-Multiply by the symbol bound \(CN^5 R_\ell(K)\).
-Since \(K^4(1+K)(h_\ell^*)^2\ll N^5(1+X_\ell)^5\),
-\eqref{eq:grid}, \eqref{eq:hstar} and \eqref{eq:envsum}
-give \eqref{eq:lipschitz}.
+Multiply by the class bound \(CN^5 R_\ell(K)\).
+The grid estimate \eqref{eq:grid} costs \(C(1+X_\ell)\).
+By \eqref{eq:hstar}, the factor \(K^4 h_\ell^*\) costs at most
+\(N^4(1+X_\ell)^4\). Summing by \eqref{eq:envsum} gives
+\eqref{eq:lipschitz}.
 
-For \(|z|\le N^{-16}\), iterate \(u\mapsto u-\mathcal Q(z,\mathcal L u)\)
+For \(|z|<N^{-16}\), iterate \(u\mapsto u-\mathcal Q(z,\mathcal L u)\)
 from zero. By \eqref{eq:linear} and \eqref{eq:lipschitz} this map
 has Lipschitz constant \(O(N^{-10})<1/2\) on the ball.
 It moves zero by at most \(CN^{-22}<R/2\).
@@ -1515,46 +1535,30 @@ For real \(z\), \(B_z(-q)=\overline{B_z(q)}\), so the coefficients
 are real. This proves Lemma~\ref{lem:power} and completes the
 construction.\hfill\(\square\)
 
-\clearpage
 \section*{Formal verification}
-The \href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/tree/99bc944713285b58abdd49e3f7e548c553d2029d}{Lean~4 repository
-\texttt{JALB-epsilon/non-gaussian-walk-lean} (commit \texttt{99bc944})}
-defines \texttt{Theorem11} in \texttt{Theorem11.lean}.
-For each sufficiently large \(j\), \texttt{PaperLaw} requires one
-law for all positive integers \(n\). It specifies the atoms,
-asymmetry, the product-measure integrals in \eqref{eq:question},
-the Gaussian moments and the divergent absolute moment.
+The \href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/tree/a2171a375185847e8bfab22c8e4d7166fed66915}{Lean~4 proof in
+\texttt{JALB-epsilon/non-gaussian-walk-lean}} (commit \texttt{a2171a3})
+establishes Theorem~\ref{thm:law}. The declaration
+\href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/a2171a375185847e8bfab22c8e4d7166fed66915/CircleEvidence.lean}{\texttt{harmonic\_construction}}
+constructs the harmonic data for every sufficiently large \(j\).
+These data yield Lemma~\ref{lem:returns}. The proof of \href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/a2171a375185847e8bfab22c8e4d7166fed66915/Counterexample.lean}{\texttt{theorem11}}
+combines it with Lemmas~\ref{lem:central} and~\ref{lem:side}.
 
-Lean proves Lemmas~\ref{lem:central} and~\ref{lem:side} as
-\href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/99bc944713285b58abdd49e3f7e548c553d2029d/CentralConclusion.lean}{\texttt{Central.central\_lemma}}
-and \href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/99bc944713285b58abdd49e3f7e548c553d2029d/SideLemma.lean}{\texttt{Side.side\_lemma}}.
-The formal proof of Theorem~\ref{thm:law} is conditional.
-The declaration \href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/99bc944713285b58abdd49e3f7e548c553d2029d/Reductions.lean}{\texttt{theorem11\_of\_harmonics}}
-requires \texttt{HarmonicConstruction} for all sufficiently large \(j\).
-This hypothesis supplies the measure, grids and corrections satisfying
-the equations and bounds of Sections~\ref{sec:harmonics}--\ref{sec:continuous}.
-
-A second reduction,
-\href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/99bc944713285b58abdd49e3f7e548c553d2029d/BandConstruction.lean}{\texttt{theorem11\_of\_band\_estimates}},
-proves both fixed-point arguments. It assumes compatible grid
-realizations, a uniform bound on the integer-frequency error and
-quantitative estimates for the correction on the real line.
-Lean also verifies the
-\href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/99bc944713285b58abdd49e3f7e548c553d2029d/docs/Construction.md}{grid construction,
-the positive layers and the bounds in \eqref{eq:other}} under
-the stated displacement conditions. The estimates for the full
-integer and real frequency maps remain to be assembled.
-
-The \href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/99bc944713285b58abdd49e3f7e548c553d2029d/CHECKS.md}{verification guide}
-gives the pinned Lean and mathlib versions, build commands and
-kernel checks. The script \texttt{docs/ReadTheorem.lean} displays
-the \href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/99bc944713285b58abdd49e3f7e548c553d2029d/verification/statements.txt}{hypotheses, conclusions and transitive axioms}.
+\href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/a2171a375185847e8bfab22c8e4d7166fed66915/PlainStatement.lean}{\texttt{PlainStatement.lean}}
+states the result using only Lean and mathlib definitions. It gives
+the product integrals in \eqref{eq:question} and the rescaled
+identity \(\E|S_n|=\sqrt n\) on a single infinite product space.
+The \href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/a2171a375185847e8bfab22c8e4d7166fed66915/docs/ProofMap.md}{proof map} relates the formal argument to
+the paper. The \href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/a2171a375185847e8bfab22c8e4d7166fed66915/CHECKS.md}{verification guide} gives build commands
+for Lean~4.29.0-rc3 and mathlib \texttt{e8ea1af}. The
+\href{https://github.com/JALB-epsilon/non-gaussian-walk-lean/blob/a2171a375185847e8bfab22c8e4d7166fed66915/verification/statements.txt}{axiom reports} list only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 
 \section*{Acknowledgments}
 The author thanks Professor Philip Ernst for suggesting the
 problem of Braverman, Mallows and Shepp.
 
-\section*{Statement on AI use}
+\smallskip\noindent\emph{Statement on AI use.}
 The author proposed the initial approaches, directed the
 investigation and developed the construction and proof in close
 collaboration with OpenAI's Astra models (\mbox{GPT-6.2} and
@@ -1568,6 +1572,12 @@ OpenAI Codex (GPT-6) assisted with the literature search, drafted
 and revised the exposition, and developed the Lean formalization.
 
 \begin{thebibliography}{9}
+
+\bibitem{Br}
+M. Braverman,
+\href{https://doi.org/10.1007/BF02213367}{A characterization of probability
+distributions by moments of sums of independent random variables},
+\emph{J. Theoret. Probab.} \textbf{7} (1994), 187--198.
 
 \bibitem{BMS}
 M. Braverman, C. Mallows and L. Shepp,
