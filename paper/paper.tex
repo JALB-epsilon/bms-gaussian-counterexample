@@ -5,7 +5,7 @@
 \usepackage{microtype,xcolor}
 \definecolor{ink}{HTML}{10505B}
 \usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
-\hypersetup{pdftitle={Gaussian mean absolute displacement from atomic steps},
+\hypersetup{pdftitle={First absolute moments of partial sums do not characterize the Gaussian law},
  pdfauthor={Jose Antonio Lara Benitez},
  pdfsubject={Characterization of probability laws by absolute moments of sums}}
 \setlength{\emergencystretch}{1.4em}
@@ -27,14 +27,22 @@
 \newcommand{\av}[1]{\langle #1\rangle}
 \renewcommand{\Re}{\operatorname{Re}}
 \renewcommand{\Im}{\operatorname{Im}}
-\title[Gaussian mean absolute displacement]{Gaussian mean absolute displacement\\from atomic steps}
-\DeclareRobustCommand{\affiliations}{\normalfont\small
- Lawrence Berkeley National Laboratory (LBL)\\
- Department of Statistics, University of California, Berkeley\\
- International Computer Science Institute (ICSI)}
-\author[Jose Antonio Lara Benitez]{Jose Antonio Lara Benitez\\[5pt]\affiliations}
-\thanks{Correspondence to Jose Antonio Lara Benitez,
+\title[First absolute moments of partial sums]{First absolute moments of partial sums\\do not characterize the Gaussian law}
+\author{Jose Antonio Lara Benitez}
+\thanks{Lawrence Berkeley National Laboratory (LBL), Department of Statistics at the
+University of California, Berkeley, and International Computer Science Institute (ICSI).
 \href{mailto:jlarabenitez@lbl.gov}{\texttt{jlarabenitez@lbl.gov}}.}
+\makeatletter
+\renewcommand{\@settitle}{%
+  \begingroup\centering\normalfont\fontsize{19}{22}\selectfont
+  \bfseries\@title\par\endgroup}
+\renewcommand{\@setauthors}{%
+  \begingroup\centering\normalfont
+  \vspace{12pt}{\large\authors\par}
+  \vspace{3pt}{\small\itshape LBL \enspace\(\cdot\)\enspace
+     UC Berkeley \enspace\(\cdot\)\enspace ICSI\par}
+  \endgroup}
+\makeatother
 \date{}
 \subjclass[2020]{Primary 60E10, 60G50. Secondary 60B15, 60E05.}
 \keywords{Absolute moments, characteristic functions, Gaussian characterization, random walks}

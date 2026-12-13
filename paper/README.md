@@ -1,4 +1,4 @@
-# Gaussian mean absolute displacement from atomic steps
+# First absolute moments of partial sums do not characterize the Gaussian law
 
 **[Read the paper](paper.pdf)** · [Reading notes](Reading_notes.md) · [Lean proof](../lean/README.md) · [Research record](../transparency/README.md)
 
@@ -8,9 +8,9 @@ Lawrence Berkeley National Laboratory · Department of Statistics, University of
 
 ## Reading guide
 
-Theorem 1 states the counterexample. Corollary 1 gives the $\sqrt n$ normalization. The first paragraph above the theorem cites [Enstad, Jakobsen and Luef, p. 189](https://comptes-rendus.academie-sciences.fr/mathematique/item/10.1016/j.crma.2018.12.004.pdf#page=2) at the definition of $\mathbb Z[1/5]$. Page 2 explains the character associated with $7/25$. Appendix A gives the finite sums.
+Page 1 contrasts two experiments that agree on every mean absolute sum. It gives the 1995 question, explains the collaboration behind the answer and cites [Enstad, Jakobsen and Luef, p. 189](https://comptes-rendus.academie-sciences.fr/mathematique/item/10.1016/j.crma.2018.12.004.pdf#page=2) at the definition of $\mathbb Z[1/5]$. Page 2 explains the character associated with $7/25$. Page 3 defines Euler's gamma function and uses equation (1.3) to motivate the power law. Appendix A derives the character formulas from finite sums.
 
-Section 2.2 proves Theorem 1. Equation (2.9) gives the probability of each step. Sections 3–10 establish the three estimates used in that proof.
+Page 4 states Theorem 1 and proves Corollary 1 in the $\sqrt n$ normalization. The proof of Theorem 1 starts on that page in Section 2.2. Equation (2.9) gives the probability of each step. Sections 3–10 establish the three estimates used in that proof.
 
 ## Editable sources
 
@@ -19,8 +19,8 @@ Compile [paper.tex](paper.tex) in this directory. It contains the title, author 
 | File | Contents |
 |---|---|
 | [00_Abstract.tex](00_Abstract.tex) | Abstract |
-| [01_Introduction.tex](01_Introduction.tex) | Introduction, Theorem 1, Corollary 1 and the proof idea |
-| [02_Step_law.tex](02_Step_law.tex) | Step probabilities and proof of Theorem 1 |
+| [01_Introduction.tex](01_Introduction.tex) | The 1995 problem, the two experiments and the idea of the proof |
+| [02_Step_law.tex](02_Step_law.tex) | Theorem 1, Corollary 1, proof and step probabilities |
 | [03_Central_and_side_intervals.tex](03_Central_and_side_intervals.tex) | Central cancellation and side correction |
 | [04_Return_frequencies.tex](04_Return_frequencies.tex) | Returns at powers of five |
 | [05_Harmonic_equations.tex](05_Harmonic_equations.tex) | The periodic factor and its Fourier coefficients |

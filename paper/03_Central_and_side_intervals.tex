@@ -1,6 +1,12 @@
 % !TeX root = paper.tex
 \section{The central and side intervals}\label{sec:local}
 
+The returns in \eqref{eq:split} contribute a factor \(n^{-J}\)
+by \eqref{eq:returns}. We first reproduce that factor near
+zero by using \eqref{eq:gamma} to turn multiplication by \(n^{-J}\)
+into convolution. We then correct the remaining errors on a side
+interval by varying a phase.
+
 \subsection{Inverse levels at the origin}
 \begin{proof}[Proof of Lemma~\ref{lem:central}]
 For an even profile \(0\le\Phi\le1\) nonincreasing on
@@ -16,7 +22,7 @@ Integration over levels gives
 The two intervals at each level are nested. For the profile below,
 \(V_*(u)\sim\sqrt{2u}\) at zero. Thus the absolute integral of the
 weighted indicator difference is \(O(u^{-1/2})\) at small levels,
-which justifies Fubini's theorem. Convolution with
+which justifies Fubini's theorem. By \eqref{eq:gamma}, convolution with
 \(u^{J-1}/\Gamma(J)\) on \(u>0\) multiplies a Laplace transform by
 \(n^{-J}\). To cancel the two terms in \eqref{eq:central}, we solve
 \begin{equation}\label{eq:volterra}
@@ -24,7 +30,10 @@ which justifies Fubini's theorem. Convolution with
        =\frac{\kappa}{\Gamma(J)}\int_0^u(u-s)^{J-1}V(s)\,ds .
 \end{equation}
 
-Put \(\beta=J+1\) and \(V(u)=\sqrt{2u}\,H_0(\kappa u^\beta)\). Then
+For \(V(s)\) of order \(\sqrt{s}\), the right side has order
+\(\kappa u^{J+1/2}\). Relative to \(1/\sqrt{2u}\) the change
+is of order \(\kappa u^{J+1}\). Put \(\beta=J+1\) and
+\(V(u)=\sqrt{2u}\,H_0(\kappa u^\beta)\). Then
 \[
  H_0(z)=\left[1+\frac{2z}{\Gamma(J)}
        \int_0^1(1-r)^{J-1}r^{1/2}H_0(zr^\beta)\,dr\right]^{-1}.

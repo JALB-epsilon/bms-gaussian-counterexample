@@ -1,6 +1,6 @@
 # Proof map for the probability argument
 
-The [introduction](../../paper/01_Introduction.tex) states Theorem 1 and Corollary 1. Their Lean identifiers, `theorem11` and `sqrt_n_walk`, retain the original naming. The [proof in Section 2.2](../../paper/02_Step_law.tex) is the place to compare cancellation and inversion. [Appendix A](../../paper/11_Appendix_5_adic_integers.tex) derives the finite residue formulas used in the construction.
+The [introduction](../../paper/01_Introduction.tex) motivates the construction. [Section 2.1](../../paper/02_Step_law.tex) states Theorem 1 and Corollary 1. Their Lean identifiers, `theorem11` and `sqrt_n_walk`, retain the original naming. The [proof in Section 2.2](../../paper/02_Step_law.tex) is the place to compare cancellation and inversion. [Appendix A](../../paper/11_Appendix_5_adic_integers.tex) derives the finite residue formulas used in the construction.
 
 [PlainStatement.lean](../PlainStatement.lean) gives the main result in standard probability notation. [Theorem11.lean](../Theorem11.lean) defines the shorter form used in the construction. The proof is [`AbsoluteMoment.Atomic.theorem11`](../Counterexample.lean). Its only step is the application of [`theorem11_of_harmonics`](../Reductions.lean) to [`harmonic_construction`](../CircleEvidence.lean).
 

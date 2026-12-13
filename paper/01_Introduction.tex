@@ -1,141 +1,224 @@
 % !TeX root = paper.tex
 \section{Introduction}\label{sec:intro}
 
-A standard Gaussian walk almost surely never returns to the origin
-at a positive integer time. Our walk takes non-Gaussian steps and
-can stay at the origin for any prescribed number of steps. The two
-walks have exactly the same mean distance from the origin at every
-integer time.
+Consider two experiments. In one, we draw independent observations
+from the standard Gaussian law. In the other, we draw them from a
+law concentrated on a known countable set. A single observation tells
+the experiments apart almost surely. Yet the expected distance
+of the sum from zero can be identical in both experiments, no
+matter how many observations we add.
 
-Let \(S_n=X_1+\cdots+X_n\), where the steps are independent copies
-of \(X\). For standard Gaussian steps, \(S_n\) has law \(N(0,n)\),
-so \(\E|S_n|=\sqrt{2n/\pi}\). In 1995, Braverman, Mallows and
-Shepp \cite[Theorem~2.1]{BMS} proved that these means determine
-the step law among symmetric distributions. They asked whether
-symmetry could be dropped \cite[p.~245]{BMS}. In their words,
-``\emph{the general case remains (stubbornly) open}'' \cite[p.~238]{BMS}.
-
-The answer is no. Our steps lie in a rescaled copy of
-\(\Lambda=\Z[1/5]=\{m/5^r:m\in\Z,\ r=0,1,\ldots\}\)
-\cite[p.~189]{EJL}. Every finite set of these fractions has a common
-denominator. The whole set does not. We use the arithmetic of
-the \(5\)-adic integers \cite{Gou} to exploit this distinction.
-
-\begin{theorem}[The counterexample]\label{thm:law}
-For every sufficiently large integer \(j\), there is an asymmetric
-step law of the form
-\[
- \Pr\{X=x/\sigma\}=p_x\quad(x\in\Lambda),\qquad
- \sigma>1,\quad p_x>0,\quad\sum_{x\in\Lambda}p_x=1,
-\]
-for which
+Let \(S_n=X_1+\cdots+X_n\), where the \(X_i\) are independent
+with a common law. Klebanov asked how much of this law one can
+recover from the sequence \((\E|S_n|)_{n\ge1}\) \cite[p.~238]{BMS}.
+For the Gaussian law this question takes a particularly simple
+form. Whenever the \(X_i\) have mean zero and variance one,
+the central limit theorem gives
+\(\E|S_n|/\sqrt n\to\sqrt{2/\pi}\), since the normalized sums
+have bounded second moments. For Gaussian observations
+\(\E|S_n|/\sqrt n\) starts at its limit and never changes. In 1995 Braverman,
+Mallows and Shepp proved that the identities
 \begin{equation}\label{eq:question}
-               \E|S_n|=\sqrt{2n/\pi}\qquad(n\ge1).
+        \E|S_n|=\sqrt{2n/\pi}\qquad(n=1,2,\ldots)
 \end{equation}
-If \(Z\) is standard Gaussian, then
+single out the standard Gaussian among all symmetric laws
+\cite[Theorem~2.1]{BMS}. They asked, ``what if symmetry is
+dropped?'' \cite[p.~245]{BMS}.
+
+They described the recovery of the law as a ``delicate nonlinear inverse
+problem'' and wrote that ``\emph{the general case remains
+(stubbornly) open}'' \cite[p.~238]{BMS}. One of the authors
+suspected that an asymmetric counterexample existed. As they
+observed, the same intuition would have predicted many symmetric
+counterexamples, which their theorem ruled out \cite[p.~245]{BMS}.
+
+Thirty-one years later, we resolve their question with a
+counterexample developed through \mbox{human--AI} collaboration.
+A single asymmetric law satisfies \eqref{eq:question} for every
+\(n\). It assigns probability \(p_0>0\) to zero, so that
+\(\Pr\{S_n=0\}\ge p_0^n\) at every sample size. For any fixed \(k\), we can
+also choose the law to match the first \(k\) ordinary Gaussian
+moments. Its atoms are all the points of \(\sigma^{-1}\Lambda\)
+for a fixed \(\sigma>1\). Here \(\Lambda\) is the additive group
+of fractions with denominators that are powers of five
+\cite[p.~189]{EJL},
 \[
- \E X^k=\E Z^k\quad(1\le k\le 4j+4),
- \qquad \E|X|^{4j+5}=\infty .
+ \Lambda=\Z[1/5]=
+ \left\{\frac{m}{5^r}:m\in\Z,\ r=0,1,2,\ldots\right\}.
 \]
-\end{theorem}
-
-In particular, \(\Pr\{S_n=0\}\ge p_0^n>0\). Each step has variance one,
-so the atom at zero rules out every Gaussian law.
-
-\begin{corollary}\label{cor:sqrt}
-There are asymmetric, non-Gaussian iid steps \(Y_i\) such that
-\(\E|Y_1+\cdots+Y_n|=\sqrt n\) for every \(n\ge1\).
-\end{corollary}
-\begin{proof}
-Fix one law from Theorem~\ref{thm:law} and set \(Y_i=\sqrt{\pi/2}\,X_i\).
-Multiplying \eqref{eq:question} by \(\sqrt{\pi/2}\) gives the identity.
-Each \(Y_i\) has variance \(\pi/2\) and an atom at zero.
-\end{proof}
+Every finite subset of \(\Lambda\) has a common denominator.
+The whole set has none.
 
 \subsection*{The idea of the proof}
-We balance two contributions to the mean distance.
-Write \(\varphi(t)=\E e^{\ii tX}\). The absolute moment
-formula \cite[Eq.~(2.1)]{BMS} gives
+Braverman, Mallows and Shepp identified a difficulty that arises
+when symmetry is lost \cite[p.~245]{BMS}. The characteristic
+function \(\varphi(t)=\E e^{\ii tX_1}\) can then take complex
+values. We exploit precisely this freedom. At frequency \(t\),
+each possible value \(x\) contributes the point \(e^{\ii tx}\)
+on the unit circle, and \(\varphi(t)\) is the average of these
+points. Independence turns addition of observations into
+multiplication of characteristic functions. Applying the identity
+\(\pi|x|=\int_\R(1-\cos(tx))\,dt/t^2\) to \(S_n\) and taking
+expectations therefore gives \cite[Eq.~(2.1)]{BMS}
 \begin{equation}\label{eq:absolute}
  \E|S_n|=\frac1\pi\int_\R
         \frac{1-\Re(\varphi(t)^n)}{t^2}\,dt .
 \end{equation}
-For Gaussian steps, the power \(e^{-nt^2/2}\) concentrates near zero
-as \(n\) grows. We lower the characteristic function slightly near
-zero. This increases the mean distance. To offset the increase we
-make \(\varphi\) return close to \(1\) at large frequencies, where
-even a high power can contribute to the integral.
+Each mean distance averages over all frequencies. A decrease in
+\(\Re(\varphi^n)\) on one interval can go undetected if an increase
+on another interval compensates for it. The same choice of
+\(\varphi\) must achieve this balance for every power \(n\).
 
-\subsection*{The 5-adic idea}
-Consider the step \(7/(25\sigma)\). At frequencies \(2\pi\sigma\),
-\(2\pi\sigma\cdot5\) and \(2\pi\sigma\cdot25\) its phases are
-\(e^{2\pi\ii\,7/25}\), \(e^{2\pi\ii\,2/5}\) and \(1\).
-Each multiplication by five cancels one factor of five.
-At \(2\pi\sigma5^g\), every step \(m/(\sigma5^r)\) with \(r\le g\)
-has phase \(1\). Their total mass tends to one. Hence
+For Gaussian observations, \(\varphi(t)^n=e^{-nt^2/2}\)
+concentrates near zero as \(n\) grows. We change \(\varphi\)
+slightly near zero in a way that increases the mean distance.
+The effect decays as a power of \(n\). To offset it at large
+\(n\), we need a contribution from distant frequencies that
+survives repeated multiplication. This is impossible on any
+region where \(|\varphi|\) stays bounded away from one, since
+the powers there decay exponentially. This is the high-frequency
+restriction in Cram\'er's condition, which figures in
+Braverman's work on uniqueness \cite{Br}. Il'inskii and
+Chistyakov \cite[Theorem~3]{IC} proved Gaussian uniqueness if
+\(\varphi\) is real near zero and
+\(\limsup_{|t|\to\infty}|\varphi(t)|<1\).
+Our construction keeps \(\varphi\) real near zero and makes it
+return arbitrarily close to \(1\) at large frequencies. It therefore shows that the
+high-frequency condition is essential even when the characteristic
+function is real in a neighborhood of zero.
+
+The denominators in \(\Lambda\) produce these returns and let
+us change one average while preserving others. At frequency
+\(2\pi\sigma q\) the atom \(x/\sigma\) contributes the point
+\(e^{2\pi\ii qx}\), which depends only on the fractional part of
+\(qx\). Consider three atoms at three frequencies.
 \[
- \varphi(2\pi\sigma5^g)\longrightarrow1,
- \qquad |\varphi(t)|<1\quad(t\ne0).
+\begin{array}{c|ccc}
+ &\multicolumn{3}{c}{\text{Fractional part of }qx}\\
+ x & q=1 & q=5 & q=25\\ \hline
+ 2/5  & 2/5  & 0   & 0\\
+ 7/25 & 7/25 & 2/5 & 0\\
+12/25 &12/25 & 2/5 & 0
+\end{array}
 \]
-The strict inequality follows because the atoms are dense.
+Transferring mass between the last two rows changes the average
+in the first column while preserving the other two. At \(q=25\)
+all three points coincide at \(1\). More generally, write
+\(x=m/5^r\) with \(r\) minimal. At \(q=5^g\) every atom with
+\(r\le g\) contributes \(1\), and their combined probability
+tends to one. At any fixed nonzero frequency, however, the points
+cannot all coincide because the atoms are dense. Hence
+\[
+ \varphi(2\pi\sigma5^g)\longrightarrow1,\qquad
+ |\varphi(t)|<1\quad(t\ne0).
+\]
 
-The remaining digits let us adjust the returns. For example,
-moving mass among \(2,7,12,17,22\) modulo \(25\) preserves the
-residue \(2\) modulo \(5\). A \(5\)-adic integer \(q\) records
-compatible residues at all depths. Gouv\^ea \cite{Gou} describes
-this arithmetic. Brillinger \cite[\S\S2.1--2.2]{Bril} gives a
-probabilistic introduction to the digits and uniform measure.
+The atoms with \(r>g\) determine how close the average comes to
+\(1\) and from which direction. Their contributions depend only
+on \(m\) modulo \(5^{r-g}\). Choices at different depths must
+agree under reduction. For example, \(7\) modulo \(25\) forces
+\(2\) modulo \(5\). A \(5\)-adic integer records exactly such a
+compatible sequence of residues modulo \(5,25,125,\ldots\)
+\cite{Gou,Bril}. One draw therefore supplies a numerator at
+every depth. Section~\ref{sec:residue} constructs the fractional
+part of \(\sigma X_1\) by adding independent jumps modulo one.
+We draw their numerators from a common distribution on the
+\(5\)-adic units, those integers whose residue modulo \(5\) is
+nonzero. The observations themselves remain real.
 
-The fraction
-\(7/25\) gives the phase \(e^{2\pi\ii\,7[q]_{25}/25}\), where
-\([q]_{25}\) is the residue of \(q\) modulo \(25\).
-This map turns addition into multiplication. Such maps are called
-characters. Every continuous character of \(\Z_5\) arises this
-way from a unique fraction in \(\Lambda\) modulo one, as Enstad,
-Jakobsen and Luef show \cite[p.~190]{EJL}. For the general theory
-see Taibleson \cite[Ch.~II, \S6]{Tai}. Appendix~\ref{sec:adic}
-derives the formulas we use from finite sums.
+For instance, \(7/25\) assigns to \(q\in\Z_5\) the point
+\(e^{2\pi\ii\,7[q]_{25}/25}\), where \([q]_{25}\) denotes
+reduction modulo \(25\). This map takes addition to multiplication
+on the circle. Every continuous \emph{additive character} of
+\(\Z_5\) arises in this way from one element of \(\Lambda\)
+modulo one \cite[p.~190]{EJL}. Appendix~\ref{sec:adic} derives
+these formulas from finite sums. See also Brillinger
+\cite[\S\S2.1--2.2]{Bril} and Taibleson \cite[Ch.~II, \S6]{Tai}.
 
-\subsection*{Exact agreement at every time}
-Section~\ref{sec:residue} uses one law on the \(5\)-adic units
-to control all the returns. A return of height \(e^{-\lambda}\)
-contributes a factor \(e^{-n\lambda}\). Fivefold changes in
-frequency scale the rates geometrically. In the resulting sum
-over all scales, a change of time shifts the scale index by one.
-This produces a power law times a periodic function of \(\log n\)
-(Section~\ref{sec:harmonics}, see also \cite{FGD}).
-We need this periodic factor to be constant. With real exponential rates, this would
-force an atomic measure on the circle to be uniform. Asymmetry
-allows complex conjugate rates. Sections~\ref{sec:prescribe}--\ref{sec:discrete}
-construct them. Sections~\ref{sec:continuous} and~\ref{sec:coeff}
-account for the variation of \(t^{-2}\) across each return interval.
+The denominators determine where the returns occur. The masses
+of the atoms determine how long each return affects the sums.
+A value \(e^{-\lambda}\), with \(\lambda>0\), contributes
+\(e^{-n\lambda}\) at sample size \(n\). The smaller the rate
+\(\lambda\), the longer the contribution lasts.
 
-Lemmas~\ref{lem:returns} and~\ref{lem:central} balance the returns
-against the change near zero up to an exponentially small error.
-We adapt the disjoint intervals of Il'inskii and Chistyakov
-\cite[Example~1 and Lemma~2]{IC} to remove the errors for all
-\(n\) with one function (Lemma~\ref{lem:side}). The proof in
-Section~\ref{sec:proof} gives the step probabilities in \eqref{eq:mass}.
-It keeps each probability positive by controlling the error relative
-to the mass of its residue class.
+\newpage
+To obtain a power law, first allow the rate to vary continuously.
+Let \(s>0\) be the rescaled sample size and write \(\Gamma(z)=\int_0^\infty e^{-u}u^{z-1}\,du\)
+for Euler's gamma function, defined here for \(\Re z>0\).
+For each \(J>0\), the substitution \(u=s\lambda\) gives
+\begin{equation}\label{eq:gamma}
+ \frac1{\Gamma(J)}
+ \int_0^\infty e^{-s\lambda}\lambda^{J-1}\,d\lambda
+     =s^{-J}\qquad(s>0).
+\end{equation}
+We need this power from countably many frequencies. Along \(q=5^gm\),
+for fixed \(m\) prime to \(5\), we make the rates decrease
+geometrically. A model with one return at each scale gives
+\[
+ D(s)=\sum_{g\in\Z}5^{-2g}e^{-s\rho^g},\qquad
+ s>0,\quad 0<\rho<1,\quad \rho^J=5^{-2}.
+\]
+The weights come from \(t^{-2}\) in \eqref{eq:absolute}.
+Only \(g\ge0\) corresponds to integer frequencies. Extending the
+sum to \(g<0\) makes the scaling exact at the cost of an error
+that decays exponentially as \(s\) grows. Replacing \(s\) by \(s/\rho\) shifts the index by one and gives
+\(D(s/\rho)=5^{-2}D(s)\). Thus \(s^JD(s)\) repeats whenever
+\(\log s\) increases by \(\log(1/\rho)\). Such oscillations are
+common in sums over geometric scales \cite{FGD}. To balance
+the change near zero we need a pure power of \(s\), so we must
+remove every oscillation.
 
-\subsection*{Related results}
-The characterization problem goes back to Klebanov
-\cite[p.~238]{BMS}. Braverman \cite{Br} studied uniqueness
-under analyticity and Cram\'er's condition.
-Il'inskii and Chistyakov \cite[Theorem~3]{IC} proved Gaussian
-uniqueness when \(\varphi\) is real near zero and
-\(\limsup_{|t|\to\infty}|\varphi(t)|<1\). Our example retains
-the first property. The returns show that the second is essential.
-The absolutely continuous case remains open.
-For other sequences of mean absolute displacements, even symmetric
-laws can fail to be unique \cite[Examples~1 and~2]{IC}.
+For positive real rates, each integer \(m\) prime to
+\(5\) contributes a rescaled copy of the same pattern, shifted
+in \(\log s\). Exact cancellation
+would require the distribution of the shifts, with their positive
+weights, to be uniform on a circle (Section~\ref{sec:harmonics}).
+A countable collection of shifts cannot have this distribution.
+Asymmetry allows conjugate pairs of complex rates, whose average
+contribution is
+\[
+ \tfrac12\big(e^{-n(a+\ii b)}+e^{-n(a-\ii b)}\big)
+             =e^{-na}\cos(nb).
+\]
+The cosine can have either sign even though all probabilities
+are positive. We use this freedom to remove the oscillations.
+Averaging over \(M\) equally spaced shifts cancels the first
+\(M-1\) harmonics. We choose increasingly fine grids of shifts
+and use the imaginary parts of the rates to control which grid
+contributes most to each harmonic.
 
+The integral in \eqref{eq:absolute} sees whole intervals around
+the returns. We extend the cancellation from their centers to the
+intervals, accounting for the variation of \(t^{-2}\). The leading
+term from the returns is then a power of \(n\) times a common
+integral. We choose the change near zero to produce exactly the
+opposite term. This leaves an exponentially small error for each
+\(n\). A separate interval removes all the errors at once. The
+identity \((e^{\ii\theta})^n=e^{\ii n\theta}\) suggests how.
+We vary the phase using one sine series. To first order the
+\(n\)-th power selects the \(n\)-th coefficient. Section~\ref{sec:local}
+controls the interactions among coefficients and solves the
+equations together. This use of disjoint intervals builds on
+Il'inskii and Chistyakov \cite[Example~1 and Lemma~2]{IC}.
+
+It remains to turn this Fourier construction into the second
+experiment. Inverting the function gives a candidate mass for
+each \(x/\sigma\). Group these points by the fractional part of
+\(x\). Some groups have arbitrarily small probability, so even
+a small absolute error could erase an entire group. The
+\(5\)-adic estimates control the errors relative to the mass of
+each group. This ensures that every atom retains positive mass.
+Section~\ref{sec:law} gives the law and proves \eqref{eq:question}.
+The later sections establish the estimates used in that proof.
+
+For other sequences of mean distances, even two symmetric laws
+can agree at all integer times \cite[Examples~1 and~2]{IC}.
 In continuous time, Peligrad and Utev \cite[Corollary~2]{PU}
 proved that a process starting at zero with independent increments
 has Brownian finite-dimensional distributions if its mean absolute
-increments agree with those of Brownian motion on every subinterval
-of \([0,1]\).
+increments match those of Brownian motion on every subinterval
+of \([0,1]\). Our example is purely atomic. Whether
+\eqref{eq:question} characterizes the Gaussian among absolutely
+continuous laws remains open.
 
-The author and AI systems developed the proof together.
-The research record documents the approaches they tested.
+\clearpage

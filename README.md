@@ -1,4 +1,4 @@
-# Gaussian mean absolute displacement from atomic steps
+# First absolute moments of partial sums do not characterize the Gaussian law
 
 **Jose Antonio Lara Benitez**
 
@@ -6,13 +6,15 @@ Lawrence Berkeley National Laboratory · Department of Statistics, University of
 
 **[Read the paper (PDF)](paper/paper.pdf)** · [Introduction](paper/01_Introduction.tex) · [Proof of Theorem 1](paper/02_Step_law.tex) · [References](paper/14_References.tex)
 
-A walk with non-Gaussian steps can have the same mean absolute displacement as a standard Gaussian walk at every positive integer time. For one asymmetric, purely atomic step law,
+In 1995 [Braverman, Mallows and Shepp](https://doi.org/10.1137/1140027) proved Gaussian uniqueness under symmetry and asked whether symmetry could be dropped. The paper gives a counterexample. For independent copies of a single asymmetric, purely atomic random variable,
 
 $$
 \mathbb E|X_1+\cdots+X_n|=\sqrt{2n/\pi}\qquad(n\ge1).
 $$
 
-The step has variance one and positive mass at zero. Multiplying the steps by $\sqrt{\pi/2}$ gives the original sequence $\sqrt n$. Corollary 1 proves this directly. For each finite moment order we can choose the law to match the standard Gaussian through that order.
+Each summand has variance one and positive mass at zero. Multiplying the summands by $\sqrt{\pi/2}$ gives the original sequence $\sqrt n$. For any prescribed finite order we can also match the standard Gaussian moments through that order.
+
+The [introduction](paper/01_Introduction.tex) explains the two experiments and the arithmetic of the atoms. Theorem 1, Corollary 1 and the start of the [proof](paper/02_Step_law.tex) appear on page 4. Equation (2.9) gives the individual masses.
 
 ## Contents
 

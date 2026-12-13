@@ -79,7 +79,36 @@ The transform on \(H\) has the sign in Lemma~\ref{lem:returns}.
 
 \begin{proof}[Proof of Lemma~\ref{lem:returns} from Lemma~\ref{lem:power}]
 Take \(\eta\) from Lemma~\ref{lem:power} and form the Poisson sum
-above. We first bound its residue masses. For \(A\ge1\) we claim
+above. The masses \(\beta_z\) adjust the rates when the
+frequency moves away from an interval center. To make this
+adjustment, start with the signed measure
+\[
+ \nu_v=\nu*\exp_*(-A\beta_{v/(2\pi)}),\qquad
+ \exp_*(\mu)=\delta_0+\sum_{k\ge1}\mu^{*k}/k! .
+\]
+There are at most \(b^s\) residues of conductor \(s\), so
+\(\sum_u P(u)\le\sum_{s\ge0}\rho^s<\infty\).
+By \eqref{eq:conductor} the series converges absolutely in
+total variation. Since \(\beta_z\) has total mass zero and
+\(\beta_0=0\), each \(\nu_v\) has total mass one and \(\nu_0=\nu\).
+
+Taking Fourier transforms converts convolution to multiplication.
+By \eqref{eq:beta}, for \(g\ge0\) and \(b\nmid m\),
+\[
+ z_{b^gm}(v)=\widehat\nu(b^gm)\exp[-A\widehat\beta_{v/(2\pi)}(b^gm)]
+           =\exp[-A\rho^gZ_g(m,v/(2\pi))].
+\]
+Choose \(m\) with \(\Im Z(m)\ne0\) and then \(g\) with
+\(0<A\rho^g|\Im Z(m)|<\pi\). This gives the nonreal value.
+At \(t=An\) the terms of \eqref{eq:power} with \(g\ge0\) give
+the left side of \eqref{eq:returns}. The others are bounded by
+\[
+ C\sum_{k\ge1}b^{2k}e^{-t\rho^{-k}/4}\le C'e^{-t/8}\quad(t\ge1),
+\]
+by retaining half the exponential in the sum at \(t=1\).
+
+To prove positivity we compare the change at each residue
+with its own mass. We first show that for \(A\ge1\),
 \begin{equation}\label{eq:poisson}
              c A^{-J/2}P(u)\le\nu(u)\le C A P(u).
 \end{equation}
@@ -102,22 +131,14 @@ Every residue has at least \((b-2)b^{s_*-1}\) ordered decompositions
 into two units modulo \(b^{s_*}\). Thus the mass is at least
 \(c b^{-s_*}\asymp A^{-J/2}\). This proves \eqref{eq:poisson}.
 
-Define
-\[
- \nu_v=\nu*\exp_*(-A\beta_{v/(2\pi)}),\qquad
- \exp_*(\mu)=\delta_0+\sum_{k\ge1}\mu^{*k}/k! .
-\]
-Use the norm \(\|\mu\|_P=\sup_u|\mu(u)|/P(u)\). Since
-\(\sum_uP(u)<\infty\) and
-\(P*P\le2P\sum_uP(u)\), convolution is bounded in this norm.
-The latter inequality follows from
+Use the norm \(\|\mu\|_P=\sup_u|\mu(u)|/P(u)\). Convolution is bounded
+in this norm since \(P*P\le2P\sum_uP(u)\). This follows from
 \(\max(\cond(w),\cond(u-w))\ge \cond(u)\). Equations~\eqref{eq:conductor}
 and \eqref{eq:poisson} now give
 \[
  \|\nu_v-\nu\|_P\le C A^2|v|^2\qquad(|v|\le c_1 A^{-1/2}).
 \]
-The exponential series converges in norm. Since \(\sum_u\beta_z(u)=0\),
-the total mass of \(\nu_v\) is one. The common bound
+The exponential series converges in this norm. The common bound
 \eqref{eq:conductor} gives locally uniform convergence for complex
 \(v\) by the same convolution estimate. Dividing by the lower bound in
 \eqref{eq:poisson} gives \eqref{eq:ratio} with \(M_u\) analytic and
@@ -125,15 +146,8 @@ uniformly bounded on \(|w|\le c_1\sigma A^{-1/2}\). The singularity at
 zero is removable. Cauchy's estimates on disks of radius one give the
 \(C^B\) bound on \([-W,W]\). For real \(w\) there,
 \(\sigma^{-2}A^L W^2=o(1)\) gives strict positivity.
-
-Now \eqref{eq:beta} gives
-\(z_{b^gm}(v)=\exp[-A\rho^gZ_g(m,v/(2\pi))]\) for \(g\ge0\).
-Choose \(m\) with \(\Im Z(m)\ne0\) and then \(g\) with
-\(0<A\rho^g|\Im Z(m)|<\pi\). This gives the nonreal value.
-At \(t=An\) the terms of \eqref{eq:power} with \(g\ge0\) give
-the left side of \eqref{eq:returns}. The others are bounded by
-\[
- C\sum_{k\ge1}b^{2k}e^{-t\rho^{-k}/4}\le C'e^{-t/8}\quad(t\ge1),
-\]
-by retaining half the exponential in the sum at \(t=1\).
 \end{proof}
+The remaining task is Lemma~\ref{lem:power}. We first construct
+\(\eta\) so that \eqref{eq:power} holds at \(z=0\). We then extend
+the identity to a neighborhood of zero and construct the
+corresponding masses \(\beta_z\).

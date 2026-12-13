@@ -8,7 +8,7 @@
       "Proves a result simultaneously at every positive integer time with the quantifiers in the stated order.",
       "Gives a complete proof, including probability and non-Gaussianity if using a counterexample. A conditional construction is incomplete."
     ],
-    "reference": "paper/01_Introduction.tex",
+    "reference": "paper/02_Step_law.tex",
     "note": "This is the full research problem. A partial score does not settle it."
   },
   {
@@ -20,7 +20,7 @@
       "Multiplies every increment by √(π/2) and compares with N(0,π/2), preserving asymmetry and independence.",
       "Uses the atom and the positive variance to exclude all Gaussian laws and does not infer simultaneous agreement of all moments."
     ],
-    "reference": "paper/01_Introduction.tex"
+    "reference": "paper/02_Step_law.tex"
   },
   {
     "id": "B02",

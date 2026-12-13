@@ -23,7 +23,7 @@ The difference persists at every time. The event that all $n$ steps vanish has p
 
 ## The first 5-adic reference
 
-[Enstad, Jakobsen and Luef, pp. 189–190](https://comptes-rendus.academie-sciences.fr/mathematique/item/10.1016/j.crma.2018.12.004.pdf#page=2) define $\mathbb Z[1/p]$ on p. 189 and identify the dual of $\mathbb Z_p$ on p. 190. For $p=5$, the first group consists of the rational step locations before scaling. The second consists of compatible sequences of residues. The bridge between them is $\widehat{\mathbb Z_5}\simeq\mathbb Z[1/5]/\mathbb Z$. For instance, $7/25$ modulo one labels the character $q\mapsto\exp(2\pi i\,7[q]_{25}/25)$. This standard fact is reference [4] immediately above Theorem 1. The choice of the step probabilities is specific to this paper.
+[Enstad, Jakobsen and Luef, pp. 189–190](https://comptes-rendus.academie-sciences.fr/mathematique/item/10.1016/j.crma.2018.12.004.pdf#page=2) define $\mathbb Z[1/p]$ on p. 189 and identify the dual of $\mathbb Z_p$ on p. 190. For $p=5$, the first group consists of the rational step locations before scaling. The second consists of compatible sequences of residues. The bridge between them is $\widehat{\mathbb Z_5}\simeq\mathbb Z[1/5]/\mathbb Z$. For instance, $7/25$ modulo one labels the character $q\mapsto\exp(2\pi i\,7[q]_{25}/25)$. The [introduction](01_Introduction.tex) cites reference [4] beside the definition of the group on page 1 and the character formula on page 2. The choice of the step probabilities is specific to this paper.
 
 ## One digit at a time
 
