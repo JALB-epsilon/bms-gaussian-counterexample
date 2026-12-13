@@ -12,7 +12,7 @@ The 30 November idea map, the later ledger and the final paper have different da
 
 ## Attribution
 
-The author reports developing the ideas with OpenAI Astra and Anthropic Claude Fable, using several versions of Opus, Gemini Carbon and Gemini Neon, and groups of Astra, Opus and Neon agents. Fable also helped with the literature. OpenAI Codex contributed to the formalization, exposition, literature checks and verification. The [paper](../../paper/paper.pdf) contains the full acknowledgment.
+The author reports developing the ideas with OpenAI Astra and Anthropic Claude Fable 5 and 5.2, using several versions of Opus, Gemini Carbon and Gemini Neon, and groups of Astra, Opus and Neon agents. Fable also helped with the literature. OpenAI Codex contributed to the formalization, exposition, literature checks and verification. The [paper](../../paper/paper.pdf) contains the full acknowledgment.
 
 The table below counts labels, not agents. The names in the left column were inferred only from explicit prefixes, with the variants listed in [the indexing code](check_originals.py). A prefix may denote a contributor, a reviewer, an imported result or a local naming convention. It cannot identify an exact model version or training state.
 

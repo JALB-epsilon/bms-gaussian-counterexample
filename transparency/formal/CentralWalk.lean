@@ -1,4 +1,5 @@
 import CentralLimit
+import RealMoments
 import CircleEvidence
 
 /-!
@@ -18,11 +19,13 @@ noncomputable section
 namespace CentralWalk
 
 /-- The law of Theorem 1, the local equivalent for its characteristic
-function, and the two asymptotics of Section 3 hold together. -/
-theorem walk_asymptotics :
+function, all finite real orders below the cutoff, and both asymptotics of Section 3 hold together. -/
+theorem walk_with_moments :
     ∀ᶠ j : ℕ in atTop, ∃ (D : ℝ → ℝ) (cD : ℝ), 0 < cD ∧
       ∀ᶠ σ : ℝ in atTop, 1 < σ ∧ ∃ μ : ProbabilityMeasure ℝ,
         PaperLaw j σ μ ∧
+        (∀ s : ℝ, 0 ≤ s → s < 4*(j:ℝ)+5 →
+          Integrable (fun x : ℝ => |x|^s) (μ : Measure ℝ)) ∧
         (∀ᶠ t in 𝓝 0, charFun (μ : Measure ℝ) t = (center j D cD σ t : ℂ)) ∧
         0 < loss (order j) (kappa j cD σ) ∧
         ((fun t => charFun (μ : Measure ℝ) t - (Real.exp (-t^2/2) : ℂ)) ~[𝓝 0]
@@ -61,7 +64,7 @@ theorem walk_asymptotics :
     (fun n hn => (hres n hn).1) rows
   rw [range_loc_fiveRep] at hp
   have hg := hp.paper.central_germ hfit.pos hν.data hΦ.continuous hΦ.origin
-  refine ⟨hfit.big,μ,?_,hg,hloss,?_,hm,hi⟩
+  refine ⟨hfit.big,μ,?_,?_,hg,hloss,?_,hm,hi⟩
   · have he (k : ℕ) := scaled_mass_integrable_pow_iff (x := loc fiveRep)
       (hd.mass_pos hfit.pos hw) (inv_ne_zero hfit.pos.ne') k
     refine ⟨(mem_ae_iff_prob_eq_one hp.paper.countable.measurableSet).mp hp.paper.concentrated,
@@ -82,6 +85,12 @@ theorem walk_asymptotics :
       exact mt (he _).mp (hd.next_not_summable hfit.big.le hw rfl)
     · obtain ⟨ε,hε,hg'⟩ := Metric.eventually_nhds_iff.mp hg
       exact ⟨ε,hε,fun t ht => by rw [hg' (show dist t 0 < ε by simpa using ht),Complex.ofReal_im]⟩
+  · intro s hs hlt
+    rw [hmeasure]
+    apply hd.real_moments hfit.big.le hw hw' hs
+    unfold m
+    push_cast
+    linarith
   obtain ⟨u,hu,hu'⟩ := hlocal.exists_eq_mul
   have ht : Tendsto (fun x => (u x : ℂ)) (𝓝 0) (𝓝 1) := by
     simpa using (Complex.continuous_ofReal.tendsto 1).comp hu
@@ -89,6 +98,40 @@ theorem walk_asymptotics :
   filter_upwards [hg, hu'] with t ht h
   rw [ht, ← Complex.ofReal_sub, h, Pi.mul_apply, Pi.mul_apply, Complex.ofReal_mul]
 
+/-- Recover the original asymptotic statement without changing the witnesses. -/
+theorem walk_asymptotics :
+    ∀ᶠ j : ℕ in atTop, ∃ (D : ℝ → ℝ) (cD : ℝ), 0 < cD ∧
+      ∀ᶠ σ : ℝ in atTop, 1 < σ ∧ ∃ μ : ProbabilityMeasure ℝ,
+        PaperLaw j σ μ ∧
+        (∀ᶠ t in 𝓝 0, charFun (μ : Measure ℝ) t = (center j D cD σ t : ℂ)) ∧
+        0 < loss (order j) (kappa j cD σ) ∧
+        ((fun t => charFun (μ : Measure ℝ) t - (Real.exp (-t^2/2) : ℂ)) ~[𝓝 0]
+          (fun t : ℝ => ((-loss (order j) (kappa j cD σ) * |t|^(alpha j) : ℝ) : ℂ))) ∧
+        Tendsto (fun n : ℕ => √(n:ℝ) * ∫ w, center j D cD σ w ^ n)
+          atTop (𝓝 (√(2*π))) ∧
+        Tendsto (fun n : ℕ => (n:ℝ)^(order j + 1/2) *
+          centralIntegral (center j D cD σ) σ n)
+          atTop (𝓝 (-returnConstant j cD σ * √(2*π) / σ)) := by
+  filter_upwards [walk_with_moments] with j hj
+  obtain ⟨D,cD,hcD,h⟩ := hj
+  refine ⟨D,cD,hcD,?_⟩
+  filter_upwards [h] with σ hσ
+  obtain ⟨hbig, μ, hμ, _, hrest⟩ := hσ
+  exact ⟨hbig, μ, hμ, hrest⟩
+
+/-- Section 2.3. One witness satisfies Theorem 1 and all the real-order bounds. -/
+theorem theorem1_real_moments :
+    ∃ j₀ : ℕ, ∀ j : ℕ, j₀ ≤ j →
+      ∃ σ : ℝ, 1 < σ ∧ ∃ μ : ProbabilityMeasure ℝ,
+        PaperLaw j σ μ ∧ ∀ s : ℝ, 0 ≤ s → s < 4*(j:ℝ)+5 →
+          Integrable (fun x : ℝ => |x|^s) (μ : Measure ℝ) := by
+  obtain ⟨j₀, h⟩ := eventually_atTop.1 walk_with_moments
+  refine ⟨j₀, fun j hj => ?_⟩
+  obtain ⟨_, _, _, hσ⟩ := h j hj
+  obtain ⟨σ, hbig, μ, hμ, hm, _⟩ := hσ.exists
+  exact ⟨σ, hbig, μ, hμ, hm⟩
+
 #print axioms walk_asymptotics
+#print axioms theorem1_real_moments
 
 end CentralWalk

@@ -101,22 +101,24 @@ For each fixed \(C_1\ge0\) and all sufficiently large \(N\),
      &\ll N^5(1+X_\ell)^4 A_\ell(|\xi|)
      \qquad(\xi\in J_K,\ 0\le i\le4). \label{eq:envder}
 \end{align}
-For \(X_\ell\ge1/8\), \eqref{eq:adjacent} gives
-\(\sqrt{A_\ell^*}\le e^{-L_\ell(32X_\ell-1)/2}\le e^{-12L_\ell X_\ell}\).
-For \(X_\ell\le1/256\), the successive ratios in \eqref{eq:adjacent}
-are at most \(N^{-3950}\). These two geometric tails leave only a
-bounded number of levels. The estimate absorbs any fixed power of
-\(1+X_\ell\) by increasing \(C_1\).
+The two tails in \eqref{eq:envsum} follow from \eqref{eq:adjacent}.
+For \(X_\ell\ge1/8\) we have
+\(\sqrt{A_\ell^*}\le e^{-L_\ell(32X_\ell-1)/2}\le e^{-12L_\ell X_\ell}\),
+whereas for \(X_\ell\le1/256\) the successive ratios of the
+weights are at most \(N^{-3950}\). Since \(X_\ell\) halves at
+each step, only a bounded number of levels lie between these
+geometric tails. Increasing \(C_1\) absorbs any fixed power of
+\(1+X_\ell\).
 
-To differentiate at \(\xi\), fix \(\varepsilon=\operatorname{sgn}\xi\)
-(either sign at zero). Cancel \(e^{2\pi\varepsilon v_\infty\xi}\)
-from the quotient. For \(\tau=\varepsilon\) the scaled logarithmic
-slope has magnitude
+For \eqref{eq:envder}, fix \(\varepsilon=\operatorname{sgn}\xi\)
+(either sign at zero) and cancel \(e^{2\pi\varepsilon v_\infty\xi}\)
+from the quotient, writing \(P_{\ell\tau}=V/\mathcal B_*\).
+When \(\tau=\varepsilon\), the scaled logarithmic slope of \(V\)
+has magnitude
 \(2\pi K(v_\infty-v_\ell)=K\sum_{i\ge\ell}L_i/k_i\ll N^{1.1}X_\ell\).
-For the other sign, \(e^{-4\pi v_\ell|\xi|}\) absorbs powers of
-\(Kv_\ell\) for \(K\ge2\). For \(K=1\) use \(v_\ell\le N^{.04}\).
-Write \(P_{\ell\tau}=V/\mathcal B_*\) after the cancellation.
-The two slope estimates give
+For the opposite sign the extra factor \(e^{-4\pi v_\ell|\xi|}\)
+absorbs powers of \(Kv_\ell\) on \(J_K\) when \(K\ge2\), while
+\(v_\ell\le N^{.04}\) suffices for \(K=1\). In either case,
 \[
  \frac{K^i|V^{(i)}|}{\mathcal B_*}
  \ll N^{1.1i}(1+X_\ell)^i A_\ell(|\xi|),\qquad 0\le i\le4 .

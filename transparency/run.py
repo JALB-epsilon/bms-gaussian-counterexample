@@ -79,7 +79,7 @@ def manifest(path, expected):
     return len(files)
 
 
-MANUSCRIPT_TAG = "manuscript-2026-12-13-r2"
+MANUSCRIPT_TAG = "manuscript-2026-12-13-r3"
 GITHUB = "https://github.com/JALB-epsilon/non-gaussian-walk-lean/"
 
 
@@ -104,7 +104,8 @@ def check_project_links(article):
         seen.add("/".join(parts[2:]))
     required = {"", "paper", "lean", "transparency", "lean/Counterexample.lean",
                 "lean/PlainStatement.lean", "lean/CircleEvidence.lean", "lean/docs/ProofMap.md",
-                "lean/docs/TraceTheorem.lean", "lean/verification/statements.txt"}
+                "lean/docs/TraceTheorem.lean", "lean/verification/statements.txt",
+                "transparency/formal/NumberedLemmas.lean"}
     check(required <= seen, "Missing manuscript links " + str(sorted(required - seen)))
     return len(seen)
 
@@ -132,6 +133,45 @@ def check_article(driver, steps, formal, names):
         source = (ROOT / "lean" / (module + ".lean")).read_text(encoding="utf-8")
         check(re.search(r"^theorem " + name + r"\s*:", source, re.M) and
               "AbsoluteMoment.Atomic." + name in names, f"Declaration for {name}")
+
+
+# Ordered by section. A single paper lemma can use several Lean declarations.
+LEMMAS = (
+    (2, "returns", ("AbsoluteMoment.Atomic.returns_lemma",)),
+    (2, "central", ("AbsoluteMoment.Atomic.Central.central_lemma",)),
+    (2, "side", ("AbsoluteMoment.Atomic.Side.side_lemma",)),
+    (4, "power", ("BridgeAudit.independent_power",)),
+    (6, "partial", ("RieszDigits.average_bounds", "RieszDigits.Blocks.layer_partial",
+                    "RieszDigits.Blocks.layer_core", "RieszDigits.Blocks.early_localized")),
+    (8, "integer", ("IntegerError.lemma8_1",)),
+    (9, "linear", ("SectionNine.Layout.linear_bound",)),
+    (9, "nonlinear", ("SectionNine.Layout.origin_bound", "SectionNine.Layout.higher_bound",
+                      "SectionNine.eventually_concrete")),
+)
+
+
+def check_lemmas(driver, body, index, transcript):
+    """Catch drift in numbering, label order, statement queries and recorded reports."""
+    check(r"\newtheorem{lemma}{Lemma}[section]" in driver, "Check lemma numbering")
+    source = re.sub(r"(?m)(?<!\\)%.*$", "", body)
+    check(not re.search(r"\\(?:setcounter|addtocounter)\{(?:section|lemma)\}", source + driver),
+          "Review changes to section or lemma counters")
+    found = []
+    for n, part in enumerate(re.split(r"\\section\s*\{", source)):
+        labels = re.findall(r"\\begin\{lemma\}(?:\[[^]]*\])?\s*\\label\{lem:([^}]+)\}", part)
+        check(part.count(r"\begin{lemma}") == len(labels), "Each lemma needs a label")
+        found.extend((n, label) for label in labels)
+    check(found == [(n, label) for n, label, _ in LEMMAS], "Review the numbered lemma list")
+    names = [name for _, _, group in LEMMAS for name in group]
+    queries = re.findall(r"^#check\s+(\S+)", index, re.M)
+    check(queries == [name.removeprefix("AbsoluteMoment.Atomic.") for name in names],
+          "Check the Lean statement index for the numbered lemmas")
+    for name in names:
+        check(re.search(r"^" + re.escape(name) + r"(?:\.\{|\s)", transcript, re.M),
+              "Missing printed statement for " + name)
+        expected = "'" + name + "' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        check(transcript.splitlines().count(expected) == 1, "Review the axiom report for " + name)
+    print(f"Lemma index: {len(found)} numbered lemmas, {len(names)} declarations.")
 
 
 def evidence():
@@ -164,8 +204,10 @@ def evidence():
     steps = (ROOT / "paper/02_Step_law.tex").read_text(encoding="utf-8")
     formal = (ROOT / "paper/12_Formal_verification.tex").read_text(encoding="utf-8")
     check_article(main, steps, formal, names)
-    targets = check_project_links(main + "\n".join((ROOT / "paper" / f).read_text(encoding="utf-8")
-                                               for f in inputs))
+    body = "\n".join((ROOT / "paper" / f).read_text(encoding="utf-8") for f in inputs)
+    check_lemmas(main, body, (HERE / "formal/NumberedLemmas.lean").read_text(encoding="utf-8"),
+                  (HERE / "formal/checked.txt").read_text(encoding="utf-8"))
+    targets = check_project_links(main + body)
     print(f"Manuscript: {targets} local GitHub targets at {MANUSCRIPT_TAG}.")
     check(DIGEST.fullmatch(report["sha256"]), "Invalid export digest")
     print(f"Release: {len(lean)} Lean source files, {len(inputs)} LaTeX parts, {len(names)} recorded roots.")

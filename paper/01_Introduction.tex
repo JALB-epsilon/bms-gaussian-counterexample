@@ -38,10 +38,11 @@ following Enstad, Jakobsen and Luef \cite[p.~189]{EJL}, we write
 \]
 Every one of these points has positive mass. In particular, if
 \(p_0=\Pr\{X_1=0\}\), then \(\Pr\{S_n=0\}\ge p_0^n>0\) for every
-\(n\). We can also choose the law to match as many ordinary Gaussian
-moments as we wish (Theorem~\ref{thm:law}). The choice may
-depend on the prescribed order, but it works for every \(n\).
-Its characteristic function is real near zero despite the asymmetry.
+\(n\). Theorem~\ref{thm:law} also lets us prescribe any finite
+order of agreement with the ordinary Gaussian moments. The law
+may depend on that order, but the same law works for every \(n\).
+Despite its asymmetry, the law has a characteristic function
+that is real near zero.
 
 \subsection*{The idea of the proof}
 Let \(\varphi(t)=\E e^{\ii tX_1}\) be the characteristic function
@@ -168,12 +169,12 @@ normalized Ramanujan sum \cite[Eqs.~(2.5) and~(2.7)]{Ram}.
 Appendix~\ref{sec:adic} uses it to explain the choice of five.
 
 \subsection*{From geometric scales to a power law}
-The mass distribution determines how long each peak persists.
-A peak of modulus \(e^{-\lambda}\) has modulus \(e^{-n\lambda}\)
-at time \(n\). With a continuum of rates, the power law follows
-from Euler's gamma function
-\(\Gamma(z)=\int_0^\infty e^{-u}u^{z-1}\,du\), \(\Re{z}>0\).
-For a rescaled sample size \(s>0\), setting \(u=s\lambda\) gives
+A peak of modulus \(e^{-\lambda}\) decays to \(e^{-n\lambda}\)
+at time \(n\). A continuum of rates produces a power law.
+In Euler's gamma integral
+\(\Gamma(z)=\int_0^\infty e^{-u}u^{z-1}\,du\), \(\Re{z}>0\),
+substitute \(u=s\lambda\) for a rescaled sample size \(s>0\).
+Then
 \begin{equation}\label{eq:gamma}
  \frac1{\Gamma(J)}\int_0^\infty e^{-s\lambda}\lambda^{J-1}\,d\lambda
     =s^{-J}\qquad(J>0).
@@ -185,28 +186,24 @@ where \(\rho^J=1/25\). Consider the model sum
 \[
  D_{\rm geom}(s)=\sum_{g\in\Z}5^{-2g}e^{-s\rho^g}.
 \]
-The index \(q\) is an integer only for \(g\ge0\). The added terms with
-\(g<0\) are exponentially small for large \(s\) and make the
-scaling exact. Shifting the index gives \(D_{\rm geom}(s/\rho)=5^{-2}D_{\rm geom}(s)\).
-Hence \(s^JD_{\rm geom}(s)\) is periodic in \(\log s\) with period
-\(\log(1/\rho)\), as often happens for sums over geometric
-scales \cite{FGD}. To recover \eqref{eq:gamma} up to a constant
-factor, we must cancel all the nonconstant Fourier modes.
+The integer frequencies \(q=5^gm\) correspond to \(g\ge0\).
+The terms with \(g<0\) are exponentially small for large \(s\)
+and give exact scaling, \(D_{\rm geom}(s/\rho)=5^{-2}D_{\rm geom}(s)\).
+Thus \(s^JD_{\rm geom}(s)\) is periodic in \(\log s\) with period
+\(\log(1/\rho)\) \cite{FGD}. To recover \eqref{eq:gamma} up to a
+constant we must cancel its nonconstant Fourier modes.
 
-Now sum over all integers \(m\) prime to five. For positive
-real rates each progression contributes a shifted copy of the
-same periodic profile. Replacing \(s\) by \(\lambda_m s\)
-shifts the profile by \(\log\lambda_m\) and multiplies its
-weight by \(\lambda_m^{-J}\). A constant sum would require the
-weighted shifts to be uniform on a circle
-(Section~\ref{sec:harmonics}), which is impossible for a
-countable set.
+Summing over all \(m\) prime to five superposes copies of this
+profile. A positive real rate \(\lambda_m\) shifts it by
+\(\log\lambda_m\) and scales its weight by \(\lambda_m^{-J}\).
+A constant sum would require the weighted shifts to be uniform
+on the circle, impossible for a countable set
+(Section~\ref{sec:harmonics}).
 
 Braverman, Mallows and Shepp identified complex characteristic
 functions as the obstacle to their argument \cite[p.~245]{BMS}.
-We use the freedom that complex values provide. At opposite
-frequencies the rates are conjugate, so their exponentials have
-average
+We exploit this freedom by pairing conjugate rates at opposite
+frequencies. Their exponentials have average
 \[
  \tfrac12\big(e^{-s(\lambda+\ii\theta)}+e^{-s(\lambda-\ii\theta)}\big)
            =e^{-s\lambda}\cos(s\theta)
@@ -234,25 +231,24 @@ error. Near zero we produce the opposite term by integrating over
 the levels of \(F\), where \eqref{eq:gamma} turns multiplication
 by \(n^{-J}\) into convolution.
 
-We remove the remaining errors on a pair of side intervals by
-varying the phase with a sine series. For constant weights the
-\(n\)-th power selects the \(n\)-th coefficient. Building on
-Il'inskii and Chistyakov \cite[Example~1 and Lemma~2]{IC},
-we control the variation of the weights and solve for all
-coefficients at once.
+On two side intervals we vary the phase with a sine series.
+For constant weights the \(n\)-th power selects the \(n\)-th
+coefficient. Following Il'inskii and Chistyakov
+\cite[Example~1 and Lemma~2]{IC}, we control the varying weights
+and solve for all coefficients at once.
 
-Once the integral identities hold, we still have to recover
-positive probabilities by Fourier inversion. We group the
-atoms \(x/\sigma\) by the fractional part of \(x\).
-Since these classes can have arbitrarily small mass, we bound
-each correction relative to the mass of its own class.
+To prove positivity after Fourier inversion, we group the atoms
+\(x/\sigma\) by the fractional part of \(x\). A class can have
+arbitrarily small mass, so we bound each correction relative to
+the mass of its own class.
 
 \subsection*{Structure of the proof}
-Section~\ref{sec:proof} proves Theorem~\ref{thm:law} from the three
-lemmas in Section~\ref{sec:bounds}. Section~\ref{sec:local} proves
-Lemmas~\ref{lem:central} and~\ref{lem:side}.
-Section~\ref{sec:residue} reduces Lemma~\ref{lem:returns} to the
-power law in Lemma~\ref{lem:power}. Sections~\ref{sec:harmonics}--\ref{sec:discrete}
-establish it at the peak centers, Section~\ref{sec:continuous}
-extends it across the intervals, and Section~\ref{sec:coeff}
-constructs the signed masses \(\beta_z\) that realize the extension.
+Section~\ref{sec:steps} states Theorem~\ref{thm:law} and its corollaries.
+Sections~\ref{sec:bounds}--\ref{sec:proof} prove it from three lemmas.
+Section~\ref{sec:local} proves Lemmas~\ref{lem:central} and~\ref{lem:side}.
+Section~\ref{sec:residue} reduces Lemma~\ref{lem:returns} to the power
+law in Lemma~\ref{lem:power}. Sections~\ref{sec:harmonics}--\ref{sec:discrete}
+prove this law at the peak centers, Section~\ref{sec:continuous}
+extends it to nearby frequencies, and Section~\ref{sec:coeff}
+constructs the corresponding masses \(\beta_z\).
+Appendix~\ref{sec:adic} gives the \(5\)-adic calculations.

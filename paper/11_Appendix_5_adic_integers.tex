@@ -14,27 +14,28 @@ Gouv\^ea \cite{Gou}, Brillinger \cite[\S\S2.1--2.2]{Bril} and
 Taibleson \cite[Ch.~II, \S6]{Tai}.
 
 \subsection*{The two uniform measures}
-Following Brillinger \cite[\S2.2]{Bril}, normalize additive Haar
-measure \(dq\) to have mass one on \(\Z_5\). Translation invariance
-gives mass \(5^{-s}\) to each residue class at depth \(s\). The units
-\(E=\Z_5^\times\) have nonzero first residue. Conditioning on
-\(E\) gives \(\omega\), uniform on the \(4\cdot5^{s-1}\) unit
-classes at depth \(s\). With \(\chi_s(y)=e^{2\pi\ii [y]_{5^s}/5^s}\), the character
-average is the Ramanujan sum \(c_{5^s}([y]_{5^s})\) divided by
-\(4\cdot5^{s-1}\) \cite[Eqs.~(2.5) and~(2.7)]{Ram}. For \(s\ge1\),
+We normalize additive Haar measure \(dq\) on \(\Z_5\) to have
+mass one \cite[\S2.2]{Bril}. Translation invariance assigns mass
+\(5^{-s}\) to each residue class at depth \(s\). Conditioning on a
+nonzero first residue gives the uniform law \(\omega\) on the units
+\(E=\Z_5^\times\), with equal mass on the \(4\cdot5^{s-1}\) unit
+classes at depth \(s\). For \(\chi_s(y)=e^{2\pi\ii [y]_{5^s}/5^s}\),
+the character average is the Ramanujan sum \(c_{5^s}([y]_{5^s})\)
+divided by \(4\cdot5^{s-1}\) \cite[Eqs.~(2.5) and~(2.7)]{Ram}.
+Thus for \(s\ge1\),
 \begin{equation}\label{eq:unit-average}
  \int_E\chi_s(yu)\,d\omega(u)
   =\frac{5\one_{5^s\mid y}-\one_{5^{s-1}\mid y}}4.
 \end{equation}
-Indeed, the sum over all residues is \(5^s\one_{5^s\mid y}\).
-Subtract \(5^{s-1}\one_{5^{s-1}\mid y}\) for the multiples of
-\(5\), then divide by \(4\cdot5^{s-1}\).
+To see this directly, subtract the sum over multiples of five,
+\(5^{s-1}\one_{5^{s-1}\mid y}\), from the sum over all residues,
+\(5^s\one_{5^s\mid y}\), and divide by \(4\cdot5^{s-1}\).
 
-Take \(s=2\) and center the correction in \eqref{eq:character}
-at \(f=7\), the numerator of \(7/25\) in Figure~\ref{fig:returns}.
-Apply \eqref{eq:unit-average} to \(y-7\). The multiplier is \(1\)
-on \(7\bmod25\), \(-1/4\) on \(2,12,17,22\bmod25\), and zero
-outside \(2\bmod5\). These five multipliers sum to zero.
+For example, the fraction \(7/25\) in Figure~\ref{fig:returns}
+corresponds to \(s=2\) and \(f=7\) in \eqref{eq:character}.
+Applying \eqref{eq:unit-average} to \(y-7\) gives multiplier
+\(1\) on \(7\bmod25\), \(-1/4\) on \(2,12,17,22\bmod25\),
+and zero outside \(2\bmod5\). The five multipliers sum to zero.
 
 \subsection*{The choice of base}
 For any prime \(b\) the same subtraction gives

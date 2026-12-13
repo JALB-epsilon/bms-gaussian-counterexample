@@ -66,6 +66,8 @@ Run `python3 lean/tools/test_external.py` from the project root for the Python c
 
 Run `python3 transparency/formal/check.py` after the native build to check the explicit moment values, a separate path-space statement, mutual singularity of the two sum laws, the central asymptotics, the power law with a common radius, the numerical criterion selecting base five and the exact values of both inverse-square weights in Section 5. The [supplementary guide](../transparency/formal/README.md) specifies the declarations and the boundary of each test. The [benchmark](../transparency/README.md) also contains deterministic exercises that run without Lean.
 
+For a clean replay of the entire dependency graph, including the [eight numbered lemmas](../transparency/formal/NumberedLemmas.lean), run `python3 transparency/formal/check.py --fresh`. It checks 34 transitive axiom reports and loads the core audit and all supplementary modules into a single replay root. The command `python3 transparency/run.py` checks file hashes, the paper links, and the order and labels of the numbered results against the release records.
+
 ## Recorded result
 
 See [verification results](verification/RESULTS.md) for the tested snapshot, the number of roots, the helper exclusions, and the build and replay summaries.

@@ -2,8 +2,10 @@
 \section{The weights across each interval}\label{sec:continuous}
 
 We keep the measure \(\eta\) chosen in Section~\ref{sec:discrete}
-and extend \eqref{eq:power} from the centers to the full
-intervals. For \(z\ne0\) the weights \(w_{gm}(z)\) depend on
+and extend \eqref{eq:power} from \(z=0\) to a complex disk
+\(|z|<r_*\). Since \(z=v/(2\pi)\) and \(d=W/\sigma\to0\),
+this disk covers every \(|v|\le d\) for sufficiently large
+\(\sigma\). For \(z\ne0\) the weights \(w_{gm}(z)\) depend on
 \(g\), so shifting the scale no longer forces periodicity.
 Subtracting the solution at \(z=0\) and multiplying by \(t^J\)
 leaves an integrable function of \(\log t\). We vary the rates
@@ -230,21 +232,24 @@ It therefore maps the ball into itself.
 The iterates converge uniformly on this disk to the unique
 solution in the ball, with \(\|u(z)\|\ll N^{10}|z|^2\).
 
-Each iterate is jointly continuous in \((z,\xi)\) and analytic in
-\(z\) for fixed \(\xi\). This holds at zero. At the induction step,
-the integrand of \eqref{eq:L} is jointly measurable by continuity.
-It has compact frequency support and an integrable majorant from
-the ball bound. Dominated convergence gives continuity of each
-sample, and Fubini's theorem and Morera's theorem give analyticity.
-On compact frequency intervals \(I\), \eqref{eq:Lbound} bounds
-the summands of \eqref{eq:Q} by \(C_{N,J,I}m^{-2}\av g^{-2}\).
-The sum converges locally uniformly, proving the induction step.
-Evaluation at a frequency and sampling in \eqref{eq:L} are continuous
-on \(\mathcal X\), so uniform convergence preserves analyticity.
+We prove by induction that each iterate is jointly continuous in
+\((z,\xi)\) and analytic in \(z\) at fixed \(\xi\). The zero
+iterate has both properties. Given them for the current iterate,
+the integrand in \eqref{eq:L} is jointly measurable, with compact
+frequency support and an integrable majorant from the ball bound.
+Dominated convergence gives continuity of each sample. Integrating
+around a triangle in \(z\) and applying Fubini's theorem gives zero,
+so the samples are analytic by Morera's theorem. On compact frequency
+intervals \(I\), \eqref{eq:Lbound} bounds the summands of
+\eqref{eq:Q} by \(C_{N,J,I}m^{-2}\av g^{-2}\). Local uniform
+convergence therefore gives both properties for the next iterate.
+Since evaluation and sampling are continuous on \(\mathcal X\),
+the uniform limit and its samples remain analytic in \(z\).
 
-Uniqueness gives evenness in \(z\). For real \(z\) the iteration
-preserves \(u(-\xi)=\overline{u(\xi)}\) by pairing \(m,-m\).
-Thus \(d_g(-m,z)=\overline{d_g(m,z)}\) there.
+Uniqueness makes the solution even in \(z\). For real \(z\),
+pairing \(m\) with \(-m\) preserves
+\(u(-\xi)=\overline{u(\xi)}\) at each iteration and hence
+\(d_g(-m,z)=\overline{d_g(m,z)}\) in the limit.
 By \eqref{eq:Lbound} the samples tend to zero uniformly as
 \(z\to0\). Since \(Z\) is bounded and
 \(\Re{Z(m)}\ge1-\cos(2\pi/b)\), on a common smaller disk

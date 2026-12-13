@@ -27,7 +27,7 @@ Install [elan](https://github.com/leanprover/elan), Git and Python 3. In the che
 python3 verify.py --cache --fresh
 lake env lean lean/docs/ReadTheorem.lean
 lake env lean lean/docs/TraceTheorem.lean
-python3 transparency/formal/check.py
+python3 transparency/formal/check.py --fresh
 ```
 
 The first command builds the pinned sources, checks the public types and transitive axioms, and replays the imported environment in a fresh Lean kernel. Omit `--cache` when the dependencies are already available. The second command prints the [statements and axiom reports](verification/statements.txt). The third checks the [dependencies used in the proof](verification/dependencies.txt). The fourth checks the [supplementary proofs](../transparency/formal/README.md), including the two sum laws and the value of the first grid weight.

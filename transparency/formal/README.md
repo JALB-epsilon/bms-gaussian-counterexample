@@ -1,6 +1,23 @@
 # Supplementary Lean checks
 
-Run `python3 transparency/formal/check.py` at the repository root after [building the project](../../lean/CHECKS.md). The runner uses the pinned toolchain, writes temporary object files, checks the axiom reports and calls `leanchecker` against the built dependencies. The [recorded log](checked.txt) comes from a checkout with the pinned dependency cache.
+Run `python3 transparency/formal/check.py` at the repository root after [building the project](../../lean/CHECKS.md). The runner uses the pinned toolchain, writes temporary object files, checks the axiom reports and calls `leanchecker` against the built dependencies. Add `--fresh` to replay the core and all 12 supplementary modules together from an empty environment. The [recorded log](checked.txt) includes that replay and the 34 transitive axiom reports.
+
+## The eight numbered lemmas
+
+[NumberedLemmas.lean](NumberedLemmas.lean) prints the relevant statements in article order. The [transcript](checked.txt) gives the quantifiers and axiom reports. The [proof map](../../lean/docs/ProofMap.md) separates the dependencies of the main theorem from supplementary results that recover a more detailed estimate in the text.
+
+| Lemma | Lean declarations | What to compare |
+|---|---|---|
+| 2.1 | `returns_lemma` | One family of positive residue laws controls all the returns. |
+| 2.2 | `Central.central_lemma` | The central cancellation, lower bound and multiplier estimates hold together. |
+| 2.3 | `Side.side_lemma` | The scale threshold precedes the input weights and the whole residual sequence. One function solves every equation. |
+| 4.1 | [`BridgeAudit.independent_power`](FinalPower.lean) | Every sufficiently large real $J$ admits a common neighborhood for all positive times. |
+| 6.1 | [`average_bounds`, `layer_partial`, `layer_core`](../../lean/RieszResponse.lean) and [`early_localized`](../../lean/DensityLayer.lean) | The factor $1-c$ survives rescaling, and the increment is exact on the core. |
+| 8.1 | [`IntegerError.lemma8_1`](IntegerError.lean) | The output has conjugate symmetry and the band error is bounded by $C(N^{-100}+N^{10}R^2)$ at $R=N^{-20}$. |
+| 9.1 | [`SectionNine.Layout.linear_bound`](../../lean/NineLinear.lean) | The linearization is close to the identity on each band. |
+| 9.2 | [`origin_bound`](../../lean/NineConclusion.lean), [`higher_bound`](../../lean/NineHigher.lean) and [`eventually_concrete`](../../lean/NineConcrete.lean) | The nonlinear term has a small value at zero and a difference bound on the ball. The construction supplies the estimates uniformly. |
+
+The index uses 13 declarations because some lemmas have several parts. A statement query displays a type. The replay checks the proof term. [The inventory test](../run.py) compares section numbers, labels, queries and recorded reports to catch changes between versions. Assessing whether each formula in the prose expresses the corresponding type requires a mathematical reading.
 
 ## A probability statement independent of the project notation
 
@@ -13,6 +30,8 @@ Run `python3 transparency/formal/check.py` at the repository root after [buildin
 [GaussianMoments.lean](GaussianMoments.lean) differentiates the identity $M'(t)=tM(t)$ for the moment generating function of the standard Gaussian. At zero the recurrence is $m_{k+2}=(k+1)m_k$, with $m_0=1$ and $m_1=0$. Thus odd moments vanish and even moments equal $(k-1)!!$. At $k=0$, Lean's natural subtraction gives $0-1=0$, and $0!!=1$ agrees with the convention $(-1)!!=1$.
 
 `PaperLaw.explicit_moments` gives these values for each witness, including integrability. `theorem1_explicit` supplies those witnesses for every sufficiently large $j$ from the unconditional theorem. The field `cutoff` records divergence at $4j+5$.
+
+[RealMoments.lean](RealMoments.lean) proves integrability of real powers from the two-sided decay estimate. [`CentralWalk.theorem1_real_moments`](CentralWalk.lean) gives one witness to Theorem 1 that also has finite $s$-th absolute moment for every real $0\le s<4j+5$. The number of summands is unrestricted.
 
 ## The two experiments in the introduction
 

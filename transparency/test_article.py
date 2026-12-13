@@ -2,7 +2,7 @@
 """Regression tests for the article links, headings and exported names."""
 import unittest
 
-from run import GITHUB, MANUSCRIPT_TAG, ROOT, check_article, check_project_links
+from run import GITHUB, MANUSCRIPT_TAG, ROOT, check_article, check_lemmas, check_project_links
 
 
 def article_inputs():
@@ -58,6 +58,26 @@ class ArticleTest(unittest.TestCase):
         for src in (r"\setcounter{corollary}{4}", r"\addtocounter{theorem}{1}"):
             with self.assertRaises(ValueError):
                 check_article(self.main, src + self.steps, self.formal, self.names)
+
+    def test_lemma_tracking(self):
+        body = "\n".join(f.read_text(encoding="utf-8")
+                         for f in sorted((ROOT / "paper").glob("[01][0-9]_*.tex")))
+        folder = ROOT / "transparency/formal"
+        index = (folder / "NumberedLemmas.lean").read_text(encoding="utf-8")
+        transcript = (folder / "checked.txt").read_text(encoding="utf-8")
+        check_lemmas(self.main, body, index, transcript)
+        for part, before, after in (
+                (0, "{Lemma}[section]", "{Lemma}"),
+                (1, "lem:side", "lem:missing"),
+                (1, r"\section{", r"\section*{"),
+                (1, r"\begin{lemma}", r"\begin{lemma}\begin{lemma}"),
+                (2, "IntegerError.lemma8_1", "Missing"),
+                (3, "'SectionNine.Layout.linear_bound'", "'Missing'"),
+                (3, "BridgeAudit.independent_power :", "Missing :")):
+            args = [self.main, body, index, transcript]
+            args[part] = args[part].replace(before, after)
+            with self.subTest(before=before), self.assertRaises(ValueError):
+                check_lemmas(*args)
 
     def test_reject_repeated_heading(self):
         with self.assertRaises(ValueError):

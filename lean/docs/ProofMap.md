@@ -49,6 +49,8 @@ The trace includes the residue change in [Section 5](../../paper/05_Harmonic_equ
 
 [Theorem 1(iii)](../../transparency/formal/GaussianMoments.lean) has an additional arithmetic check. The theorem `theorem1_explicit` uses the witnesses of `theorem1` and the recurrence for standard Gaussian moments to obtain the formula in the display, including $k=0$.
 
+For the real orders in Section 2.3, [`Decay.real_moments`](../../transparency/formal/RealMoments.lean) uses the tail estimate. [`CentralWalk.theorem1_real_moments`](../../transparency/formal/CentralWalk.lean) fixes the same law and scale before quantifying over $0\le s<4j+5$.
+
 The two moment fields use different integrals. A real-valued Lean integral by itself does not assert integrability. The field `moments` includes this assertion. The field `cutoff` uses the extended nonnegative reals, where infinity is an actual value.
 
 To recover the original normalization, [`PaperLaw.original`](../Theorem1.lean) scales by $\sqrt{\pi/2}$. A Gaussian of positive variance assigns zero mass to the origin. A Gaussian of zero variance with an atom at the origin must be the point mass at zero. Its first observation is zero. The definition [`Counterexample`](../AtomicAssembly.lean) includes both cases.
@@ -96,6 +98,8 @@ The theorem `band_inputs` in [CircleEvidence](../CircleEvidence.lean) supplies t
 
 ## Details to compare in the two proofs
 
+The [numbered index](../../transparency/formal/README.md#the-eight-numbered-lemmas) gives a declaration for each part of all eight lemmas. The [Lean file](../../transparency/formal/NumberedLemmas.lean) displays their types in paper order. The comparison below includes proof choices where different estimates yield the same conclusion.
+
 | Paper | What to inspect in Lean |
 |---|---|
 | Section 2.3, cancellation | [`estimate_residual`](../Assembly1.lean) carries both bounds, $C\sigma^{1-25n}$ from the central interval and $CW\sigma^{-1-125n}$ from the returns. [`cancel`](../AtomicAssembly.lean) uses the factor two for the reflected interval. |
@@ -103,11 +107,11 @@ The theorem `band_inputs` in [CircleEvidence](../CircleEvidence.lean) supplies t
 | Section 3.1 | [`Layers.cancellation`](../CentralLaplace.lean) takes the level threshold $56\log\sigma$ where the paper takes $0.9\,T_\sigma=57.6\log\sigma$. Both errors fit the bound $\sigma^{-25n}$. In the tail estimate [`cutoffError_controlled`](../CentralGaussian.lean) uses the sufficient bound $e^{-T_\sigma/8}=o(\kappa)$. |
 | Section 4 and Lemma 4.1 | [`band_inputs`](../CircleEvidence.lean) specializes to $J=2j+1/2$ for the main theorem. The supplementary [`BridgeAudit.independent_power`](../../transparency/formal/FinalPower.lean) gives the power law for every sufficiently large real $J$. |
 | Section 5 | [`fourier_logProfile_mellin`](../Mellin.lean) computes the modes. `coefficient_pos` proves positivity of the coefficient at zero. |
-| Section 6 | [`layer_partial`](../RieszResponse.lean) retains the factor $1-c$ in (6.4). [`restored_increment`](../CyclicRestore.lean) handles the later grids. [`Realization.at_site`](../SiteRealization.lean) gives the prescribed value at each site after all layers have been added. |
+| Section 6 and Lemma 6.1 | [`layer_partial`](../RieszResponse.lean) retains the factor $1-c$ in (6.4). The same module proves `average_bounds` and `layer_core`. [`early_localized`](../DensityLayer.lean) rescales the increment. [`restored_increment`](../CyclicRestore.lean) handles the later grids. [`Realization.at_site`](../SiteRealization.lean) gives the prescribed value at each site after all layers have been added. |
 | Section 7 | [`exceptional_peak`](../EnvelopeAbsorption.lean) bounds the exceptional term by $\sqrt{A_\ell}$. The summation uses a [telescoping upper bound](../EnvelopeBudget.lean) for the level weights. |
-| Lemma 8.1 | [`level_bound` and `level_sum`](../CircleLevel.lean) feed [`total_band_bound`](../CircleTotal.lean). Substituting $R=N^{-20}$ gives $N^{10}R^2=N^{-30}$ before the final estimate by $3R/4$. |
+| Lemma 8.1 | [`level_bound` and `level_sum`](../CircleLevel.lean) feed [`total_band_bound`](../CircleTotal.lean). [`IntegerError.lemma8_1`](../../transparency/formal/IntegerError.lean) retains the rate $C(N^{-100}+N^{10}R^2)$ and conjugate symmetry before the main proof bounds the error by $3R/4$. |
 | Lemma 9.1 | [`Layout.linear_bound`](../NineLinear.lean) gives the error from the identity on each weighted frequency band. |
-| Lemma 9.2 | [`Layout.origin_bound`](../NineConclusion.lean) and [`Layout.higher_bound`](../NineHigher.lean) control the value at zero and the nonlinear difference. [`System.Estimates.outputs`](../NineCorrection.lean) applies the fixed point argument to the smaller disk. |
+| Lemma 9.2 | [`Layout.origin_bound`](../NineConclusion.lean) and [`Layout.higher_bound`](../NineHigher.lean) control the value at zero and the nonlinear difference. [`eventually_concrete`](../NineConcrete.lean) supplies the estimates for the construction. [`System.Estimates.outputs`](../NineCorrection.lean) applies the fixed point argument to the smaller disk. |
 | Section 10 | [`resolved_bound` and `resolved_fourier`](../CylinderFourier.lean) construct the coefficients on the countable residue group and verify the transforms at integer frequencies. [`SamplesOn.raw`](../SectionTen.lean) supplies these data to the return estimate. The paper uses a function $B_z$ on all of $\mathbb Z_5$ to describe the extension. |
 
 The main theorem requires integer moments through $4j+4$ and divergence at $4j+5$. The printed tail bound also gives finiteness at every real order $0\le s<4j+5$. The main Lean theorem records the integer assertions.

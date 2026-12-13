@@ -203,18 +203,23 @@ would give \(M_n(a)-M_n(0)=nc_na_n/4\) exactly.
 We bound \(M_n(0)\) by choosing \(\Omega\) large and the error in
 this identity by choosing \(\sigma\) large.
 
-We have \(|M_n(0)|\le C_{B_+}/(\Omega n^{B_++2})\), uniformly in \(K_0\).
-For each \(q\), split the integral with a smooth function of \(g_{\rm out}\) equal to one above
-\(3/4\) and zero below \(1/2\). On the support of this cutoff integrate by parts \(B_++2\)
-times using
+To bound \(M_n(0)\), we separate the region where \(g_{\rm out}\)
+stays away from zero from the region where its \(n\)-th power
+decays exponentially. We split each integral with a smooth function
+of \(g_{\rm out}\) that equals one above \(3/4\) and zero below
+\(1/2\). On the support of this cutoff we integrate by parts
+\(B_++2\) times using
 \[
  (g_{\rm out}^n e^{\ii n\Omega t})'=n\Omega\bigl(\ii+g_{\rm out}'/(\Omega g_{\rm out})\bigr)g_{\rm out}^n e^{\ii n\Omega t}.
 \]
-The factor in parentheses has modulus at least one. Its derivatives
-and those of \((1+p_qt)^{-2}\) are uniformly bounded there. On the rest,
-one integration by parts against \(e^{\ii n\Omega t}\) gives
-\(O((3/4)^{n-1}/\Omega)\). Summing with weights \(b_q\) gives
-the bound on \(M_n(0)\).
+The factor in parentheses has modulus at least one, and its
+derivatives and those of \((1+p_qt)^{-2}\) are uniformly bounded
+there. This part is \(O_{B_+}((n\Omega)^{-B_+-2})\).
+On the remaining part, one integration by parts against
+\(e^{\ii n\Omega t}\) suffices because \(g_{\rm out}\le3/4\).
+Its contribution is \(O((3/4)^{n-1}/\Omega)\). Summing the two
+bounds with weights \(b_q\) yields
+\(|M_n(0)|\le C_{B_+}/(\Omega n^{B_++2})\) uniformly in \(K_0\).
 
 For two sequences \(a,d\), put \(V=U_a-U_d\).
 The identity
@@ -239,14 +244,18 @@ and the norm
 The weight is submultiplicative, so products are bounded in this
 norm. In particular, the sine series yields
 \(\|V\|_{\mathcal W_{B_+}}\le C_{B_+,K_0}\|a-d\|_{B_+}\).
-In \(E_q\) replace \(t\) in \(w_a,w_d\) by \(tg_{\rm out}(t)\), which agrees
-with \(t\) wherever \(V\ne0\). The modified maps have norm at most
-\(C_{B_+,K_0}\). Since \(|p_q|\le1/\sigma\), geometric series give
+To apply the norm to \(E_q\), we replace \(t\) in \(w_a,w_d\)
+by \(tg_{\rm out}(t)\). This makes the maps periodic without
+changing \(E_q\), since \(g_{\rm out}=1\) wherever \(V\ne0\).
+The modified maps have norm at most \(C_{B_+,K_0}\), so for large
+\(\sigma\) the bound \(|p_q|\le1/\sigma\) permits us to expand
+both reciprocals in geometric series. We obtain
 \(\|E_q\|_{\mathcal W_{B_+}}\le C_{B_+,K_0}\sigma^{-1}\|a-d\|_{B_+}\).
-Since \(\Omega=4\pi K_0\), the last integral above equals
-\(2\widehat E_q(-4K_0 n)\). The indices \(-4K_0 n\) are distinct,
-and \(1+n\le1+4K_0 n\). Summing first over \(n\), then over \(q\),
-shows that the map
+
+Since \(\Omega=4\pi K_0\), the error integral at time \(n\)
+is \(2\widehat E_q(-4K_0 n)\). These indices are distinct and
+\(1+n\le1+4K_0 n\), so the norm controls the sum over all
+\(n\) at once. Summing next over \(q\) shows that the map
 \[
  \mathcal T(a)_n=a_n+\frac{4}{nc_n}\bigl(r_n/\epsilon^n-M_n(a)\bigr)
 \]

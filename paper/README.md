@@ -12,7 +12,7 @@ A single sum distinguishes the two experiments on page 1 almost surely. Their fi
 
 Page 4 contains Theorem 1 and both corollaries. Corollary 1 rescales the result to $\sqrt n$. Corollary 2 shows that even for a characteristic function real near zero, a pointwise strict bound at nonzero frequencies cannot replace Cramér’s uniform bound at infinity. Section 2.2 states the three estimates. The proof in Section 2.3 starts on page 7, where equation (2.9) gives the individual probabilities. Page 8 verifies positivity, normalization, asymmetry and the moment statements. Sections 3–10 establish the estimates.
 
-The [moment check](../transparency/formal/GaussianMoments.lean) proves the numerical formula in part (iii), including the convention at order zero. The [sum-law check](../transparency/formal/SumLaws.lean) proves that every partial sum has an atom at zero. The [central estimate](../transparency/formal/CentralWalk.lean) verifies the order of the loss in the introduction for the same law.
+The [lemma index](../transparency/formal/NumberedLemmas.lean) connects all eight lemmas with the [recorded Lean statements](../transparency/formal/checked.txt). The [moment check](../transparency/formal/GaussianMoments.lean) proves the numerical formula in part (iii), including the convention at order zero. The [sum-law check](../transparency/formal/SumLaws.lean) proves that every partial sum has an atom at zero. The [central estimate](../transparency/formal/CentralWalk.lean) verifies the order of the loss in the introduction for the same law.
 
 The [Lean proof](../lean/Counterexample.lean) is `theorem1`. The [two corollaries](../lean/PlainStatement.lean) are `corollary1` and `corollary2`. The [equivalence proof](../lean/CompareWalk.lean) compares the compact theorem with a statement using only mathlib imports. The [verification section](12_Formal_verification.tex) links to the tested revision.
 
@@ -53,4 +53,4 @@ do
 done
 ```
 
-The TikZ diagram is part of [01_Introduction.tex](01_Introduction.tex). The bibliography is part of the source. The [recorded hashes](../lean/verification/PAPER.sha256) identify the released files. The fixed build timestamp removes one source of variation. TeX installations and build directories can still change the PDF bytes. Tectonic also compiles the article, with different pagination.
+The two TikZ diagrams show [phase alignment](01_Introduction.tex) and [nested residue classes](06_Values_on_the_units.tex). The bibliography is part of the source. The [recorded hashes](../lean/verification/PAPER.sha256) identify the released files. The fixed build timestamp removes one source of variation. TeX installations and build directories can still change the PDF bytes. Tectonic also compiles the article, with different pagination.

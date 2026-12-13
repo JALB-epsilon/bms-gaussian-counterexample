@@ -11,7 +11,9 @@ Checked the closed path-space theorem with axioms [propext, Quot.sound, Classica
 'CentralLimit.mass_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CentralLimit.central_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CentralLimit.central_asymptotics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsoluteMoment.Atomic.Decay.real_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CentralWalk.walk_asymptotics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralWalk.theorem1_real_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BaseChoice.base_five_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ZetaWeight.Wstar_eq_zeta_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ZetaWeight.Wstar_eq_pi_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -19,13 +21,116 @@ Checked the closed path-space theorem with axioms [propext, Quot.sound, Classica
 'AbsoluteMoment.Atomic.standard_moment_value' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AbsoluteMoment.Atomic.PaperLaw.explicit_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AbsoluteMoment.Atomic.theorem1_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerError.lemma8_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+AbsoluteMoment.Atomic.returns_lemma : ∀ᶠ (j : ℕ) in Filter.atTop, Construction.ReturnsLemma j
+'AbsoluteMoment.Atomic.returns_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+AbsoluteMoment.Atomic.Central.central_lemma {j : ℕ} (hj : 1 ≤ j) : Construction.CentralLemma j
+'AbsoluteMoment.Atomic.Central.central_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+AbsoluteMoment.Atomic.Side.side_lemma (B : ℕ) : Construction.SideLemma B
+'AbsoluteMoment.Atomic.Side.side_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+BridgeAudit.independent_power :
+  ∀ᶠ (J : ℝ) in Filter.atTop,
+    ∃ f,
+      MeasureTheory.IsProbabilityMeasure (UnitDensity.law f) ∧
+        Continuous (UnitDensity.density f) ∧
+          (∀ (x : AtomicMellin.Units₅), ↑(UnitDensity.density f x).re = UnitDensity.density f x) ∧
+            (∀ (x : AtomicMellin.Units₅), 1 / 4 ≤ (UnitDensity.density f x).re) ∧
+              (∃ m, (AtomicMellin.padicZ (UnitDensity.law f) J m).im ≠ 0) ∧ BridgeAudit.PowerLaw (UnitDensity.law f) J
+def BridgeAudit.PowerLaw : MeasureTheory.Measure AtomicMellin.Units₅ → ℝ → Prop :=
+fun η J =>
+  ∃ D β r C c,
+    0 < r ∧
+      0 < c ∧
+        BetaBridge.Raw η J D β r C ∧
+          (∀ (g : ℤ) (m : ContinuousMellin.Site),
+              DifferentiableOn ℂ (fun z => ContinuousMellin.adjustedRate η J (D z) g m) (Metric.ball 0 r)) ∧
+            (∀ (g : ℤ) (m : ContinuousMellin.Site),
+                ContinuousMellin.adjustedRate η J (D 0) g m = AtomicMellin.padicZ η J m) ∧
+              ∀ z ∈ Metric.ball 0 r,
+                (Summable fun x => ‖β z x‖) ∧
+                  (∀ (g : ℤ) (m : ContinuousMellin.Site),
+                      ContinuousMellin.adjustedRate η J (D (-z)) g m = ContinuousMellin.adjustedRate η J (D z) g m ∧
+                        1 / 4 < (ContinuousMellin.adjustedRate η J (D z) g m).re) ∧
+                    ∀ (t : ℝ),
+                      0 < t →
+                        (Summable fun i => ‖ContinuousMellin.weightedTerm η J z (D z) t i‖) ∧
+                          ContinuousMellin.weightedProfile η J z (D z) t = ↑(c * t ^ (-J))
+RieszDigits.average_bounds {q : ℕ} (J : ℝ) (H e : ℕ) (hq : 0 < q) (m x : AtomicMellin.Sites 5) :
+  -(1 / 4) ≤ RieszDigits.average J H e q m x ∧ RieszDigits.average J H e q m x ≤ 1
+'RieszDigits.average_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+RieszDigits.Blocks.layer_partial.{u_1} {J : ℝ} {H e q : ℕ} {ι : Type u_1} [Fintype ι] {a : ι → AtomicMellin.Sites 5}
+  {M d : ℝ} (b : RieszDigits.Blocks a M d H e) {A : ι → ℂ} {R : ℝ} (hJ : 0 < J) (m : AtomicMellin.Sites 5) (hq : 0 < q)
+  {γ : ℝ} (hγ : 0 ≤ γ) (i : ι) (hA : ∀ (i : ι), ‖A i‖ ≤ R) (hr : R ≤ 1) (ha : SectionSix.agree (H - 1) m (a i)) :
+  ‖UnitHaar.increment J m (b.layer A q γ) -
+        ↑(RieszDigits.average J H e q m (a i)) * (↑(γ * RieszDigits.mass J H e q) * A i)‖ ≤
+    (1 - RieszDigits.average J H e q m (a i)) * (γ * RieszDigits.mass J H e q * R ^ 2)
+'RieszDigits.Blocks.layer_partial' depends on axioms: [propext, Classical.choice, Quot.sound]
+RieszDigits.Blocks.layer_core.{u_1} {J : ℝ} {H e q : ℕ} {ι : Type u_1} [Fintype ι] {a : ι → AtomicMellin.Sites 5}
+  {M d : ℝ} (b : RieszDigits.Blocks a M d H e) (hJ : 0 < J) (m : AtomicMellin.Sites 5) (γ : ℝ) (A : ι → ℂ) (i : ι)
+  (ha : SectionSix.agree (H + (q - 1) * e) m (a i)) :
+  UnitHaar.increment J m (b.layer A q γ) = ↑(γ * RieszDigits.mass J H e q) * A i
+'RieszDigits.Blocks.layer_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+RieszDigits.Blocks.early_localized.{u_1} {ι : Type u_1} [Fintype ι] {a : ι → AtomicMellin.Sites 5} {M d J : ℝ}
+  {H e q : ℕ} (b : RieszDigits.Blocks (RieszDigits.both a) M d H e) {R : ℝ} {B : ι × Bool → ℂ} (hJ : 0 < J) (hq : 0 < q)
+  (h : RieszDigits.Blocks.Factors a B (RieszDigits.Blocks.scale J H e q) R) :
+  SectionSix.Localized J M H (H + (q - 1) * e) (R ^ 2 / RieszDigits.Blocks.scale J H e q)
+    (R ^ 2 / RieszDigits.Blocks.scale J H e q) (1 / 4 / RieszDigits.mass J H e q) (RieszDigits.both a) B (b.early J q B)
+'RieszDigits.Blocks.early_localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+IntegerError.lemma8_1 :
+  ∃ C,
+    0 < C ∧
+      ∃ N₀,
+        ∀ (S : SectionFive.Scale),
+          N₀ ≤ S.N →
+            ∀ (s : S.Signs),
+              S.Balanced s →
+                ∀ (J : ℝ),
+                  ↑S.N ^ 200 ≤ J →
+                    ∀ u ∈ IntegerBands.admissible SectionNine.partition (1 / ↑S.N ^ 20),
+                      have F :=
+                        IntegerBands.normalized J S.U (SectionSeven.envelope S.W S.v)
+                          (S.eta s J (SectionEight.displacement S u));
+                      IntegerBands.RealSequence F ∧
+                        IntegerBands.BandBound SectionNine.partition
+                          (C * (1 / ↑S.N ^ 100 + ↑S.N ^ 10 * (1 / ↑S.N ^ 20) ^ 2)) (F - u)
+SectionNine.Layout.linear_bound (A : SectionNine.Layout) {u : SectionNine.Profile} {D : ℝ}
+  (hu : SectionNine.Bound SectionNine.partition u D) :
+  SectionNine.Bound SectionNine.partition (u - A.system.linear u) (SectionNine.linearConstant A.C / A.N ^ 10 * D)
+'SectionNine.Layout.linear_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SectionNine.Layout.origin_bound (A : SectionNine.Layout) {C₀ : ℝ} (hC : 0 ≤ C₀)
+  (he : SectionSeven.Exterior A.t A.η A.J A.U A.N A.B C₀) {z : ℂ} (hz : ‖z‖ ≤ 1 / 4) :
+  SectionNine.Bound SectionNine.partition (A.system.equation z 0)
+    (SectionNine.initialConstant A.C C₀ * A.N ^ 10 * ‖z‖ ^ 2)
+'SectionNine.Layout.origin_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SectionNine.Layout.higher_bound (A : SectionNine.Layout) {u v : SectionNine.Profile} {D : ℝ} {z : ℂ}
+  (hN : 32 * SectionNine.samplingConstant ≤ A.N) (hz : ‖z‖ ≤ 1 / 4)
+  (hu : SectionNine.Bound SectionNine.partition u A.radius) (hv : SectionNine.Bound SectionNine.partition v A.radius)
+  (hd : SectionNine.Bound SectionNine.partition (u - v) D) :
+  SectionNine.Bound SectionNine.partition (A.system.residual z u v)
+    (SectionNine.higherConstant A.C * A.N ^ 10 * A.factor z * D)
+'SectionNine.Layout.higher_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+def SectionNine.Layout.factor : SectionNine.Layout → ℂ → ℝ :=
+fun A z => A.radius + A.radius + ‖z‖ ^ 2
+SectionNine.eventually_concrete (D : ℝ) (hD : 0 ≤ D) :
+  ∃ N₀,
+    ∀ (S : SectionFive.Scale),
+      N₀ ≤ S.N →
+        ∀ {s : S.Signs} {J : ℝ} {δ : S.Shift},
+          S.DensityInputs J δ →
+            S.Balanced s → SectionEight.Small S D δ → LineBounds J S.U (SectionSeven.envelope S.W S.v) (S.eta s J δ)
+'SectionNine.eventually_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying NumberedLemmas
+replaying IntegerError
 replaying GaussianMoments
 replaying ZetaWeight
 replaying BaseFive
 replaying CentralWalk
+replaying RealMoments
 replaying CentralLimit
 replaying FinalPower
 replaying SumLaws
 replaying CheckFinal
 replaying FinalTarget
-All supplementary checks passed. Modules replayed against their imports.
+replaying ManuscriptAudit with --fresh
+Fresh replay of the main proof and all supplementary modules passed.
+All 12 supplementary modules and 34 axiom reports passed.

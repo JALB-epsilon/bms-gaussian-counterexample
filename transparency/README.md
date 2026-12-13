@@ -34,7 +34,7 @@ The first command checks the inventory, ledger links, task references, source ma
 ```sh
 python3 verify.py --cache --fresh
 python3 transparency/check_bases.py
-python3 transparency/formal/check.py
+python3 transparency/formal/check.py --fresh
 ```
 
 ## Benchmark protocol

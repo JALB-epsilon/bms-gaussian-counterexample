@@ -27,7 +27,7 @@ The native inventory includes ten compiler-generated runtime helpers. The [Lean4
 
 ## Additional claims
 
-The [supplementary proofs](../../transparency/formal/README.md) have a separate [source manifest](SUPPLEMENT.sha256) and [kernel log](../../transparency/formal/checked.txt). The runner checks 20 axiom reports and replays nine modules against their imports. The modules cover the double factorial formula, both normalizations on one path space, mutual singularity of the two sum laws, the central asymptotics for the same law, the power law, the two numerical inequalities selecting five and the value of the initial weight. The extension to [other bases](../../transparency/Other_bases.md) is a separate mathematical argument.
+The [supplementary proofs](../../transparency/formal/README.md) have a separate [source manifest](SUPPLEMENT.sha256) and [kernel log](../../transparency/formal/checked.txt). The runner checks 34 transitive axiom reports, replays 12 modules against their imports and, with `--fresh`, checks the combined environment from scratch. The [lemma index](../../transparency/formal/NumberedLemmas.lean) records the statements used for all eight numbered lemmas. The independent export checks in the table above cover the core. The new supplementary declarations have a separate Lean kernel replay. The modules cover the double factorial formula, both normalizations on one path space, mutual singularity of the two sum laws, the full range of finite real moment orders and the central asymptotics for the same law, the power law, the two numerical inequalities selecting five and the value of the initial weight. The extension to [other bases](../../transparency/Other_bases.md) is a separate mathematical argument.
 
 ## File integrity
 

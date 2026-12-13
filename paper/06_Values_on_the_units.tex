@@ -49,6 +49,41 @@ depth and averages to zero. Define the classes
 \]
 They are disjoint at a given level and nested by \eqref{eq:parent}.
 
+Figure~\ref{fig:refine} illustrates this nesting for two
+successive character averages.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small,inner sep=1pt}]
+ \node[anchor=east] at (-.8,0) {Residue modulo \(5\)};
+ \node[anchor=east] at (-.8,-1.12) {Residue modulo \(25\)};
+ \node[anchor=east] at (-.8,-1.62) {\(\lambda_2(y-7)\)};
+ \node[anchor=east] at (-.8,-2.85) {Residue modulo \(125\)};
+ \node[anchor=east] at (-.8,-3.35) {\(\lambda_3(y-32)\)};
+ \node[ink] at (3.6,0) {\(\mathbf{2}\)};
+ \foreach \x/\a/\b in {0/2/7,1.8/7/32,3.6/12/57,5.4/17/82,7.2/22/107}{
+   \draw[black!48] (3.6,-.22)--(\x,-.88);
+   \draw[black!48] (1.8,-1.86)--(\x,-2.61);
+   \ifnum\a=7
+     \draw[ink,thick] (3.6,-.22)--(\x,-.88);
+     \draw[ink,thick] (1.8,-1.86)--(\x,-2.61);
+     \node[ink] at (\x,-1.12) {\(\mathbf{\a}\)};
+     \node[ink] at (\x,-2.85) {\(\mathbf{\b}\)};
+     \foreach \y in {-1.62,-3.35} \node[ink] at (\x,\y) {\(+1\)};
+   \else
+     \node at (\x,-1.12) {\(\a\)};
+     \node at (\x,-2.85) {\(\b\)};
+     \foreach \y in {-1.62,-3.35} \node at (\x,\y) {\(-1/4\)};
+   \fi
+ }
+\end{tikzpicture}
+\caption{Two successive character averages in \eqref{eq:character}.
+The second acts only within \(7\bmod25\), where the first
+equals one. Its five values sum to zero, so the average on each
+class modulo \(25\) stays fixed.}
+\label{fig:refine}
+\end{figure}
+
 \subsection{The first three levels}
 A character at depth \(s\) changes \(Z\) only on one class
 modulo \(b^{s-1}\) by \eqref{eq:character}. The nested classes
@@ -268,14 +303,16 @@ a later level \(i\le2\). They lie outside every class at that level.
 Their additional error is \(O(\sum_{\ell<i\le2}B_i^2/q_i)
 =o(t_{\ell+1})\), hence at most \(t_{\ell+1}/8\).
 
-For \(\ell\ge3\) factor out \(e^{p h_{\rm par}}\) before expanding.
-Through this level the value is
+For \(\ell\ge3\) we first factor out \(e^{p h_{\rm par}}\).
+Expanding the remaining logarithm gives the value through level
+\(\ell\),
 \[
  h_{\rm par}+p^{-1}\log(1+c(e^{p\Delta}-1))
  =h_{\rm par}+c\Delta+O(p|\Delta|^2),\qquad c\in\{1,-1/4\}.
 \]
-The error is \(O(1/n_\ell)\) by \eqref{eq:tsize}.
-In both cases all later levels of index at least three contribute
+By \eqref{eq:tsize} the error is \(O(1/n_\ell)\).
+For both the early and the later grids, the remaining levels
+\(i>\ell\) with \(i\ge3\) contribute at most
 \(O(\sum_{i>\ell}n_i^{-1.09})=O(1/n_\ell)\).
-Throughout, \(Z/C_\rho=1+o(1)\), so the map from \(Z\) to \(h\)
-has bounded derivative. This proves \eqref{eq:other}.
+These estimates pass from \(Z\) to \(h\) with a bounded factor
+because \(Z/C_\rho=1+o(1)\) uniformly. This proves \eqref{eq:other}.

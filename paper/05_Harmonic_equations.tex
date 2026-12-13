@@ -154,28 +154,31 @@ and its two children occupy three distinct classes modulo
 \(b^{D_{\ell-1}+1}\). This separation depends only on their
 differences and survives a common change of sign.
 
-For the first three grids we start with \(z=0\) and positive
-sites. We then choose an independent fair sign for each root and
-give its descendants on these grids the same sign. The magnitudes
-on each grid remain separated by \(\gg M_\ell/N\).
-For \eqref{eq:sine} treat
-\(\theta,b^{D_0}\theta,\ldots,b^{D_{\ell-1}}\theta\) as separate
-circle coordinates. At fixed coordinates each root contributes an
-independent centered sum bounded by four. The probability of
-exceeding \(C_0\sqrt{N\log N}\) in absolute value is at most
-\(2\exp(-c C_0^2\log N)\). The Lipschitz constant is \(O(Nb^{d_*})\).
-A net of mesh \(N^{-2004}\) has polynomial size in dimension at
-most three. A fixed large \(C_0\) therefore suffices for both grids.
+On the first three grids we take \(z=0\) and start with positive
+sites. We choose a fair sign independently for each root and pass
+it to all its descendants on these grids. This preserves the
+separation \(\gg M_\ell/N\) between magnitudes on each grid.
 
-From level three on, we add the positive increment to the signed
-parent, choosing the \(z\)'s independently and uniformly. The size
-bounds keep distinct parents distinct modulo \(b^{D_{\ell-1}}\),
-even up to sign.
-A relation reduces modulo \(b^{D_{\ell-1}}\) to a parent relation,
-which holds as an integer equality by the same size bound.
-Each parent quadruple has at most 16 lifts. In a nontrivial lift
-some \(z\) has nonzero coefficient. Fixing the others leaves at most
-one choice for that \(z\). Including the trivial relations gives
+To prove \eqref{eq:sine}, regard
+\(\theta,b^{D_0}\theta,\ldots,b^{D_{\ell-1}}\theta\) as separate
+circle coordinates. At any fixed point the contributions of the
+roots are independent, centered and bounded by four in absolute
+value. The probability that the absolute value of the sum exceeds
+\(C_0\sqrt{N\log N}\) is therefore at most \(2\exp(-c C_0^2\log N)\).
+Since the dimension is at most three, a net of mesh \(N^{-2004}\)
+has polynomial size. A union bound covers both grids for a fixed
+large \(C_0\), and the Lipschitz bound \(O(Nb^{d_*})\) makes the
+error off the net \(O(N^{-3})\).
+
+From level three on, we add a positive increment to each signed
+parent, choosing the \(z\)'s independently and uniformly.
+The size bound keeps the parents distinct modulo \(b^{D_{\ell-1}}\)
+even up to sign, and makes every parent congruence arising from a
+child relation an integer equality. Each parent quadruple has at
+most 16 lifts. In any nontrivial lift some \(z\) has a nonzero
+coefficient, so conditioning on the other choices leaves at most
+one admissible value. Its probability is at most \(N^{-10}\).
+Counting the trivial relations separately, we obtain
 \[
  \E(Q_\ell\mid\text{earlier grids})
      \le 2n_\ell^2+16N^{-10}Q_{\ell-1}<4n_\ell^2.

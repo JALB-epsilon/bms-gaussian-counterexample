@@ -52,15 +52,18 @@ restricts it to signed integers prime to \(b\). For \(g\in\Z\) let
   m^{-2},&g<0 .
  \end{cases}
 \]
-Write each nonzero integer uniquely as \(q=b^gm\), with \(g\ge0\) and
-\(b\nmid m\). Its weight in \eqref{eq:returns} is \(b^{-2g}w_{gm}(z)\).
-Replace \(An\) by a continuous variable \(t>0\). At \(z=0\),
-multiplication by \(t^J\) turns each term into
-\(m^{-2}(t\rho^g)^J e^{-t\rho^g Z(m)}\). Replacing \(t\) by
-\(t/\rho\) changes \(g\) to \(g-1\). Adding the scales \(g<0\)
-makes this shift a bijection. We choose \(\eta\) to cancel the
-resulting oscillations in \(\log t\). At \(t=An\) we can then
-discard the added scales at exponentially small cost.
+Each nonzero integer has a unique representation \(q=b^gm\)
+with \(g\ge0\) and \(b\nmid m\), so its weight in
+\eqref{eq:returns} is \(b^{-2g}w_{gm}(z)\).
+To see the effect of the geometric spacing, replace \(An\) by
+a continuous variable \(t>0\) and set \(z=0\). Multiplication
+by \(t^J\) then turns each term into
+\(m^{-2}(t\rho^g)^J e^{-t\rho^g Z(m)}\).
+Replacing \(t\) by \(t/\rho\) shifts \(g\) to \(g-1\), which
+is a bijection once we include the scales \(g<0\). The next
+lemma chooses \(\eta\) to cancel the resulting oscillations in
+\(\log t\). At \(t=An\) we can discard the added scales with
+only an exponentially small error.
 
 \begin{lemma}[Power law]\label{lem:power}
 For every sufficiently large \(J\) one can choose \(\eta\) with
@@ -149,14 +152,17 @@ Equations~\eqref{eq:conductor} and \eqref{eq:poisson} now imply
 \[
  \|\nu_v-\nu\|_P\le C A^2|v|^2\qquad(|v|\le c_1 A^{-1/2}).
 \]
-The exponential series converges in this norm. The common bound
-\eqref{eq:conductor} gives locally uniform convergence for complex
-\(v\) by the same convolution estimate. Dividing by the lower bound in
-\eqref{eq:poisson} gives \eqref{eq:ratio} with \(M_u\) analytic and
-uniformly bounded on \(|w|\le c_1\sigma A^{-1/2}\). The singularity at
-zero is removable. Cauchy's estimates on disks of radius one give the
-bound \(\|M_u\|_{C^B([-W,W])}\le C_M\) uniformly in \(u,\sigma\). For real \(w\) there,
-\(\sigma^{-2}A^L W^2=o(1)\) gives strict positivity.
+The same convolution estimate and \eqref{eq:conductor} give
+locally uniform convergence of the exponential series in this
+norm for complex \(v\). After division by the lower bound in
+\eqref{eq:poisson}, the quadratic estimate above removes the
+singularity at \(w=0\) in \eqref{eq:ratio} and bounds \(M_u\)
+uniformly on \(|w|\le c_1\sigma A^{-1/2}\).
+For large \(\sigma\) this disk contains every unit disk centered
+on \([-W,W]\). Cauchy's estimates therefore give
+\(\|M_u\|_{C^B([-W,W])}\le C_M\) uniformly in \(u,\sigma\).
+For real \(w\) in this interval, strict positivity follows
+from \eqref{eq:ratio} and \(\sigma^{-2}A^L W^2=o(1)\).
 \end{proof}
 The remaining task is Lemma~\ref{lem:power}. We first construct
 \(\eta\) so that \eqref{eq:power} holds at \(z=0\). We then extend

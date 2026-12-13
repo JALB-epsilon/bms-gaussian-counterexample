@@ -403,18 +403,18 @@ is summable, first over \(k\) and then over \(u\).
 
 \smallskip
 \noindent\emph{Fourier inversion.}
-The coefficients \(p_{u+k}\) are the Fourier coefficients of
-\(e^{-\ii uv}f_u(v)\). This function is continuous and vanishes
-near the endpoints. Absolute convergence and Fourier uniqueness
-\cite[Ch.~2]{SS} give
+Since \(e^{-\ii uv}f_u(v)\) is continuous and vanishes near
+the endpoints of \([-\pi,\pi]\), it extends to a continuous
+periodic function with Fourier coefficients \(p_{u+k}\).
+Absolute convergence and Fourier uniqueness \cite[Ch.~2]{SS}
+therefore yield
 \[
  \sum_k p_{u+k}e^{\ii v(u+k)}=f_u(v).
 \]
-At \(v=0\) this gives \(\sum_kp_{u+k}=\nu(u)\), so the total
-mass is one. Multiplying by \(e^{2\pi\ii qu}\) and summing over
-\(u\) recovers \(\Psi(2\pi q+v)\). Thus \(\Psi\) is the
-characteristic function of the law
-\(\Pr\{Y=x\}=p_x\).
+Setting \(v=0\) recovers the prescribed class mass
+\(\sum_kp_{u+k}=\nu(u)\), so the total mass is one. For \(v\in[-\pi,\pi]\), multiplying by \(e^{2\pi\ii qu}\) and summing over \(u\)
+recovers \(\Psi(2\pi q+v)\). Thus the law \(\Pr\{Y=x\}=p_x\)
+has the characteristic function we constructed.
 
 \smallskip
 \noindent\emph{Verification of the conclusions.}
