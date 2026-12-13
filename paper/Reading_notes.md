@@ -27,7 +27,9 @@ The difference persists at every time. The event that all $n$ steps vanish has p
 
 ## One digit at a time
 
-Consider the step $7/(25\sigma)$. At frequency $2\pi\sigma$ its phase is $\exp(2\pi i\,7/25)$. At five times that frequency it becomes $\exp(2\pi i\,2/5)$, since $7$ and $2$ have the same residue modulo five. Multiply the frequency by five again and the phase becomes 1.
+Follow the label $7/25$ in Figure 1 on page 2. It represents a summand of size $7/(25\sigma)$. At frequency $2\pi\sigma$ its phase is $\exp(2\pi i\,7/25)$. At five times that frequency it becomes $\exp(2\pi i\,2/5)$, since $7$ and $2$ have the same residue modulo five. Multiply the frequency by five again and the phase becomes 1.
+
+The label $22/25$ starts at another point. Its difference from $7/25$ is $3/5$, so both points have the same fifth power. Moving probability between them changes the first average while preserving all averages indexed by a multiple of five. This is the elementary calculation behind the nested residue classes.
 
 At a given depth the construction uses a random numerator. We need its residues at different depths to agree. A uniform choice among the five residues $2,7,12,17,22$ modulo 25 has residue 2 modulo 5 with certainty. We can redistribute probability among these five possibilities without changing that fact. This is the freedom we use. A 5-adic integer records all the compatible choices. It is an auxiliary variable. The actual walk takes real steps.
 
