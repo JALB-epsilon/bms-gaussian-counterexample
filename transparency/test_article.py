@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Regression tests for the article links, headings and exported names."""
+import io
 import unittest
+import zipfile
 
-from run import (GITHUB, MANUSCRIPT_TAG, ROOT, check_arithmetic, check_article, check_lemmas,
+from run import (GITHUB, PROOF_TAG, ROOT, check_arithmetic, check_arxiv_sources, check_article, check_lemmas,
                  check_original_answer, check_project_links)
 
 
@@ -18,6 +20,19 @@ class ArticleTest(unittest.TestCase):
         self.names = ["AbsoluteMoment.Atomic.theorem1", "AbsoluteMoment.Atomic.corollary1",
                       "AbsoluteMoment.Atomic.corollary2"]
 
+    def test_upload_matches_sources(self):
+        sources = {p.name: p for p in (ROOT / "paper").glob("*.tex")}
+        check_arxiv_sources(ROOT / "paper/paper-arxiv.zip", sources)
+        for extra, stale in [(True, False), (False, True)]:
+            data = io.BytesIO()
+            with zipfile.ZipFile(data, "w") as archive:
+                for name, path in sources.items():
+                    archive.writestr(name, b"old" if stale and name == "paper.tex" else path.read_bytes())
+                if extra:
+                    archive.writestr("unrelated.txt", b"")
+            with self.assertRaises(ValueError):
+                check_arxiv_sources(data, sources)
+
     def test_numbered_links(self):
         check_article(self.main, self.steps, self.formal, self.names)
 
@@ -26,7 +41,9 @@ class ArticleTest(unittest.TestCase):
 
     def test_reject_broken_paper_links(self):
         for before, after in ((GITHUB, GITHUB.replace("JALB-epsilon", "wrong-owner")),
-                              (MANUSCRIPT_TAG, "old-commit"),
+                              (PROOF_TAG, "old-commit"),
+                              ("/main/paper", "/old-commit/paper"),
+                              (PROOF_TAG + "/lean", "main/lean"),
                               ("Counterexample.lean", "counterexample.lean"),
                               ("TraceTheorem.lean", "Missing.lean"),
                               ("/blob/", "/tree/"),

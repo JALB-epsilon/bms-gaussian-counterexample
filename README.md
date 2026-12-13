@@ -4,7 +4,7 @@
 
 Lawrence Berkeley National Laboratory · Department of Statistics, University of California, Berkeley · International Computer Science Institute
 
-**[Read the paper (PDF)](paper/paper.pdf)** · [Introduction](paper/01_Introduction.tex) · [Proof of Theorem 1](paper/02_Step_law.tex) · [References](paper/14_References.tex)
+**[Read the paper (PDF)](paper/paper.pdf)** · [arXiv sources (ZIP)](paper/paper-arxiv.zip) · [Introduction](paper/01_Introduction.tex) · [Proof of Theorem 1](paper/02_Step_law.tex) · [References](paper/14_References.tex)
 
 In 1995 [Braverman, Mallows and Shepp](https://doi.org/10.1137/1140027) proved Gaussian uniqueness under symmetry and asked whether symmetry could be dropped. The paper gives a counterexample. For independent copies of a single asymmetric, purely atomic random variable,
 

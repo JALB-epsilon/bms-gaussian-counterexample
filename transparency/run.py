@@ -6,6 +6,7 @@ import hashlib
 import json
 import re
 import sys
+import zipfile
 from collections import Counter
 from fractions import Fraction as Q
 from pathlib import Path
@@ -79,19 +80,20 @@ def manifest(path, expected):
     return len(files)
 
 
-MANUSCRIPT_TAG = "manuscript-2026-12-13-r5"
+PROOF_TAG = "manuscript-2026-12-13-r5"
 GITHUB = "https://github.com/JALB-epsilon/bms-gaussian-counterexample/"
 
 
 def check_project_links(article):
     """Check the version and case-sensitive local targets of manuscript links."""
     urls = re.findall(r"\\href\{(https://github\.com/[^{}]+)\}", article)
-    check(urls and (r"\texttt{" + MANUSCRIPT_TAG + "}") in article, "Missing release tag")
+    check(urls and (r"\texttt{" + PROOF_TAG + "}") in article, "Missing proof tag")
     seen = set()
     for url in urls:
         check(url.startswith(GITHUB), "Unexpected GitHub repository " + url)
         parts = url[len(GITHUB):].split("/")
-        check(len(parts) >= 2 and parts[0] in {"tree", "blob"} and parts[1] == MANUSCRIPT_TAG,
+        ref = "main" if parts[2:] == ["paper"] else PROOF_TAG
+        check(len(parts) >= 2 and parts[0] in {"tree", "blob"} and parts[1] == ref,
               "Wrong revision or link kind " + url)
         target = ROOT
         for part in parts[2:]:
@@ -187,7 +189,7 @@ ARITHMETIC = {
 
 def check_arithmetic(body, proof_map, transcript):
     """Match the Appendix A and Section 5 references to the recorded Lean checks."""
-    prefix = GITHUB + "blob/" + MANUSCRIPT_TAG + "/transparency/"
+    prefix = GITHUB + "blob/" + PROOF_TAG + "/transparency/"
     check(prefix + "Other_bases.md}" in body, "Missing companion note")
     reports = transcript.splitlines()
     for namespace, (module, names) in ARITHMETIC.items():
@@ -214,6 +216,14 @@ def check_original_answer(transcript):
           in transcript.splitlines(), "Missing combined fresh replay record")
 
 
+def check_arxiv_sources(archive, sources):
+    """The upload contains exactly the tracked TeX files at its root."""
+    with zipfile.ZipFile(archive) as upload:
+        check(sorted(upload.namelist()) == sorted(sources), "Unexpected arXiv archive entries")
+        for name, path in sources.items():
+            check(upload.read(name) == path.read_bytes(), "Stale arXiv source " + name)
+
+
 def evidence():
     lean = {p.relative_to(ROOT).as_posix() for p in (ROOT / "lean").glob("*.lean")}
     check(len(lean) == 193 and "lean/KernelAudit.lean" in lean, "Lean source count")
@@ -231,7 +241,8 @@ def evidence():
     check(len(inputs) == 15 and inputs == sorted(inputs) and
           all(name.startswith(f"{i:02d}_") for i, name in enumerate(inputs)), "Numbered inputs")
     check({"paper/" + name for name in inputs} | {"paper/paper.tex"} == paper, "Paper source list")
-    manifest(EVIDENCE / "PAPER.sha256", paper | {"paper/paper.pdf"})
+    manifest(EVIDENCE / "PAPER.sha256", paper | {"paper/paper.pdf", "paper/paper-arxiv.zip"})
+    check_arxiv_sources(ROOT / "paper/paper-arxiv.zip", {Path(f).name: ROOT / f for f in paper})
     names = (EVIDENCE / "public-theorems.txt").read_text(encoding="utf-8").splitlines()
     report = json.loads((EVIDENCE / "coverage.json").read_text(encoding="utf-8"))
     sys.path.insert(0, str(ROOT / "lean/tools"))
@@ -252,7 +263,7 @@ def evidence():
     check_lemmas(main, body, (HERE / "formal/NumberedLemmas.lean").read_text(encoding="utf-8"),
                  transcript)
     targets = check_project_links(main + body)
-    print(f"Manuscript: {targets} local GitHub targets at {MANUSCRIPT_TAG}.")
+    print(f"Manuscript: {targets} GitHub targets, proof at {PROOF_TAG}, paper on main.")
     check(DIGEST.fullmatch(report["sha256"]), "Invalid export digest")
     print(f"Release: {len(lean)} Lean source files, {len(inputs)} LaTeX parts, {len(names)} recorded roots.")
     print("This checks the recorded inventory. Run verify.py for a fresh Lean kernel replay.")

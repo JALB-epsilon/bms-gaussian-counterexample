@@ -1,6 +1,6 @@
 # First absolute moments of partial sums do not characterize the Gaussian law
 
-**[Read the paper](paper.pdf)** · [Reading notes](Reading_notes.md) · [Lean proof](../lean/README.md) · [Research record](../transparency/README.md)
+**[Read the paper](paper.pdf)** · [arXiv sources (ZIP)](paper-arxiv.zip) · [Reading notes](Reading_notes.md) · [Lean proof](../lean/README.md) · [Research record](../transparency/README.md)
 
 Jose Antonio Lara Benitez
 
@@ -53,7 +53,7 @@ do
 done
 ```
 
-The two TikZ diagrams show [phase alignment](01_Introduction.tex) and [nested residue classes](06_Values_on_the_units.tex). The bibliography is part of the source. The [recorded hashes](../lean/verification/PAPER.sha256) identify the released files. The fixed build timestamp removes one source of variation. TeX installations and build directories can still change the PDF bytes. For an arXiv upload, include the 16 TeX files in one directory with `paper.tex` as the only document driver. Both diagrams compile inline.
+The two TikZ diagrams show [phase alignment](01_Introduction.tex) and [nested residue classes](06_Values_on_the_units.tex). The bibliography is part of the source. The [recorded hashes](../lean/verification/PAPER.sha256) identify the released files. The fixed build timestamp removes one source of variation. TeX installations and build directories can still change the PDF bytes. The [arXiv archive](paper-arxiv.zip) contains just the 16 TeX files at its root. Run `python3 -B transparency/run.py` from the repository root to compare each archived source with this directory. The manuscript links to the current sources and pins the Lean proof to [r5](https://github.com/JALB-epsilon/bms-gaussian-counterexample/tree/manuscript-2026-12-13-r5/lean). The Berkeley Lab acknowledgment in r6 leaves the mathematics and Lean files unchanged.
 
 ## Publication terms
 
